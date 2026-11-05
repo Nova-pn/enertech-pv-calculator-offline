@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useProject } from '../context/ProjectContext';
 import { useEffect, useRef, useState } from 'react';
 import { trackEvent } from '../lib/analytics';
+import PwaStatus from './PwaStatus';
 
 export default function Layout() {
   const location = useLocation();
@@ -118,6 +119,7 @@ export default function Layout() {
       <footer className="border-t border-forest-200 py-6 text-center text-xs text-ink/50 font-body">
         {t('footer')}
       </footer>
+      <PwaStatus />
     </div>
   );
 }
