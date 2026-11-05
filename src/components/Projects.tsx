@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useProject } from '../context/ProjectContext';
-import { deleteSavedProject, listSavedProjects, saveProject, type SavedProject } from '../lib/projectStorage';
+import { createProjectsBackup, deleteSavedProject, downloadProjectsBackup, listSavedProjects, restoreProjectsBackup, saveProject, type SavedProject } from '../lib/projectStorage';
 import { useI18n } from '../i18n';
 
 export default function Projects() {
@@ -13,6 +13,7 @@ export default function Projects() {
   const [projects, setProjects] = useState<SavedProject[]>([]);
   const [name, setName] = useState(state.info.nomProjet);
   const [message, setMessage] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const refresh = async () => setProjects(await listSavedProjects(user?.id));
   useEffect(() => { void refresh(); }, [user?.id]);
@@ -22,13 +23,33 @@ export default function Projects() {
     setName(saved.name); setMessage(t('projectSaved')); await refresh();
   };
 
+  const exportAll = async () => {
+    downloadProjectsBackup(await createProjectsBackup(user?.id));
+    setMessage(t('projectsExported'));
+  };
+
+  const importBackup = async (file: File) => {
+    try {
+      const result = await restoreProjectsBackup(JSON.parse(await file.text()), user?.id);
+      setMessage(t('projectsImported', result));
+      await refresh();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : t('projectsImportFailed'));
+    }
+  };
+
   const load = (project: SavedProject) => { setState(project.state); navigate('/resultats'); };
   const remove = async (id: string) => { await deleteSavedProject(id, user?.id); await refresh(); };
 
   return <div className="max-w-4xl">
     <div className="flex flex-wrap items-start justify-between gap-4 mb-8 pb-5 border-b border-forest-200">
       <div><p className="font-mono-num text-xs tracking-widest text-forest-700 mb-1.5">{t('project')}</p><h2 className="font-display text-2xl sm:text-3xl font-semibold text-forest-950">{t('savedProjects')}</h2><p className="text-sm text-ink/60 mt-1">{user ? t('cloudProjectHint') : t('localProjectHint')}</p></div>
-      <Link to="/dimensionnement/projet" className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md">{t('newProject')}</Link>
+      <div className="flex flex-wrap gap-2">
+        <Link to="/dimensionnement/projet" className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md">{t('newProject')}</Link>
+        <button type="button" onClick={() => void exportAll()} className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md">{t('exportProjects')}</button>
+        <button type="button" onClick={() => fileInputRef.current?.click()} className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md">{t('importProjects')}</button>
+        <input ref={fileInputRef} type="file" accept="application/json,.json" className="hidden" onChange={(event) => { const file = event.target.files?.[0]; if (file) void importBackup(file); event.target.value = ''; }} />
+      </div>
     </div>
     <div className="border border-forest-200 rounded-lg bg-white p-5 mb-6">
       <label className="block text-sm font-medium">{t('projectName')}<input value={name} onChange={(e) => setName(e.target.value)} placeholder={t('projectNamePlaceholder')} className="mt-1 w-full border border-forest-200 rounded-md px-3 py-2" /></label>
