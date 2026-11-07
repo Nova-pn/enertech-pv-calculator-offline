@@ -49,7 +49,8 @@ const MAX_LOCAL_PROJECTS = 50;
 let readyPromise: Promise<void> | null = null;
 
 function ownerScope(userId?: string) {
-  return userId || 'anonymous';
+  void userId;
+  return 'local';
 }
 
 function isProjectState(value: unknown): value is ProjectState {
@@ -68,7 +69,7 @@ function asSavedProject(value: unknown, fallbackOwnerScope: string): SavedProjec
   const createdAt = typeof candidate.createdAt === 'string' && candidate.createdAt ? candidate.createdAt : updatedAt;
   return {
     id: candidate.id,
-    ownerScope: typeof candidate.ownerScope === 'string' && candidate.ownerScope ? candidate.ownerScope : fallbackOwnerScope,
+    ownerScope: fallbackOwnerScope,
     name: candidate.name.trim().slice(0, 160) || 'Projet sans nom',
     state: candidate.state,
     createdAt,
@@ -88,7 +89,6 @@ async function migrateLocalStorage(): Promise<void> {
   for (let index = 0; index < localStorage.length; index += 1) {
     const key = localStorage.key(index);
     if (!key || !key.startsWith(LOCAL_KEY_PREFIX)) continue;
-    const scope = key.slice(LOCAL_KEY_PREFIX.length) || 'anonymous';
     try {
       const raw = JSON.parse(localStorage.getItem(key) || '[]') as unknown;
       if (!Array.isArray(raw)) {
@@ -96,7 +96,7 @@ async function migrateLocalStorage(): Promise<void> {
         continue;
       }
       for (const item of raw) {
-        const project = asSavedProject(item, scope);
+        const project = asSavedProject(item, 'local');
         if (project) legacyProjects.push(project);
         else skippedProjects += 1;
       }

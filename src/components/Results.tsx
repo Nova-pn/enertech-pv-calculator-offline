@@ -4,18 +4,15 @@ import { useProject } from '../context/ProjectContext';
 import { useResults } from '../engine/useResults';
 import { generateReport } from '../pdf/generateReport';
 import { useI18n } from '../i18n';
-import { useAuth } from '../context/AuthContext';
 import { saveProject } from '../lib/projectStorage';
 import { loadBranding, type ReportBranding } from '../lib/branding';
 import BrandingEditor from './BrandingEditor';
 import ReportEditor from './ReportEditor';
 import { loadReportEdits, type ReportEdits } from '../lib/reportEdits';
-import { trackEvent } from '../lib/analytics';
 
 export default function Results() {
   const { state, reset } = useProject();
   const { language, t } = useI18n();
-  const { user } = useAuth();
   const results = useResults(state);
   const navigate = useNavigate();
   const [branding, setBranding] = useState<ReportBranding>(loadBranding);
@@ -41,19 +38,19 @@ export default function Results() {
         </div>
         <div className="flex gap-2">
           <button
-            onClick={() => { void trackEvent('pdf_generated'); generateReport(state, results, language, branding, reportEdits); }}
+            onClick={() => { generateReport(state, results, language, branding, reportEdits); }}
             className="bg-forest-900 hover:bg-forest-700 hover:shadow-md text-white text-sm font-medium px-4 py-2.5 rounded-md transition-all"
           >
             {t('generatePdf')}
           </button>
           <button
-            onClick={async () => { await saveProject(state.info.nomProjet, state, user?.id); void trackEvent('project_saved'); setSaveMessage(t('projectSaved')); }}
+            onClick={async () => { await saveProject(state.info.nomProjet, state); setSaveMessage(t('projectSaved')); }}
             className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md transition-colors"
           >
             {t('saveProject')}
           </button>
           <button
-            onClick={() => { void trackEvent('supplier_viewed', { source: 'results' }); navigate('/fournisseurs'); }}
+            onClick={() => { navigate('/fournisseurs'); }}
             className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md transition-colors"
           >
             {t('findSuppliers')}

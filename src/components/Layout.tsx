@@ -1,22 +1,17 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import LogoMark from './LogoMark';
 import { languages, useI18n } from '../i18n';
-import { useAuth } from '../context/AuthContext';
 import { useProject } from '../context/ProjectContext';
 import { useEffect, useRef, useState } from 'react';
-import { trackEvent } from '../lib/analytics';
 import PwaStatus from './PwaStatus';
 
 export default function Layout() {
   const location = useLocation();
   const { language, setLanguage, t } = useI18n();
-  const { user, signOut } = useAuth();
   const { state } = useProject();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDetailsElement>(null);
   const dansLeWizard = location.pathname.startsWith('/dimensionnement') || location.pathname === '/resultats';
-  useEffect(() => { void trackEvent('page_view', { path: location.pathname }); }, [location.pathname]);
-
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -55,7 +50,7 @@ export default function Layout() {
               {t('home')}
             </NavLink>
             <details ref={menuRef} open={menuOpen} className="relative">
-              <summary onClick={(event) => { event.preventDefault(); setMenuOpen((open) => !open); }} className={`cursor-pointer list-none transition-colors ${dansLeWizard || ['/fournisseurs', '/projets', '/a-propos', '/auth'].includes(location.pathname) ? 'text-sun font-medium' : 'text-forest-200 hover:text-white'}`}>
+              <summary onClick={(event) => { event.preventDefault(); setMenuOpen((open) => !open); }} className={`cursor-pointer list-none transition-colors ${dansLeWizard || ['/fournisseurs', '/projets', '/a-propos'].includes(location.pathname) ? 'text-sun font-medium' : 'text-forest-200 hover:text-white'}`}>
                 {t('menu')} <span aria-hidden="true">▾</span>
               </summary>
               <div className="absolute right-0 z-30 mt-2 min-w-56 rounded-md border border-forest-700 bg-forest-950 p-2 shadow-xl">
@@ -63,13 +58,6 @@ export default function Layout() {
                 <NavLink onClick={() => setMenuOpen(false)} to="/projets" className="block rounded px-3 py-2 text-sm text-forest-100 hover:bg-forest-800">{t('savedProjects')}</NavLink>
                 <NavLink onClick={() => setMenuOpen(false)} to="/fournisseurs" className="block rounded px-3 py-2 text-sm text-forest-100 hover:bg-forest-800">{t('supplierDirectory')}</NavLink>
                 <NavLink onClick={() => setMenuOpen(false)} to="/a-propos" className="block rounded px-3 py-2 text-sm text-forest-100 hover:bg-forest-800">{t('about')}</NavLink>
-                <NavLink onClick={() => setMenuOpen(false)} to="/statistiques" className="block rounded px-3 py-2 text-sm text-forest-100 hover:bg-forest-800">{t('analyticsMenu')}</NavLink>
-                <div className="my-1 border-t border-forest-800" />
-                {user ? (
-                  <button type="button" onClick={() => { setMenuOpen(false); void signOut(); }} className="block w-full rounded px-3 py-2 text-left text-sm text-forest-100 hover:bg-forest-800" title={user.email ?? ''}>{t('signOut')}</button>
-                ) : (
-                  <NavLink onClick={() => setMenuOpen(false)} to="/auth" className="block rounded px-3 py-2 text-sm text-forest-100 hover:bg-forest-800">{t('account')}</NavLink>
-                )}
               </div>
             </details>
             <label className="inline-flex items-center gap-1.5 text-forest-100/80" title={t('language')}>
