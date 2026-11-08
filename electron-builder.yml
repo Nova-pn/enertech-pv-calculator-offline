@@ -10,6 +10,7 @@ files:
   - dist/**
   - electron/**
 asar: true
+publish: never
 mac:
   target:
     - dmg
