@@ -18,9 +18,9 @@
     "native:prepare": "npm run build && npx cap copy",
     "android:open": "npm run native:prepare && npx cap open android",
     "android:build": "npm run native:prepare && cd android && ./gradlew assembleDebug",
-    "desktop:linux": "npm run build && electron-builder --linux",
-    "desktop:windows": "npm run build && electron-builder --win",
-    "desktop:mac": "npm run build && electron-builder --mac"
+    "desktop:linux": "npm run build && electron-builder --linux --publish never",
+    "desktop:windows": "npm run build && electron-builder --win --publish never",
+    "desktop:mac": "npm run build && electron-builder --mac --publish never"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.0",
