@@ -4,14 +4,27 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "main": "electron/main.cjs",
+  "author": {
+    "name": "EnerTech",
+    "email": "support@enertech.example"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "native:prepare": "npm run build && npx cap copy",
+    "android:open": "npm run native:prepare && npx cap open android",
+    "android:build": "npm run native:prepare && cd android && ./gradlew assembleDebug",
+    "desktop:linux": "npm run build && electron-builder --linux",
+    "desktop:windows": "npm run build && electron-builder --win",
+    "desktop:mac": "npm run build && electron-builder --mac"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
     "dexie": "^4.4.7",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.8",
@@ -20,12 +33,16 @@
     "react-router-dom": "^7.18.3"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.6.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.1.0",
     "autoprefixer": "^10.5.4",
+    "concurrently": "^10.0.6",
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
     "fake-indexeddb": "^6.2.7",
     "oxlint": "^1.79.0",
     "postcss": "^8.5.27",
@@ -33,6 +50,7 @@
     "typescript": "~6.0.2",
     "vite": "^8.2.2",
     "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.11",
+    "wait-on": "^9.5.1"
   }
 }

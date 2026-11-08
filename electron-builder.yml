@@ -1,0 +1,31 @@
+appId: com.enertech.pvcalculator
+electronVersion: 39.2.7
+productName: EnerTech PV Calculator
+icon: public/icons/icon-512.png
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+directories:
+  output: release
+  buildResources: public
+files:
+  - dist/**
+  - electron/**
+asar: true
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.utilities
+win:
+  target:
+    - nsis
+  artifactName: ${productName}-${version}-windows-${arch}.${ext}
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Utility
+  artifactName: ${productName}-${version}-linux-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
