@@ -18,6 +18,7 @@ mac:
 win:
   target:
     - nsis
+    - portable
   artifactName: ${productName}-${version}-windows-${arch}.${ext}
 linux:
   target:

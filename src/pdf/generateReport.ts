@@ -129,16 +129,30 @@ export async function generateReport(state: ProjectState, results: Results, _lan
 
   const dataUri = doc.output('datauristring');
   const base64 = dataUri.substring(dataUri.indexOf(',') + 1);
-  const saved = await Filesystem.writeFile({
-    path: `EnerTech/${filename}`,
+  const cached = await Filesystem.writeFile({
+    path: filename,
     data: base64,
-    directory: Directory.Documents,
-    recursive: true,
+    directory: Directory.Cache,
   });
+
+  // Keep a durable copy when the Android version permits access to Documents.
+  // Sharing uses Cache because it reliably produces a shareable content URI
+  // across Android WebView versions and does not require storage permissions.
+  try {
+    await Filesystem.writeFile({
+      path: `EnerTech/${filename}`,
+      data: base64,
+      directory: Directory.Documents,
+      recursive: true,
+    });
+  } catch {
+    // The shareable cache copy is sufficient when Documents is restricted.
+  }
+
   await Share.share({
     title: 'Rapport EnerTech',
     text: 'Rapport de dimensionnement photovoltaïque',
-    url: saved.uri,
+    files: [cached.uri],
     dialogTitle: 'Partager ou enregistrer le rapport PDF',
   });
 }

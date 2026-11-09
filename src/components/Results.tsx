@@ -26,8 +26,9 @@ export default function Results() {
     setPdfError('');
     try {
       await generateReport(state, results, language, branding, reportEdits);
-    } catch {
-      setPdfError('Le rapport PDF n’a pas pu être enregistré. Vérifiez l’espace disponible puis réessayez.');
+    } catch (error) {
+      console.error('EnerTech PDF generation failed', error);
+      setPdfError('Android n’a pas pu créer ou partager le PDF. Fermez le menu de partage, puis réessayez.');
     } finally {
       setPdfBusy(false);
     }
