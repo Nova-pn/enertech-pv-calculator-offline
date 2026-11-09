@@ -1,5 +1,8 @@
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import { Capacitor } from '@capacitor/core';
+import { Directory, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 import type { ProjectState } from '../types';
 import type { Results } from '../engine/useResults';
 import { energieQuotidienneAppareil } from '../engine/calculations';
@@ -23,7 +26,7 @@ const CONTENT_W = RIGHT - LEFT;
 
 type Cell = string | number;
 
-export function generateReport(state: ProjectState, results: Results, _language: Language = 'fr', branding?: ReportBranding, edits?: ReportEdits) {
+export async function generateReport(state: ProjectState, results: Results, _language: Language = 'fr', branding?: ReportBranding, edits?: ReportEdits) {
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const date = new Date().toLocaleDateString('fr-FR');
   const brand = {
@@ -119,7 +122,25 @@ export function generateReport(state: ProjectState, results: Results, _language:
   if (edits?.technicalNotes || edits?.conclusion) doc.setProperties({ subject: [edits.technicalNotes, edits.conclusion].filter(Boolean).join(' ') });
   for (let page = 1; page <= doc.getNumberOfPages(); page += 1) { doc.setPage(page); drawFooter(doc, page, brand.companyName); }
   const filename = `rapport-dimensionnement-${(state.info.nomProjet || 'projet').replace(/\s+/g, '-').toLowerCase()}.pdf`;
-  doc.save(filename);
+  if (!Capacitor.isNativePlatform()) {
+    doc.save(filename);
+    return;
+  }
+
+  const dataUri = doc.output('datauristring');
+  const base64 = dataUri.substring(dataUri.indexOf(',') + 1);
+  const saved = await Filesystem.writeFile({
+    path: `EnerTech/${filename}`,
+    data: base64,
+    directory: Directory.Documents,
+    recursive: true,
+  });
+  await Share.share({
+    title: 'Rapport EnerTech',
+    text: 'Rapport de dimensionnement photovoltaïque',
+    url: saved.uri,
+    dialogTitle: 'Partager ou enregistrer le rapport PDF',
+  });
 }
 
 function drawHeader(doc: jsPDF, state: ProjectState, branding: ReportBranding | undefined, edits: ReportEdits | undefined, brand: { companyName: string; address: string; phone: string; email: string }, date: string) {

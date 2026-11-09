@@ -18,6 +18,20 @@ export default function Results() {
   const [branding, setBranding] = useState<ReportBranding>(loadBranding);
   const [reportEdits, setReportEdits] = useState<ReportEdits>(loadReportEdits);
   const [saveMessage, setSaveMessage] = useState('');
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdfError, setPdfError] = useState('');
+
+  const handleGeneratePdf = async () => {
+    setPdfBusy(true);
+    setPdfError('');
+    try {
+      await generateReport(state, results, language, branding, reportEdits);
+    } catch {
+      setPdfError('Le rapport PDF n’a pas pu être enregistré. Vérifiez l’espace disponible puis réessayez.');
+    } finally {
+      setPdfBusy(false);
+    }
+  };
 
   const handleReset = () => {
     reset();
@@ -38,10 +52,11 @@ export default function Results() {
         </div>
         <div className="flex gap-2">
           <button
-            onClick={() => { generateReport(state, results, language, branding, reportEdits); }}
+            onClick={() => void handleGeneratePdf()}
+            disabled={pdfBusy}
             className="bg-forest-900 hover:bg-forest-700 hover:shadow-md text-white text-sm font-medium px-4 py-2.5 rounded-md transition-all"
           >
-            {t('generatePdf')}
+            {pdfBusy ? 'Génération…' : t('generatePdf')}
           </button>
           <button
             onClick={async () => { await saveProject(state.info.nomProjet, state); setSaveMessage(t('projectSaved')); }}
@@ -64,6 +79,7 @@ export default function Results() {
         </div>
       </div>
       {saveMessage && <p className="text-sm text-forest-800 mb-4" role="status">{saveMessage}</p>}
+      {pdfError && <p className="text-sm text-red-700 mb-4" role="alert">{pdfError}</p>}
       <BrandingEditor onSaved={setBranding} />
       <ReportEditor onSaved={setReportEdits} />
 
