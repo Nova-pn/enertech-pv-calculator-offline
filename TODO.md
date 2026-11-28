@@ -24,18 +24,6 @@
 - [x] Un audit des références réseau confirme qu'aucun appel Supabase ou analytics distant ne subsiste.
 - [x] Le diff confirme que `src/engine` et `src/pdf` n'ont pas été modifiés.
 
-## Phase licence individuelle — tranche 1
-
-- [x] Toutes les routes métier sont bloquées tant qu’aucune activation locale valide n’est chargée.
-- [x] L’écran demande une clé de licence et affiche des messages distincts pour clé invalide, licence déjà active, erreur réseau, expiration et service non configuré.
-- [x] Les données de licence sont stockées séparément des projets locaux, sans envoi de projet vers un serveur.
-- [x] Le mode démonstration est explicitement limité au développement et n’est pas une validation commerciale.
-- [ ] Brancher l’API de licences indépendante et sa base distante après validation de l’hébergement et de la politique hors ligne.
-- [ ] Implémenter la signature serveur et la vérification cryptographique locale du jeton.
-- [ ] Valider la règle commerciale de durée hors ligne (la proposition de 90 jours reste non approuvée).
-- [ ] Tester l’activation réelle, la limite de deux appareils, le remplacement et la révocation d’appareil.
-- [ ] Ne pas intégrer PVGIS/PVsyst dans cette phase.
-
 ## Module devis local — tranche 1
 
 - [x] Afficher une section de devis depuis l’écran Résultats.
