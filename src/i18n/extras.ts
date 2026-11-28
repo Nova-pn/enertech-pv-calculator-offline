@@ -129,3 +129,9 @@ Object.assign(extraTranslations.en, { menu: 'Menu' });
 Object.assign(extraTranslations.es, { menu: 'Menú' });
 Object.assign(extraTranslations.ar, { menu: 'القائمة' });
 Object.assign(extraTranslations.sw, { menu: 'Menyu' });
+
+Object.assign(extraTranslations.fr, { quoteLabel: 'DEVIS', quoteTitle: 'Devis commercial', quoteLocalNote: 'Les prix et le devis restent enregistrés uniquement sur cet appareil.', quoteNumber: 'N° de devis', quoteClient: 'Client', quoteContact: 'Contact', quoteValidity: 'Validité', days: 'jours', quoteDescription: 'Désignation', quoteQuantity: 'Qté', quoteUnitPrice: 'Prix unitaire', quoteAmount: 'Montant', quoteNewLine: 'Nouvel article', quoteAddLine: '+ Ajouter une ligne', quoteLabour: 'Main-d’œuvre', quoteTransport: 'Transport', quoteDiscount: 'Remise', quoteTaxRate: 'Taxe', quoteSubtotal: 'Sous-total', quoteBeforeTax: 'Total avant taxe', quoteTax: 'Montant taxe', quoteTotal: 'Total général', quoteSave: 'Sauvegarder le devis', quoteSaved: 'Devis sauvegardé', quoteExportPdf: 'Exporter le devis PDF' });
+Object.assign(extraTranslations.en, { quoteLabel: 'QUOTE', quoteTitle: 'Commercial quote', quoteLocalNote: 'Prices and the quote stay stored only on this device.', quoteNumber: 'Quote no.', quoteClient: 'Client', quoteContact: 'Contact', quoteValidity: 'Validity', days: 'days', quoteDescription: 'Description', quoteQuantity: 'Qty', quoteUnitPrice: 'Unit price', quoteAmount: 'Amount', quoteNewLine: 'New item', quoteAddLine: '+ Add line', quoteLabour: 'Labour', quoteTransport: 'Transport', quoteDiscount: 'Discount', quoteTaxRate: 'Tax', quoteSubtotal: 'Subtotal', quoteBeforeTax: 'Before tax', quoteTax: 'Tax amount', quoteTotal: 'Grand total', quoteSave: 'Save quote', quoteSaved: 'Quote saved', quoteExportPdf: 'Export quote PDF' });
+Object.assign(extraTranslations.es, extraTranslations.en);
+Object.assign(extraTranslations.ar, extraTranslations.en);
+Object.assign(extraTranslations.sw, extraTranslations.en);

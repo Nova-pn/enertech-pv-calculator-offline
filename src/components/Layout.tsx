@@ -4,11 +4,14 @@ import { languages, useI18n } from '../i18n';
 import { useProject } from '../context/ProjectContext';
 import { useEffect, useRef, useState } from 'react';
 import PwaStatus from './PwaStatus';
+import LicenseGate from './LicenseGate';
+import { useLicense } from '../context/LicenseContext';
 
 export default function Layout() {
   const location = useLocation();
   const { language, setLanguage, t } = useI18n();
   const { state } = useProject();
+  const { status: licenseStatus } = useLicense();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDetailsElement>(null);
   const dansLeWizard = location.pathname.startsWith('/dimensionnement') || location.pathname === '/resultats';
@@ -70,7 +73,7 @@ export default function Layout() {
         </div>
       </header>
 
-      {dansLeWizard ? (
+      {licenseStatus !== 'active' ? <LicenseGate /> : dansLeWizard ? (
         <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 grid grid-cols-1 md:grid-cols-[210px_1fr] gap-6 md:gap-10">
           <aside className="md:sticky md:top-8 md:self-start">
             <ol className="flex md:flex-col gap-1 overflow-x-auto md:overflow-visible pb-2 md:pb-0">

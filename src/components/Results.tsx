@@ -9,6 +9,7 @@ import { loadBranding, type ReportBranding } from '../lib/branding';
 import BrandingEditor from './BrandingEditor';
 import ReportEditor from './ReportEditor';
 import { loadReportEdits, type ReportEdits } from '../lib/reportEdits';
+import QuoteBuilder from './QuoteBuilder';
 
 export default function Results() {
   const { state, reset } = useProject();
@@ -159,6 +160,7 @@ export default function Results() {
           {state.onduleurChoisi && <p>{t('retainedInverter')} : {state.onduleurChoisi.manufacturer} {state.onduleurChoisi.model}</p>}
         </div>
       )}
+      <QuoteBuilder />
 
       <div className="mt-10 border border-sun-dark/40 bg-sun/10 rounded-md px-4 py-3 text-sm text-ink/80">
         {t('resultsDisclaimer')}
