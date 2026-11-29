@@ -55,6 +55,7 @@ export default function Layout() {
               </summary>
               <div className="absolute right-0 z-30 mt-2 min-w-56 rounded-md border border-forest-700 bg-forest-950 p-2 shadow-xl">
                 <NavLink onClick={() => setMenuOpen(false)} to="/dimensionnement/projet" className="block rounded px-3 py-2 text-sm text-forest-100 hover:bg-forest-800">{t('sizing')}</NavLink>
+                <NavLink onClick={() => setMenuOpen(false)} to="/dimensionnement/pompes" className="block rounded px-3 py-2 text-sm text-forest-100 hover:bg-forest-800">Pompes solaires</NavLink>
                 <NavLink onClick={() => setMenuOpen(false)} to="/projets" className="block rounded px-3 py-2 text-sm text-forest-100 hover:bg-forest-800">{t('savedProjects')}</NavLink>
                 <NavLink onClick={() => setMenuOpen(false)} to="/fournisseurs" className="block rounded px-3 py-2 text-sm text-forest-100 hover:bg-forest-800">{t('supplierDirectory')}</NavLink>
                 <NavLink onClick={() => setMenuOpen(false)} to="/a-propos" className="block rounded px-3 py-2 text-sm text-forest-100 hover:bg-forest-800">{t('about')}</NavLink>

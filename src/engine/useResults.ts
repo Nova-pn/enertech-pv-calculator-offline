@@ -16,6 +16,8 @@ import {
   construireAvertissements,
 } from './calculations';
 import { parseVoltageRange } from '../data/catalog';
+import { batteryCatalog, inverterCatalog, regulatorCatalog } from '../data/catalog';
+import { selectionnerBatterieAutomatique, selectionnerOnduleurAutomatique, selectionnerRegulateurAutomatique } from './automaticSizing';
 
 export function useResults(state: ProjectState) {
   return useMemo(() => {
@@ -76,6 +78,28 @@ export function useResults(state: ProjectState) {
         }
       : null;
 
+    const recommandationsAutomatiques = {
+      batterie: selectionnerBatterieAutomatique(
+        batteryCatalog,
+        besoinBatterie.capaciteAh,
+        tensionSysteme,
+        onduleur.puissanceMinRecommandeeW,
+      ),
+      onduleur: selectionnerOnduleurAutomatique(inverterCatalog, {
+        puissanceMinW: onduleur.puissanceMinRecommandeeW,
+        puissancePvW: dimensionnementPanneaux.puissanceInstalleeW,
+        tensionBatterieV: tensionSysteme,
+        architectureHybride: state.info.architectureSysteme === 'Hybride',
+      }),
+      regulateur: selectionnerRegulateurAutomatique(regulatorCatalog, {
+        type: state.regulateurParams.type,
+        tensionBatterieV: tensionSysteme,
+        courantRecommandeA: regulateur.courantAvecMargeA,
+        tensionPvVocV: configPV.vocChamp,
+        puissancePvW: dimensionnementPanneaux.puissanceInstalleeW,
+      }),
+    };
+
     const avertissements = construireAvertissements({
       configPV,
       configBatterie,
@@ -99,6 +123,7 @@ export function useResults(state: ProjectState) {
       chuteDeTension,
       calibreProtectionRecommandeeA: calibreProtectionCalc.calibreRecommandeA,
       avertissements,
+      recommandationsAutomatiques,
     };
   }, [state]);
 }

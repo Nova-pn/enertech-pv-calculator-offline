@@ -24,11 +24,12 @@ describe('intégrité et déduplication des catalogues', () => {
     expect(new Set(protectionCatalog.map((item) => `${normalizeCatalogKey(item.manufacturer)}::${normalizeCatalogKey(item.model)}`)).size).toBe(15);
   });
 
-  it('expose les 38 nouvelles fiches importées sans doublon fabricant/modèle', () => {
-    expect(batteryCatalog).toHaveLength(63);
+  it('expose les 80 nouvelles fiches importées sans doublon fabricant/modèle', () => {
+    expect(batteryCatalog).toHaveLength(143);
     const keys = batteryCatalog.map((item) => `${normalizeCatalogKey(item.manufacturer)}::${normalizeCatalogKey(item.model)}`);
     expect(new Set(keys).size).toBe(keys.length);
     expect(batteryCatalog.filter((item) => item.reportPath).length).toBe(38);
+    expect(batteryCatalog.filter((item) => item.verificationLevel === 'FOURNI_UTILISATEUR')).toHaveLength(80);
   });
 });
 

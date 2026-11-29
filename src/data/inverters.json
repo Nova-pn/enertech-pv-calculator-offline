@@ -1102,6 +1102,1912 @@
         "US SBS5.0-US-10 is a separate regional variant"
       ],
       "verificationLevel": "RECHERCHE_OFFICIELLE — VARIANTE EU"
+    },
+    {
+      "id": "csv-inverter-001",
+      "manufacturer": "Deye",
+      "model": "SUN-5K-SG05LP1-EU",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 7500.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Low voltage single phase popular"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-002",
+      "manufacturer": "Deye",
+      "model": "SUN-6K-SG05LP1-EU",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 6000.0,
+      "maxPvPowerW": 8000.0,
+      "maxAcPowerW": 6000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Most popular residential 1-phase"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-003",
+      "manufacturer": "Deye",
+      "model": "SUN-8K-SG05LP1-EU",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 8000.0,
+      "maxPvPowerW": 12000.0,
+      "maxAcPowerW": 8000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Higher power 1-phase"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-004",
+      "manufacturer": "Deye",
+      "model": "SUN-10K-SG05LP1-EU",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 10000.0,
+      "maxPvPowerW": 15000.0,
+      "maxAcPowerW": 10000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-005",
+      "manufacturer": "Deye",
+      "model": "SUN-5K-SG04LP3-EU",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 7500.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "3-phase low voltage"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-006",
+      "manufacturer": "Deye",
+      "model": "SUN-6K-SG04LP3-EU",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 6000.0,
+      "maxPvPowerW": 9000.0,
+      "maxAcPowerW": 6000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-007",
+      "manufacturer": "Deye",
+      "model": "SUN-8K-SG04LP3-EU",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 8000.0,
+      "maxPvPowerW": 12000.0,
+      "maxAcPowerW": 8000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-008",
+      "manufacturer": "Deye",
+      "model": "SUN-10K-SG04LP3-EU",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 10000.0,
+      "maxPvPowerW": 15000.0,
+      "maxAcPowerW": 10000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-009",
+      "manufacturer": "Deye",
+      "model": "SUN-12K-SG04LP3-EU",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 12000.0,
+      "maxPvPowerW": 18000.0,
+      "maxAcPowerW": 12000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "100% unbalanced output"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-010",
+      "manufacturer": "Deye",
+      "model": "SUN-7.6K-SG02LP2-US",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 7600.0,
+      "maxPvPowerW": 11400.0,
+      "maxAcPowerW": 7600.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65/NEMA",
+      "sourceDocuments": [
+        "US split-phase"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-011",
+      "manufacturer": "Deye",
+      "model": "SUN-8K-SG02LP2-US",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 8000.0,
+      "maxPvPowerW": 12000.0,
+      "maxAcPowerW": 8000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65/NEMA",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-012",
+      "manufacturer": "Deye",
+      "model": "SUN-10K-SG02LP2-US",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 10000.0,
+      "maxPvPowerW": 15000.0,
+      "maxAcPowerW": 10000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65/NEMA",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-013",
+      "manufacturer": "Deye",
+      "model": "SUN-12K-SG02LP2-US",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 12000.0,
+      "maxPvPowerW": 18000.0,
+      "maxAcPowerW": 12000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65/NEMA",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-014",
+      "manufacturer": "Deye",
+      "model": "SUN-15K-SG05LP3",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 15000.0,
+      "maxPvPowerW": 22000.0,
+      "maxAcPowerW": 15000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48/HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Commercial"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-015",
+      "manufacturer": "Deye",
+      "model": "SUN-20K-SG05LP3",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 20000.0,
+      "maxPvPowerW": 30000.0,
+      "maxAcPowerW": 20000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48/HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-016",
+      "manufacturer": "Growatt",
+      "model": "SPH 3000TL BL-UP",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 3000.0,
+      "maxPvPowerW": 6000.0,
+      "maxAcPowerW": 3000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Low voltage hybrid"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-017",
+      "manufacturer": "Growatt",
+      "model": "SPH 3600TL BL-UP",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 3600.0,
+      "maxPvPowerW": 7000.0,
+      "maxAcPowerW": 3600.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-018",
+      "manufacturer": "Growatt",
+      "model": "SPH 5000TL BL-UP",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 9500.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-019",
+      "manufacturer": "Growatt",
+      "model": "SPH 6000TL BL-UP",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 6000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 6000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-020",
+      "manufacturer": "Growatt",
+      "model": "SPH 10000TL-HU-US",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 10000.0,
+      "maxPvPowerW": 15000.0,
+      "maxAcPowerW": 10000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 3.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "US split-phase popular"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-021",
+      "manufacturer": "Growatt",
+      "model": "SPH 11500TL-HU-US",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 11500.0,
+      "maxPvPowerW": 23000.0,
+      "maxAcPowerW": 11500.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 3.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-022",
+      "manufacturer": "Growatt",
+      "model": "SPH 15000TL-HU-US",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 15000.0,
+      "maxPvPowerW": 30000.0,
+      "maxAcPowerW": 15000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 3.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-023",
+      "manufacturer": "Growatt",
+      "model": "SPH 18000TL-HU-US",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 18000.0,
+      "maxPvPowerW": 36000.0,
+      "maxAcPowerW": 18000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 3.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-024",
+      "manufacturer": "Growatt",
+      "model": "MIN 3000TL-XH",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 3000.0,
+      "maxPvPowerW": 6000.0,
+      "maxAcPowerW": 3000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": false,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-027",
+      "manufacturer": "Growatt",
+      "model": "MOD 5KTL3-XH",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": false,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-028",
+      "manufacturer": "Growatt",
+      "model": "MOD 8KTL3-XH",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 8000.0,
+      "maxPvPowerW": 16000.0,
+      "maxAcPowerW": 8000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": false,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-029",
+      "manufacturer": "Growatt",
+      "model": "MOD 10KTL3-XH",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 10000.0,
+      "maxPvPowerW": 20000.0,
+      "maxAcPowerW": 10000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": false,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-030",
+      "manufacturer": "Growatt",
+      "model": "MOD 15KTL3-HU",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 15000.0,
+      "maxPvPowerW": 30000.0,
+      "maxAcPowerW": 15000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 3.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": false,
+      "protectionClass": "IP65/66",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-031",
+      "manufacturer": "Solis",
+      "model": "S6 Hybrid Single Phase 5kW",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 98.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "LV/HV",
+      "backupPower": true,
+      "protectionClass": "IP66",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "S6 series"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-032",
+      "manufacturer": "Solis",
+      "model": "S6 Hybrid Single Phase 6-8kW",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 6000.0,
+      "maxPvPowerW": 12000.0,
+      "maxAcPowerW": 6000.0,
+      "maxEfficiency": 98.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "LV/HV",
+      "backupPower": true,
+      "protectionClass": "IP66",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-033",
+      "manufacturer": "Solis",
+      "model": "S6 Three Phase LV 8-15kW",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 8000.0,
+      "maxPvPowerW": 16000.0,
+      "maxAcPowerW": 8000.0,
+      "maxEfficiency": 98.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "LV",
+      "backupPower": true,
+      "protectionClass": "IP66",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-034",
+      "manufacturer": "Solis",
+      "model": "S6 Three Phase HV 12-20kW",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 12000.0,
+      "maxPvPowerW": 24000.0,
+      "maxAcPowerW": 12000.0,
+      "maxEfficiency": 98.0,
+      "mpptCount": 4.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP66",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-035",
+      "manufacturer": "GoodWe",
+      "model": "GW5000-ES / EHB",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "sourceDocuments": [
+        "ES series hybrid"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-036",
+      "manufacturer": "GoodWe",
+      "model": "GW6000-ES",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 6000.0,
+      "maxPvPowerW": 12000.0,
+      "maxAcPowerW": 6000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-037",
+      "manufacturer": "GoodWe",
+      "model": "ET G2 / EHA series 5-10kW",
+      "type": "Hybrid",
+      "topology": "1/3",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV/LV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-038",
+      "manufacturer": "GoodWe",
+      "model": "GW8000-ES / 10kW 3-phase",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 8000.0,
+      "maxPvPowerW": 16000.0,
+      "maxAcPowerW": 8000.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48/HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-039",
+      "manufacturer": "Sungrow",
+      "model": "SHRS 5-6kW",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 9000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-040",
+      "manufacturer": "Sungrow",
+      "model": "SHRS 8-10kW",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 8000.0,
+      "maxPvPowerW": 12000.0,
+      "maxAcPowerW": 8000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-041",
+      "manufacturer": "Sungrow",
+      "model": "SH-RT / SH-T series",
+      "type": "Hybrid",
+      "topology": "1/3",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65/66",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-042",
+      "manufacturer": "Huawei",
+      "model": "SUN2000 L1 3-5kW",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 3000.0,
+      "maxPvPowerW": 6000.0,
+      "maxAcPowerW": 3000.0,
+      "maxEfficiency": 98.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": false,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-043",
+      "manufacturer": "Huawei",
+      "model": "SUN2000 M1 8-10kW",
+      "type": "Hybrid",
+      "topology": "1/3",
+      "nominalPowerW": 8000.0,
+      "maxPvPowerW": 16000.0,
+      "maxAcPowerW": 8000.0,
+      "maxEfficiency": 98.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": false,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-044",
+      "manufacturer": "Huawei",
+      "model": "SUN2000 series hybrid variants",
+      "type": "Hybrid",
+      "topology": "1/3",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 98.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": false,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-045",
+      "manufacturer": "Victron",
+      "model": "MultiPlus-II 3kVA 48V",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 3000.0,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 3000.0,
+      "maxEfficiency": 95.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP21/22",
+      "reviewFlags": [
+        "Puissance PV maximale non exploitable; non sélectionnable automatiquement"
+      ],
+      "sourceDocuments": [
+        "Premium off-grid capable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-046",
+      "manufacturer": "Victron",
+      "model": "MultiPlus-II 5kVA 48V",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 95.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP21",
+      "reviewFlags": [
+        "Puissance PV maximale non exploitable; non sélectionnable automatiquement"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-047",
+      "manufacturer": "Victron",
+      "model": "Quattro / Multi series higher",
+      "type": "Hybrid",
+      "topology": "1/3",
+      "nominalPowerW": 8000.0,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 8000.0,
+      "maxEfficiency": 95.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP21",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable; non sélectionnable automatiquement"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-048",
+      "manufacturer": "Sol-Ark",
+      "model": "15K",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 15000.0,
+      "maxPvPowerW": 19500.0,
+      "maxAcPowerW": 15000.0,
+      "maxEfficiency": 97.5,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "sourceDocuments": [
+        "US flagship"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-049",
+      "manufacturer": "Sol-Ark",
+      "model": "18K",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 18000.0,
+      "maxPvPowerW": 28000.0,
+      "maxAcPowerW": 18000.0,
+      "maxEfficiency": 97.5,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-050",
+      "manufacturer": "EG4",
+      "model": "18kPV",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 12000.0,
+      "maxPvPowerW": 18000.0,
+      "maxAcPowerW": 12000.0,
+      "maxEfficiency": 97.5,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Popular DIY"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-051",
+      "manufacturer": "EG4",
+      "model": "FlexBOSS21",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 12000.0,
+      "maxPvPowerW": 21000.0,
+      "maxAcPowerW": 12000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 3.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "High PV input"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-052",
+      "manufacturer": "Fronius",
+      "model": "Primo GEN24 Plus 5-6kW",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 9000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-053",
+      "manufacturer": "Fronius",
+      "model": "Primo GEN24 Plus 8-10kW",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 8000.0,
+      "maxPvPowerW": 12000.0,
+      "maxAcPowerW": 8000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-054",
+      "manufacturer": "Fronius",
+      "model": "Symo GEN24 Plus",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-055",
+      "manufacturer": "SolaX",
+      "model": "X1-Hybrid / VAST series",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "LV/HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-056",
+      "manufacturer": "SolaX",
+      "model": "X3-Hybrid G4",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-057",
+      "manufacturer": "Fox ESS",
+      "model": "H1 series",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "LV/HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-058",
+      "manufacturer": "Fox ESS",
+      "model": "H3 / KH series",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-059",
+      "manufacturer": "iStore / similar",
+      "model": "Hybrid Single Phase 5-6kW",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "LV/HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-060",
+      "manufacturer": "iStore",
+      "model": "Hybrid Three Phase 5-25kW",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-061",
+      "manufacturer": "Sigenergy",
+      "model": "Energy Controller Single Phase",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP66",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-062",
+      "manufacturer": "Sigenergy",
+      "model": "Energy Controller Three Phase",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 8000.0,
+      "maxPvPowerW": 16000.0,
+      "maxAcPowerW": 8000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP66",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-063",
+      "manufacturer": "SMA",
+      "model": "Sunny Boy Smart Energy",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 3600.0,
+      "maxPvPowerW": 7000.0,
+      "maxAcPowerW": 3600.0,
+      "maxEfficiency": 97.5,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-064",
+      "manufacturer": "SolarEdge",
+      "model": "Energy Hub / Home Hub",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 99.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Highest efficiency"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-065",
+      "manufacturer": "Veichi",
+      "model": "SISV-6.2K-H",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 6200.0,
+      "maxPvPowerW": 8000.0,
+      "maxAcPowerW": 6200.0,
+      "maxEfficiency": 98.0,
+      "mpptCount": 1.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Budget popular"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-066",
+      "manufacturer": "Veichi",
+      "model": "VHS / VHT series 6kW 3-phase",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 6000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 6000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 1.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-067",
+      "manufacturer": "SUMRY",
+      "model": "4000W Hybrid",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 4000.0,
+      "maxPvPowerW": 6000.0,
+      "maxAcPowerW": 4000.0,
+      "maxEfficiency": 90.0,
+      "mpptCount": 1.0,
+      "batteryVoltageRange": "24/48",
+      "backupPower": true,
+      "protectionClass": "IP20/65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Budget AIO"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-068",
+      "manufacturer": "SUNGOLDPOWER",
+      "model": "5000W UL1741",
+      "type": "Hybrid",
+      "topology": "1/Split",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 6000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 90.0,
+      "mpptCount": 1.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "UL certified"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-069",
+      "manufacturer": "SUNGOLDPOWER",
+      "model": "10000W / 12kW series",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 10000.0,
+      "maxPvPowerW": 15000.0,
+      "maxAcPowerW": 10000.0,
+      "maxEfficiency": 90.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-070",
+      "manufacturer": "Anjfylque / Aninerel",
+      "model": "12000W Hybrid",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 12000.0,
+      "maxPvPowerW": 18000.0,
+      "maxAcPowerW": 12000.0,
+      "maxEfficiency": 90.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-071",
+      "manufacturer": "ECO-WORTHY",
+      "model": "5000W 48V AIO",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 5500.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 90.0,
+      "mpptCount": 1.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-072",
+      "manufacturer": "Generic / Tier-1",
+      "model": "3kW Hybrid 48V",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 3000.0,
+      "maxPvPowerW": 4500.0,
+      "maxAcPowerW": 3000.0,
+      "maxEfficiency": 95.0,
+      "mpptCount": 1.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-073",
+      "manufacturer": "Generic / Tier-1",
+      "model": "5kW Hybrid 48V 1-phase",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 7500.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 96.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-074",
+      "manufacturer": "Generic / Tier-1",
+      "model": "8kW Hybrid 48V",
+      "type": "Hybrid",
+      "topology": "1/3",
+      "nominalPowerW": 8000.0,
+      "maxPvPowerW": 12000.0,
+      "maxAcPowerW": 8000.0,
+      "maxEfficiency": 96.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-075",
+      "manufacturer": "Generic / Tier-1",
+      "model": "10kW Hybrid 3-phase",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 10000.0,
+      "maxPvPowerW": 15000.0,
+      "maxAcPowerW": 10000.0,
+      "maxEfficiency": 96.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-076",
+      "manufacturer": "Generic / Tier-1",
+      "model": "12kW Hybrid 3-phase",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 12000.0,
+      "maxPvPowerW": 18000.0,
+      "maxAcPowerW": 12000.0,
+      "maxEfficiency": 96.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-077",
+      "manufacturer": "Generic HV",
+      "model": "High Voltage Hybrid 5-10kW",
+      "type": "Hybrid",
+      "topology": "1/3",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV 200-600",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-078",
+      "manufacturer": "Generic HV",
+      "model": "High Voltage Hybrid 15-20kW",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 15000.0,
+      "maxPvPowerW": 25000.0,
+      "maxAcPowerW": 15000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 3.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-079",
+      "manufacturer": "Deye",
+      "model": "SUN-3.6K-SG05LP1",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 3600.0,
+      "maxPvPowerW": 5000.0,
+      "maxAcPowerW": 3600.0,
+      "maxEfficiency": 97.6,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-080",
+      "manufacturer": "Deye",
+      "model": "SUN-30K / higher commercial",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 30000.0,
+      "maxPvPowerW": 50000.0,
+      "maxAcPowerW": 30000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 4.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-081",
+      "manufacturer": "Growatt",
+      "model": "SPF 5000 ES (off-grid hybrid capable)",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 6000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 90.0,
+      "mpptCount": 1.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP20",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-082",
+      "manufacturer": "Growatt",
+      "model": "SPE series hybrid",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 6000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 90.0,
+      "mpptCount": 1.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP20/65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-083",
+      "manufacturer": "GoodWe",
+      "model": "BT series / higher",
+      "type": "Hybrid",
+      "topology": "1/3",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-084",
+      "manufacturer": "Solis",
+      "model": "S6-EH3P10K 10kW 3-phase",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 10000.0,
+      "maxPvPowerW": 20000.0,
+      "maxAcPowerW": 10000.0,
+      "maxEfficiency": 97.8,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV/LV",
+      "backupPower": true,
+      "protectionClass": "IP66",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-085",
+      "manufacturer": "Huawei",
+      "model": "SUN2000-10KTL-M2",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 10000.0,
+      "maxPvPowerW": 20000.0,
+      "maxAcPowerW": 10000.0,
+      "maxEfficiency": 98.4,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": false,
+      "protectionClass": "IP65",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-086",
+      "manufacturer": "Sungrow",
+      "model": "SG / SH series commercial hybrid",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 10000.0,
+      "maxPvPowerW": 20000.0,
+      "maxAcPowerW": 10000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 3.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-087",
+      "manufacturer": "Fronius",
+      "model": "Symo 15kW class hybrid capable",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 15000.0,
+      "maxPvPowerW": 25000.0,
+      "maxAcPowerW": 15000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-088",
+      "manufacturer": "Victron",
+      "model": "MultiPlus 48/3000",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 3000.0,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 3000.0,
+      "maxEfficiency": 95.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP21",
+      "reviewFlags": [
+        "Puissance PV maximale non exploitable; non sélectionnable automatiquement"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-089",
+      "manufacturer": "Victron",
+      "model": "MultiPlus 48/5000",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 95.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP21",
+      "reviewFlags": [
+        "Puissance PV maximale non exploitable; non sélectionnable automatiquement"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-090",
+      "manufacturer": "Sol-Ark",
+      "model": "12K / lower models",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 12000.0,
+      "maxPvPowerW": 15000.0,
+      "maxAcPowerW": 12000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-091",
+      "manufacturer": "EG4",
+      "model": "12kPV / similar",
+      "type": "Hybrid",
+      "topology": "Split",
+      "nominalPowerW": 12000.0,
+      "maxPvPowerW": 15000.0,
+      "maxAcPowerW": 12000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-092",
+      "manufacturer": "SolaX",
+      "model": "X1-Hybrid 5.0 / 6.0",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "LV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-093",
+      "manufacturer": "Fox ESS",
+      "model": "H1-5.0 / H1-6.0",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "LV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-094",
+      "manufacturer": "Generic Chinese",
+      "model": "AIO 3kW 24V",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 3000.0,
+      "maxPvPowerW": 4000.0,
+      "maxAcPowerW": 3000.0,
+      "maxEfficiency": 90.0,
+      "mpptCount": 1.0,
+      "batteryVoltageRange": "24",
+      "backupPower": true,
+      "protectionClass": "IP20",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-095",
+      "manufacturer": "Generic Chinese",
+      "model": "AIO 6kW 48V",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 6000.0,
+      "maxPvPowerW": 8000.0,
+      "maxAcPowerW": 6000.0,
+      "maxEfficiency": 90.0,
+      "mpptCount": 1.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-096",
+      "manufacturer": "Generic",
+      "model": "High power 20-30kW hybrid 3-phase",
+      "type": "Hybrid",
+      "topology": "3",
+      "nominalPowerW": 20000.0,
+      "maxPvPowerW": 30000.0,
+      "maxAcPowerW": 20000.0,
+      "maxEfficiency": 96.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "48/HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-097",
+      "manufacturer": "Generic",
+      "model": "Micro hybrid / small 1-2kW",
+      "type": "Hybrid",
+      "topology": "1",
+      "nominalPowerW": 1000.0,
+      "maxPvPowerW": 1500.0,
+      "maxAcPowerW": 1000.0,
+      "maxEfficiency": 90.0,
+      "mpptCount": 1.0,
+      "batteryVoltageRange": "12/24",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-098",
+      "manufacturer": "Deye / Growatt parallel",
+      "model": "Multi-unit parallel systems",
+      "type": "Hybrid",
+      "topology": "1/3",
+      "nominalPowerW": 16000.0,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 16000.0,
+      "maxEfficiency": 97.0,
+      "batteryVoltageRange": "48",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance PV maximale non exploitable; non sélectionnable automatiquement"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-099",
+      "manufacturer": "Premium European",
+      "model": "Fronius / SMA / SolarEdge class",
+      "type": "Hybrid",
+      "topology": "1/3",
+      "nominalPowerW": 5000.0,
+      "maxPvPowerW": 10000.0,
+      "maxAcPowerW": 5000.0,
+      "maxEfficiency": 97.0,
+      "mpptCount": 2.0,
+      "batteryVoltageRange": "HV",
+      "backupPower": true,
+      "protectionClass": "IP65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-inverter-100",
+      "manufacturer": "Budget AIO",
+      "model": "Various 4-12kW all-in-one hybrid",
+      "type": "Hybrid",
+      "topology": "1/Split",
+      "nominalPowerW": 4000.0,
+      "maxPvPowerW": 6000.0,
+      "maxAcPowerW": 4000.0,
+      "maxEfficiency": 90.0,
+      "mpptCount": 1.0,
+      "batteryVoltageRange": "24/48",
+      "backupPower": true,
+      "protectionClass": "IP20-65",
+      "reviewFlags": [
+        "Puissance nominale source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
     }
   ]
 }

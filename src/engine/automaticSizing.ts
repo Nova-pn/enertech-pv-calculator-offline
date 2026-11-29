@@ -1,0 +1,116 @@
+import type { BatteryCatalogItem, InverterCatalogItem, RegulatorCatalogItem } from '../data/catalog';
+import { parseVoltageRange } from '../data/catalog';
+import type { Batterie, ConfigurationBatterie } from '../types';
+import { trouverConfigurationBatterie } from './calculations';
+
+export interface SelectionAutomatique<T> {
+  equipement: T | null;
+  raisons: string[];
+  candidatsCompatibles: number;
+}
+
+export interface BesoinOnduleurAutomatique {
+  puissanceMinW: number;
+  puissancePvW: number;
+  tensionBatterieV?: number;
+  architectureHybride?: boolean;
+}
+
+export interface BesoinRegulateurAutomatique {
+  type: 'MPPT' | 'PWM';
+  tensionBatterieV: number;
+  courantRecommandeA: number;
+  tensionPvVocV?: number;
+  puissancePvW?: number;
+}
+
+function voltageSupports(value: string | number | null | undefined, target: number): boolean {
+  if (typeof value === 'number') return value >= target;
+  if (!value) return false;
+  const range = parseVoltageRange(value);
+  if (range) return target >= range.min && target <= range.max;
+  const voltages = value.match(/\d+(?:\.\d+)?/g)?.map(Number) ?? [];
+  return voltages.some((v) => Math.abs(v - target) < 0.51);
+}
+
+function batteryAsEngineInput(item: BatteryCatalogItem): Batterie | null {
+  if (!item.nominalVoltage || !item.nominalCapacityAh || item.nominalVoltage <= 0 || item.nominalCapacityAh <= 0) return null;
+  const maxDod = item.recommendedDoD ?? item.maxDoD;
+  if (!maxDod || maxDod <= 0 || maxDod > 100) return null;
+  return {
+    tensionNominale: item.nominalVoltage,
+    capaciteAh: item.nominalCapacityAh,
+    technologie: item.technology.toLowerCase().includes('lithium') || item.technology.toLowerCase().includes('lifepo') ? 'Lithium' :
+      item.technology.toLowerCase().includes('agm') ? 'AGM' : item.technology.toLowerCase().includes('gel') ? 'GEL' :
+      item.technology.toLowerCase().includes('plomb') || item.technology.toLowerCase().includes('lead') ? 'Plomb' : 'Autre',
+    dodRecommande: maxDod / 100,
+    rendement: item.technology.toLowerCase().includes('lithium') || item.technology.toLowerCase().includes('lifepo') ? 0.95 : 0.9,
+  };
+}
+
+/** Choisit la batterie qui atteint le besoin avec le moins d'unités puis le moins de capacité excédentaire. */
+export function selectionnerBatterieAutomatique(
+  items: BatteryCatalogItem[],
+  capaciteAhRequise: number,
+  tensionSysteme: number,
+  puissanceOnduleurW?: number,
+): SelectionAutomatique<BatteryCatalogItem> & { configuration: ConfigurationBatterie | null } {
+  const candidats = items.flatMap((item) => {
+    const input = batteryAsEngineInput(item);
+    if (!input) return [];
+    const config = trouverConfigurationBatterie(input, capaciteAhRequise, tensionSysteme);
+    if (!config.compatible) return [];
+    const puissanceMax = item.maxPower ?? (item.maxDischargeCurrent && item.nominalVoltage ? item.maxDischargeCurrent * item.nominalVoltage : null);
+    if (puissanceOnduleurW && (!puissanceMax || puissanceMax * config.totalBatteries < puissanceOnduleurW)) return [];
+    return [{ item, config }];
+  });
+  const sorted = candidats.sort((a, b) =>
+    a.config.totalBatteries - b.config.totalBatteries ||
+    a.config.capaciteTotaleAh - b.config.capaciteTotaleAh ||
+    (a.item.nominalEnergyKWh ?? Number.POSITIVE_INFINITY) - (b.item.nominalEnergyKWh ?? Number.POSITIVE_INFINITY),
+  );
+  return {
+    equipement: sorted[0]?.item ?? null,
+    configuration: sorted[0]?.config ?? null,
+    candidatsCompatibles: sorted.length,
+    raisons: sorted[0] ? ['Équipement compatible retenu avec le nombre minimal d’unités et le plus faible excédent de capacité.'] : ['Aucune batterie du catalogue ne couvre simultanément la tension, la capacité et la puissance demandées.'],
+  };
+}
+
+/** Choisit le plus petit onduleur couvrant la puissance continue, le champ PV et la batterie si nécessaire. */
+export function selectionnerOnduleurAutomatique(
+  items: InverterCatalogItem[],
+  besoin: BesoinOnduleurAutomatique,
+): SelectionAutomatique<InverterCatalogItem> {
+  const candidats = items.filter((item) => {
+    if (!Number.isFinite(item.nominalPowerW) || item.nominalPowerW < besoin.puissanceMinW) return false;
+    if (!Number.isFinite(item.maxPvPowerW) || item.maxPvPowerW < besoin.puissancePvW) return false;
+    if (besoin.architectureHybride && besoin.tensionBatterieV && !voltageSupports(item.batteryVoltageRange, besoin.tensionBatterieV)) return false;
+    return true;
+  }).sort((a, b) => a.nominalPowerW - b.nominalPowerW || a.maxPvPowerW - b.maxPvPowerW);
+  return {
+    equipement: candidats[0] ?? null,
+    candidatsCompatibles: candidats.length,
+    raisons: candidats[0] ? ['Onduleur compatible retenu au plus près de la puissance requise, sans sous-dimensionnement.'] : ['Aucun onduleur du catalogue ne couvre simultanément la puissance AC, la puissance PV et la tension batterie demandées.'],
+  };
+}
+
+/** Choisit le calibre MPPT minimal couvrant courant, Voc et puissance à la tension système. */
+export function selectionnerRegulateurAutomatique(
+  items: RegulatorCatalogItem[],
+  besoin: BesoinRegulateurAutomatique,
+): SelectionAutomatique<RegulatorCatalogItem> {
+  const candidats = items.filter((item) => {
+    if (item.type !== besoin.type || item.maxChargeCurrentA < besoin.courantRecommandeA) return false;
+    if (!voltageSupports(item.batteryVoltage, besoin.tensionBatterieV)) return false;
+    if (besoin.tensionPvVocV && (typeof item.maxPvVoltageV !== 'number' || item.maxPvVoltageV < besoin.tensionPvVocV)) return false;
+    const maxPower = besoin.tensionBatterieV === 12 ? item.maxPvPowerW12v : besoin.tensionBatterieV === 24 ? item.maxPvPowerW24v : item.maxPvPowerW48v;
+    if (besoin.puissancePvW && maxPower !== null && maxPower !== undefined && maxPower < besoin.puissancePvW) return false;
+    return true;
+  }).sort((a, b) => a.maxChargeCurrentA - b.maxChargeCurrentA || (Number(a.maxPvVoltageV) || Infinity) - (Number(b.maxPvVoltageV) || Infinity));
+  return {
+    equipement: candidats[0] ?? null,
+    candidatsCompatibles: candidats.length,
+    raisons: candidats[0] ? ['Contrôleur compatible retenu avec le plus petit calibre couvrant le courant et les limites PV.'] : ['Aucun contrôleur du catalogue ne couvre simultanément la tension batterie, le courant et les limites PV demandés.'],
+  };
+}

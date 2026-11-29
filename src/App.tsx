@@ -9,6 +9,7 @@ import StepBattery from './components/StepBattery';
 import StepInverter from './components/StepInverter';
 import StepRegulator from './components/StepRegulator';
 import StepCabling from './components/StepCabling';
+import StepPump from './components/StepPump';
 import Results from './components/Results';
 import Suppliers from './components/Suppliers';
 import About from './components/About';
@@ -24,6 +25,7 @@ export default function App() {
     <Route path="dimensionnement/onduleur" element={<StepInverter />} />
     <Route path="dimensionnement/regulateur" element={<StepRegulator />} />
     <Route path="dimensionnement/cablage" element={<StepCabling />} />
+    <Route path="dimensionnement/pompes" element={<StepPump />} />
     <Route path="resultats" element={<Results />} />
     <Route path="fournisseurs" element={<Suppliers />} />
     <Route path="a-propos" element={<About />} />

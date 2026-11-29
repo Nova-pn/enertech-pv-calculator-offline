@@ -2189,6 +2189,1313 @@
         "Chemistry is supported as lead-acid/deep-cycle with raised-vent and antimony-alloy footnotes, but the reviewed CR-235 documents do not use the specific terms flooded/wet, AGM, or gel."
       ],
       "verificationLevel": "OFFICIEL_AVEC_REVUE"
+    },
+    {
+      "id": "csv-battery-001",
+      "manufacturer": "Vatrer",
+      "model": "12V 100Ah Self-Heating",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Self-heating + app monitoring"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-002",
+      "manufacturer": "Power Queen",
+      "model": "12V 100Ah Low-Temp / Group 31",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Group 31 drop-in"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-003",
+      "manufacturer": "Power Queen",
+      "model": "12V 100Ah Self-Heating",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Self-heating"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-004",
+      "manufacturer": "LiTime",
+      "model": "12V 100Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Popular budget"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-005",
+      "manufacturer": "LiTime",
+      "model": "12V 100Ah Xtra-Mini Group 22NF",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "cycleLife": 4000,
+      "sourceDocuments": [
+        "Compact"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-006",
+      "manufacturer": "LiTime",
+      "model": "12V 100Ah Trolling Motor",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Marine oriented"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-007",
+      "manufacturer": "ECO-WORTHY",
+      "model": "12V 100Ah Bluetooth",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Bluetooth"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-008",
+      "manufacturer": "Renogy",
+      "model": "12V 100Ah Pro Smart",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Self-heating possible"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-009",
+      "manufacturer": "Renogy",
+      "model": "Core Mini 12V 100Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Compact"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-010",
+      "manufacturer": "Battle Born",
+      "model": "12V 100Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Premium US brand 10yr warranty"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-011",
+      "manufacturer": "Redodo",
+      "model": "12V 100Ah Group 31",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Bluetooth versions available"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-012",
+      "manufacturer": "Redodo",
+      "model": "12V 165Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 165.0,
+      "nominalEnergyKWh": 2.112,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Bluetooth low-temp"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-013",
+      "manufacturer": "Redodo",
+      "model": "12V 200Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 200.0,
+      "nominalEnergyKWh": 2.56,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-014",
+      "manufacturer": "Ampere Time",
+      "model": "12V 100Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "cycleLife": 4000,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-015",
+      "manufacturer": "VEVOR",
+      "model": "12V 200Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 200.0,
+      "nominalEnergyKWh": 2.56,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Low-temp protection"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-016",
+      "manufacturer": "LiThink",
+      "model": "12.8V 280Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 280.0,
+      "nominalEnergyKWh": 3.584,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "High measured capacity"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-017",
+      "manufacturer": "Supervolt",
+      "model": "12.8V 100Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-018",
+      "manufacturer": "JUBE-Tech",
+      "model": "JU-12150 150Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 150.0,
+      "nominalEnergyKWh": 1.92,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-019",
+      "manufacturer": "CREABEST",
+      "model": "VB046 175Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 175.0,
+      "nominalEnergyKWh": 2.24,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Bluetooth"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-020",
+      "manufacturer": "Dynesspower",
+      "model": "24V 100Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 25.6,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 2.56,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "24V version"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-021",
+      "manufacturer": "Topwell",
+      "model": "TWE-12V100AH",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "330x172x215",
+      "weightKg": 12.0,
+      "sourceDocuments": [
+        "IP65 BMS"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-022",
+      "manufacturer": "Vatrer",
+      "model": "12V 300Ah Self-Heating",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 300.0,
+      "nominalEnergyKWh": 3.84,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Large capacity self-heating"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-023",
+      "manufacturer": "Dakota Lithium",
+      "model": "12V 100Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Long warranty"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-024",
+      "manufacturer": "SUPER EMPOWER",
+      "model": "12V 100Ah Group 24",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Group 24"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-025",
+      "manufacturer": "Hey Future",
+      "model": "12V 100Ah Bluetooth",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "IP67"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-026",
+      "manufacturer": "WattCycle",
+      "model": "12V 100Ah Smart Mini",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Bluetooth"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-028",
+      "manufacturer": "Generic Tier-1",
+      "model": "12V 50Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 50.0,
+      "nominalEnergyKWh": 0.64,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Small capacity"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-029",
+      "manufacturer": "Generic Tier-1",
+      "model": "12V 200Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 200.0,
+      "nominalEnergyKWh": 2.56,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-030",
+      "manufacturer": "Generic Tier-1",
+      "model": "12V 300Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 300.0,
+      "nominalEnergyKWh": 3.84,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-031",
+      "manufacturer": "Generic Tier-1",
+      "model": "24V 100Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 25.6,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 2.56,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-032",
+      "manufacturer": "Generic Tier-1",
+      "model": "24V 200Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 25.6,
+      "nominalCapacityAh": 200.0,
+      "nominalEnergyKWh": 5.12,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-033",
+      "manufacturer": "Generic Tier-1",
+      "model": "48V 100Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 51.2,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 5.12,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Server rack style common"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-034",
+      "manufacturer": "Generic Tier-1",
+      "model": "48V 200Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 51.2,
+      "nominalCapacityAh": 200.0,
+      "nominalEnergyKWh": 10.24,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-036",
+      "manufacturer": "Power Queen",
+      "model": "12V 200Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 200.0,
+      "nominalEnergyKWh": 2.56,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-037",
+      "manufacturer": "ECO-WORTHY",
+      "model": "12V 200Ah",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 200.0,
+      "nominalEnergyKWh": 2.56,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-038",
+      "manufacturer": "Renogy",
+      "model": "12V 200Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 200.0,
+      "nominalEnergyKWh": 2.56,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-039",
+      "manufacturer": "Battle Born",
+      "model": "12V 270Ah / GC2 style",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 270.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Golf cart / large"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-040",
+      "manufacturer": "Generic",
+      "model": "12V 100Ah Self-Heating various brands",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Common feature 2026"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-041",
+      "manufacturer": "Generic",
+      "model": "12V 100Ah Bluetooth various",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-042",
+      "manufacturer": "Generic",
+      "model": "12V 150Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 150.0,
+      "nominalEnergyKWh": 1.92,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-043",
+      "manufacturer": "Generic",
+      "model": "12V 175Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 175.0,
+      "nominalEnergyKWh": 2.24,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-044",
+      "manufacturer": "Generic",
+      "model": "24V 50Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 25.6,
+      "nominalCapacityAh": 50.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-045",
+      "manufacturer": "Generic",
+      "model": "48V 50Ah LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 51.2,
+      "nominalCapacityAh": 50.0,
+      "nominalEnergyKWh": 2.56,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-046",
+      "manufacturer": "LiTime / Power Queen style",
+      "model": "12V 100Ah Group 31 High Discharge",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "cycleLife": 4000,
+      "sourceDocuments": [
+        "High continuous A"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-047",
+      "manufacturer": "Generic Marine",
+      "model": "12V 100Ah Marine LiFePO4",
+      "technology": "LiFePO4",
+      "nominalVoltage": 12.8,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 1.28,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "ABYC oriented"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-048",
+      "manufacturer": "Generic Solar Rack",
+      "model": "48V 100Ah Server Rack",
+      "technology": "LiFePO4",
+      "nominalVoltage": 51.2,
+      "nominalCapacityAh": 100.0,
+      "nominalEnergyKWh": 5.12,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Home storage common"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-049",
+      "manufacturer": "Generic Solar Rack",
+      "model": "48V 200Ah Server Rack",
+      "technology": "LiFePO4",
+      "nominalVoltage": 51.2,
+      "nominalCapacityAh": 200.0,
+      "nominalEnergyKWh": 10.24,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-051",
+      "manufacturer": "Fuli",
+      "model": "FL121000GEL 12V 100Ah",
+      "technology": "Gel VRLA",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 100.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "330x173x217-222",
+      "weightKg": 30.5,
+      "sourceDocuments": [
+        "Deep cycle gel"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-052",
+      "manufacturer": "Fuli",
+      "model": "FL121500GEL 12V 150Ah",
+      "technology": "Gel VRLA",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 150.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "479x170x241",
+      "weightKg": 43.0,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-053",
+      "manufacturer": "Fuli",
+      "model": "FL122000GEL 12V 200Ah",
+      "technology": "Gel VRLA",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 200.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "521x238x217-222",
+      "weightKg": 64.8,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-054",
+      "manufacturer": "Fuli",
+      "model": "FL12900GEL 12V 90Ah",
+      "technology": "Gel VRLA",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 90.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "307x168x211-216",
+      "weightKg": 26.5,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-055",
+      "manufacturer": "Fuli",
+      "model": "FL12650GEL 12V 65Ah",
+      "technology": "Gel VRLA",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 65.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "350x165x175",
+      "weightKg": 21.0,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-056",
+      "manufacturer": "Fuli",
+      "model": "FL12550GEL 12V 55Ah",
+      "technology": "Gel VRLA",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 55.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "230x138x211-216",
+      "weightKg": 17.0,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-057",
+      "manufacturer": "Techfine / similar",
+      "model": "GEL12-150 12V 150Ah",
+      "technology": "Gel",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 150.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "485x170x240",
+      "weightKg": 41.2,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-058",
+      "manufacturer": "Supreme",
+      "model": "SPG12-100 12V 100Ah",
+      "technology": "Gel",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 100.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "330x173x212-218",
+      "weightKg": 31.2,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-059",
+      "manufacturer": "Generic",
+      "model": "12V 100Ah GEL Deep Cycle",
+      "technology": "Gel VRLA",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 100.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "330x171x214",
+      "sourceDocuments": [
+        "Common size"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-060",
+      "manufacturer": "Generic",
+      "model": "12V 200Ah GEL",
+      "technology": "Gel VRLA",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 200.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "522x240x218",
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-061",
+      "manufacturer": "Generic",
+      "model": "12V 180Ah GEL",
+      "technology": "Gel",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 180.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "530x209x214",
+      "weightKg": 53.0,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-062",
+      "manufacturer": "Generic",
+      "model": "12V 260Ah GEL S12-260GEL style",
+      "technology": "Gel VRLA",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 260.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "522x269x248",
+      "weightKg": 72.0,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-063",
+      "manufacturer": "Generic",
+      "model": "12V 7Ah GEL small",
+      "technology": "Gel",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 7.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "151x65x95",
+      "weightKg": 2.2,
+      "sourceDocuments": [
+        "UPS / small"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-064",
+      "manufacturer": "Generic",
+      "model": "12V 12Ah GEL",
+      "technology": "Gel",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 12.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "151x98x95",
+      "weightKg": 3.6,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-069",
+      "manufacturer": "Eagle / similar",
+      "model": "GEL12-100 12V 100Ah",
+      "technology": "Gel",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 100.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "330x171x214-220",
+      "weightKg": 29.5,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-070",
+      "manufacturer": "Generic",
+      "model": "12V 150Ah GEL Deep Cycle",
+      "technology": "Gel VRLA",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 150.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-071",
+      "manufacturer": "Renogy",
+      "model": "12V 100Ah Deep Cycle AGM",
+      "technology": "AGM",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 100.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Popular solar AGM -4 to 140F"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-072",
+      "manufacturer": "Renogy",
+      "model": "12V 200Ah Deep Cycle AGM",
+      "technology": "Large house bank",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 200.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-073",
+      "manufacturer": "UPG",
+      "model": "UB121000 Group 30H 12V 100Ah",
+      "technology": "AGM",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 100.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "UL recognized float + cyclic"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-074",
+      "manufacturer": "UPLUS",
+      "model": "LDC12-100M Group 27 Lead-Carbon",
+      "technology": "Lead-Carbon AGM hybrid",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 100.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "approx 306x168x208",
+      "weightKg": 27.2,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-075",
+      "manufacturer": "VMAX",
+      "model": "MR127-100 12V 100Ah Group 27",
+      "technology": "AGM",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 100.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "sourceDocuments": [
+        "Deep cycle trolling"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-076",
+      "manufacturer": "Mighty Max",
+      "model": "MM-G31M 12V 110Ah Group 31M",
+      "technology": "Dual purpose marine",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 110.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-077",
+      "manufacturer": "Mighty Max",
+      "model": "MM-G24M 12V 90Ah",
+      "technology": "Group 24M",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 90.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-078",
+      "manufacturer": "Weize",
+      "model": "12V 100Ah Deep Cycle AGM",
+      "technology": "AGM",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 100.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "dimensions": "330x171x214",
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-079",
+      "manufacturer": "Interstate",
+      "model": "Group 31M 100Ah Marine/RV AGM",
+      "technology": "825 CCA dual purpose",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 100.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-080",
+      "manufacturer": "Optima",
+      "model": "BlueTop D31M",
+      "technology": "Marine dual purpose",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 75.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-081",
+      "manufacturer": "Odyssey",
+      "model": "Extreme 65-PC1750",
+      "technology": "High performance 950 CCA",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 74.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-082",
+      "manufacturer": "VMAXTANKS",
+      "model": "SLR125 12V 125Ah",
+      "technology": "Solar / RV deep cycle",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 125.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-083",
+      "manufacturer": "Generic",
+      "model": "12V 50Ah Deep Cycle AGM",
+      "technology": "Small marine / kayak",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 50.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-088",
+      "manufacturer": "Generic",
+      "model": "12V 200Ah AGM Deep Cycle",
+      "technology": "Large",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 200.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-090",
+      "manufacturer": "Generic",
+      "model": "Start-Stop AGM Group 48/H6 70Ah",
+      "technology": "Automotive start-stop",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 70.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-091",
+      "manufacturer": "Flooded Lead-Acid",
+      "model": "Deep Cycle 12V 100Ah Trojan style",
+      "technology": "Requires maintenance watering",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 100.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-battery-098",
+      "manufacturer": "Lead-Carbon",
+      "model": "12V Lead-Carbon hybrid",
+      "technology": "Improved cycle vs standard AGM",
+      "nominalVoltage": 12.0,
+      "nominalCapacityAh": 100.0,
+      "maxDoD": null,
+      "recommendedDoD": null,
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; DoD et courants non publiés dans la source"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
     }
   ]
 }

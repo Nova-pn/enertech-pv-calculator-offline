@@ -45,6 +45,12 @@ export default function Home() {
               >
                 {t('learnMore')}
               </Link>
+              <Link
+                to="/dimensionnement/pompes"
+                className="inline-flex items-center gap-2 border border-sun/60 hover:border-sun text-sun font-body font-medium px-6 py-3 rounded-md transition-colors"
+              >
+                Pompes solaires
+              </Link>
             </div>
           </div>
         </div>

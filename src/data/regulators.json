@@ -1086,6 +1086,3574 @@
         "IP32/IP33 conflict; legacy XTRA3210N must not merge with G3/G3 BLE"
       ],
       "verificationLevel": "RECHERCHE_OFFICIELLE — CONFLIT IP À REVOIR"
+    },
+    {
+      "id": "csv-regulator-001",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar MPPT 75/15",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 15.0,
+      "maxPvVoltageV": 75.0,
+      "maxPvVoltageVRaw": "75",
+      "maxPvPowerW12v": 220.0,
+      "maxPvPowerW24v": 440.0,
+      "maxPvPowerW48v": null,
+      "communication": "Bluetooth",
+      "sourceDocuments": [
+        "Premium small"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-002",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar MPPT 100/20",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 290.0,
+      "maxPvPowerW24v": 580.0,
+      "maxPvPowerW48v": 1160.0,
+      "communication": "Bluetooth",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-003",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar MPPT 100/30",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 440.0,
+      "maxPvPowerW24v": 880.0,
+      "maxPvPowerW48v": null,
+      "communication": "Bluetooth",
+      "sourceDocuments": [
+        "Best overall many reviews"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-004",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar MPPT 100/50",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 50.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 700.0,
+      "maxPvPowerW24v": 1400.0,
+      "maxPvPowerW48v": null,
+      "communication": "Bluetooth",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-005",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar MPPT 150/35",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 35.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 500.0,
+      "maxPvPowerW24v": 1000.0,
+      "maxPvPowerW48v": 2000.0,
+      "communication": "Bluetooth",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-006",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar MPPT 150/45",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 45.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 650.0,
+      "maxPvPowerW24v": 1300.0,
+      "maxPvPowerW48v": 2600.0,
+      "communication": "Bluetooth",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-007",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar MPPT 150/60",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 860.0,
+      "maxPvPowerW24v": 1720.0,
+      "maxPvPowerW48v": 3440.0,
+      "communication": "Bluetooth",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-008",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar MPPT 150/70",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 70.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 1000.0,
+      "maxPvPowerW24v": 2000.0,
+      "maxPvPowerW48v": 4000.0,
+      "communication": "Bluetooth",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-009",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar MPPT 250/60",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 250.0,
+      "maxPvVoltageVRaw": "250",
+      "maxPvPowerW12v": 860.0,
+      "maxPvPowerW24v": 1720.0,
+      "maxPvPowerW48v": 3440.0,
+      "communication": "Bluetooth high Voc",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-010",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar MPPT 250/70",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 70.0,
+      "maxPvVoltageV": 250.0,
+      "maxPvVoltageVRaw": "250",
+      "maxPvPowerW12v": 1000.0,
+      "maxPvPowerW24v": 2000.0,
+      "maxPvPowerW48v": 4000.0,
+      "communication": "Bluetooth",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-011",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar MPPT 250/100",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 100.0,
+      "maxPvVoltageV": 250.0,
+      "maxPvVoltageVRaw": "250",
+      "maxPvPowerW12v": 1450.0,
+      "maxPvPowerW24v": 2900.0,
+      "maxPvPowerW48v": 5800.0,
+      "communication": "Bluetooth large",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-012",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 1210AN",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": 260.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD optional BT",
+      "sourceDocuments": [
+        "Tracer AN series"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-013",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 2210AN",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 260.0,
+      "maxPvPowerW24v": 520.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-014",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 3210AN",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 390.0,
+      "maxPvPowerW24v": 780.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-015",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 4210AN",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 520.0,
+      "maxPvPowerW24v": 1040.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "sourceDocuments": [
+        "Popular budget"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-016",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 5210AN",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 50.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 625.0,
+      "maxPvPowerW24v": 1250.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-017",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 5415AN",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 50.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 625.0,
+      "maxPvPowerW24v": 1250.0,
+      "maxPvPowerW48v": 2500.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-018",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 6415AN",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 750.0,
+      "maxPvPowerW24v": 1500.0,
+      "maxPvPowerW48v": 3000.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-019",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 8415AN",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 80.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 1000.0,
+      "maxPvPowerW24v": 2000.0,
+      "maxPvPowerW48v": 4000.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-020",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 10415AN",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 100.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 1250.0,
+      "maxPvPowerW24v": 2500.0,
+      "maxPvPowerW48v": 5000.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-021",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 5420AN",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 50.0,
+      "maxPvVoltageV": 200.0,
+      "maxPvVoltageVRaw": "200",
+      "maxPvPowerW12v": 625.0,
+      "maxPvPowerW24v": 1250.0,
+      "maxPvPowerW48v": 2500.0,
+      "communication": "LCD high Voc",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-022",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 6420AN",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 200.0,
+      "maxPvVoltageVRaw": "200",
+      "maxPvPowerW12v": 750.0,
+      "maxPvPowerW24v": 1500.0,
+      "maxPvPowerW48v": 3000.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-023",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 8420AN",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 80.0,
+      "maxPvVoltageV": 200.0,
+      "maxPvVoltageVRaw": "200",
+      "maxPvPowerW12v": 1000.0,
+      "maxPvPowerW24v": 2000.0,
+      "maxPvPowerW48v": 4000.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-024",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 10420AN",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 100.0,
+      "maxPvVoltageV": 200.0,
+      "maxPvVoltageVRaw": "200",
+      "maxPvPowerW12v": 1250.0,
+      "maxPvPowerW24v": 2500.0,
+      "maxPvPowerW48v": 5000.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-025",
+      "type": "MPPT",
+      "manufacturer": "Renogy",
+      "model": "Rover 20A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 260.0,
+      "maxPvPowerW24v": 520.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD/BT versions",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-026",
+      "type": "MPPT",
+      "manufacturer": "Renogy",
+      "model": "Rover 30A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 400.0,
+      "maxPvPowerW24v": 800.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-027",
+      "type": "MPPT",
+      "manufacturer": "Renogy",
+      "model": "Rover 40A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 520.0,
+      "maxPvPowerW24v": 1040.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD + Bluetooth",
+      "sourceDocuments": [
+        "Very popular"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-028",
+      "type": "MPPT",
+      "manufacturer": "Renogy",
+      "model": "Rover 60A",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 800.0,
+      "maxPvPowerW24v": 1600.0,
+      "maxPvPowerW48v": 3200.0,
+      "communication": "LCD/BT",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-029",
+      "type": "MPPT",
+      "manufacturer": "Renogy",
+      "model": "Rover 100A",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 100.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 1300.0,
+      "maxPvPowerW24v": 2600.0,
+      "maxPvPowerW48v": 5200.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-030",
+      "type": "MPPT",
+      "manufacturer": "LiTime",
+      "model": "30A MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 400.0,
+      "maxPvPowerW24v": 800.0,
+      "maxPvPowerW48v": null,
+      "communication": "Bluetooth",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-031",
+      "type": "MPPT",
+      "manufacturer": "LiTime",
+      "model": "60A MPPT",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 800.0,
+      "maxPvPowerW24v": 1600.0,
+      "maxPvPowerW48v": 3200.0,
+      "communication": "Bluetooth",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-032",
+      "type": "MPPT",
+      "manufacturer": "LiTime",
+      "model": "100A MPPT",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 100.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150+",
+      "maxPvPowerW12v": 1300.0,
+      "maxPvPowerW24v": 2600.0,
+      "maxPvPowerW48v": null,
+      "communication": "Bluetooth",
+      "reviewFlags": [
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-035",
+      "type": "MPPT",
+      "manufacturer": "Morningstar",
+      "model": "GenStar MPPT 100",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 100.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150+",
+      "maxPvPowerW12v": 1450.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Network fanless",
+      "reviewFlags": [
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-036",
+      "type": "MPPT",
+      "manufacturer": "Rich Solar",
+      "model": "40A MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 520.0,
+      "maxPvPowerW24v": 1040.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-037",
+      "type": "MPPT",
+      "manufacturer": "Rich Solar",
+      "model": "60A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 800.0,
+      "maxPvPowerW24v": 1600.0,
+      "maxPvPowerW48v": 3200.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-038",
+      "type": "MPPT",
+      "manufacturer": "HQST",
+      "model": "60A MPPT",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 800.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Bluetooth",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-039",
+      "type": "MPPT",
+      "manufacturer": "HQST",
+      "model": "100A MPPT",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 100.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150+",
+      "maxPvPowerW12v": 1300.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Bluetooth parallel",
+      "reviewFlags": [
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-040",
+      "type": "MPPT",
+      "manufacturer": "Power Queen",
+      "model": "30A MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 400.0,
+      "maxPvPowerW24v": 800.0,
+      "maxPvPowerW48v": null,
+      "communication": "Bluetooth",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-041",
+      "type": "MPPT",
+      "manufacturer": "Generic Tier-1",
+      "model": "10A MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50-100",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": 260.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Small systems"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-042",
+      "type": "MPPT",
+      "manufacturer": "Generic Tier-1",
+      "model": "20A MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 260.0,
+      "maxPvPowerW24v": 520.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-043",
+      "type": "MPPT",
+      "manufacturer": "Generic Tier-1",
+      "model": "30A MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 390.0,
+      "maxPvPowerW24v": 780.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD/BT",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-044",
+      "type": "MPPT",
+      "manufacturer": "Generic Tier-1",
+      "model": "40A MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 520.0,
+      "maxPvPowerW24v": 1040.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD/BT",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-045",
+      "type": "MPPT",
+      "manufacturer": "Generic Tier-1",
+      "model": "50A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 50.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100-150",
+      "maxPvPowerW12v": 650.0,
+      "maxPvPowerW24v": 1300.0,
+      "maxPvPowerW48v": 2600.0,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-046",
+      "type": "MPPT",
+      "manufacturer": "Generic Tier-1",
+      "model": "60A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 800.0,
+      "maxPvPowerW24v": 1600.0,
+      "maxPvPowerW48v": 3200.0,
+      "communication": "LCD/BT",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-047",
+      "type": "MPPT",
+      "manufacturer": "Generic Tier-1",
+      "model": "80A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 80.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 1000.0,
+      "maxPvPowerW24v": 2000.0,
+      "maxPvPowerW48v": 4000.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-048",
+      "type": "MPPT",
+      "manufacturer": "Generic Tier-1",
+      "model": "100A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 100.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150-200",
+      "maxPvPowerW12v": 1300.0,
+      "maxPvPowerW24v": 2600.0,
+      "maxPvPowerW48v": 5200.0,
+      "communication": "LCD/BT",
+      "reviewFlags": [
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-049",
+      "type": "MPPT",
+      "manufacturer": "Midnite",
+      "model": "Classic 150",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Advanced features",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Off-grid premium"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-050",
+      "type": "MPPT",
+      "manufacturer": "Outback",
+      "model": "FM60 / FM80",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Network",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Premium"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-051",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar 75/10",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 75.0,
+      "maxPvVoltageVRaw": "75",
+      "maxPvPowerW12v": 145.0,
+      "maxPvPowerW24v": 290.0,
+      "maxPvPowerW48v": null,
+      "communication": "Bluetooth",
+      "sourceDocuments": [
+        "Very small"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-052",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 1206AN",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 60.0,
+      "maxPvVoltageVRaw": "60",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": 260.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "sourceDocuments": [
+        "Low Voc"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-053",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 2206AN",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 60.0,
+      "maxPvVoltageVRaw": "60",
+      "maxPvPowerW12v": 260.0,
+      "maxPvPowerW24v": 520.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-054",
+      "type": "MPPT",
+      "manufacturer": "Renogy",
+      "model": "Rover Lite 20A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 260.0,
+      "maxPvPowerW24v": 520.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-055",
+      "type": "MPPT",
+      "manufacturer": "Renogy",
+      "model": "Rover Elite / higher",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "BT",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-056",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "150V 30A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 400.0,
+      "maxPvPowerW24v": 800.0,
+      "maxPvPowerW48v": 1600.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-057",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "150V 40A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 520.0,
+      "maxPvPowerW24v": 1040.0,
+      "maxPvPowerW48v": 2080.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-058",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "150V 50A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 50.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 650.0,
+      "maxPvPowerW24v": 1300.0,
+      "maxPvPowerW48v": 2600.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-059",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "200V 60A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 200.0,
+      "maxPvVoltageVRaw": "200",
+      "maxPvPowerW12v": 800.0,
+      "maxPvPowerW24v": 1600.0,
+      "maxPvPowerW48v": 3200.0,
+      "communication": "LCD high string",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-060",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "250V 70A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 70.0,
+      "maxPvVoltageV": 250.0,
+      "maxPvVoltageVRaw": "250",
+      "maxPvPowerW12v": 1000.0,
+      "maxPvPowerW24v": 2000.0,
+      "maxPvPowerW48v": 4000.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-061",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "BlueSolar MPPT (non-smart versions)",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 15.0,
+      "maxPvVoltageV": 75.0,
+      "maxPvVoltageVRaw": "75-250",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "No BT base",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Cheaper Victron"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-062",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer BN series older",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Legacy"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-063",
+      "type": "MPPT",
+      "manufacturer": "Generic Chinese",
+      "model": "All-in-one MPPT 30-60A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Budget"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-064",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "Parallel capable 100A+",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 100.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150+",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "BT",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Large systems"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-065",
+      "type": "MPPT",
+      "manufacturer": "Morningstar",
+      "model": "ProStar MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 25.0,
+      "maxPvVoltageV": 120.0,
+      "maxPvVoltageVRaw": "120",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Reliable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-066",
+      "type": "MPPT",
+      "manufacturer": "Schneider / Xantrex",
+      "model": "MPPT series",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Network",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-067",
+      "type": "MPPT",
+      "manufacturer": "SMA / other",
+      "model": "Integrated or external MPPT",
+      "batteryVoltage": "Various",
+      "maxChargeCurrentA": 0,
+      "maxPvVoltageVRaw": "Various",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "System specific",
+      "reviewFlags": [
+        "Courant source non numérique; non sélectionnable automatiquement",
+        "Tension PV maximale non exploitable",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-068",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "Waterproof IP67 MPPT 20-40A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Marine / outdoor"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-069",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "Dual MPPT input controllers",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Multiple strings"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-070",
+      "type": "MPPT",
+      "manufacturer": "LiTime / Power Queen style",
+      "model": "50A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 50.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 650.0,
+      "maxPvPowerW24v": 1300.0,
+      "maxPvPowerW48v": null,
+      "communication": "BT",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-071",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "48V focused 20-40A",
+      "batteryVoltage": "48",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100-150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": 1000.0,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-072",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar 100/15",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 15.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 220.0,
+      "maxPvPowerW24v": 440.0,
+      "maxPvPowerW48v": null,
+      "communication": "Bluetooth",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-073",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer 4215AN",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 520.0,
+      "maxPvPowerW24v": 1040.0,
+      "maxPvPowerW48v": 2080.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-074",
+      "type": "MPPT",
+      "manufacturer": "Renogy",
+      "model": "Rover 10A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": 260.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-075",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "High current 120A+ MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 120.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150-250",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD/BT",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Commercial"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-076",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "Low cost 15A MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 15.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 200.0,
+      "maxPvPowerW24v": 400.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-077",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "25A MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 25.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 325.0,
+      "maxPvPowerW24v": 650.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-078",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "35A MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 35.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": 450.0,
+      "maxPvPowerW24v": 900.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-079",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "45A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 45.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 600.0,
+      "maxPvPowerW24v": 1200.0,
+      "maxPvPowerW48v": 2400.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-080",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "55A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 55.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 700.0,
+      "maxPvPowerW24v": 1400.0,
+      "maxPvPowerW48v": 2800.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-081",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "70A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 70.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 900.0,
+      "maxPvPowerW24v": 1800.0,
+      "maxPvPowerW48v": 3600.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-082",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "90A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 90.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": 1200.0,
+      "maxPvPowerW24v": 2400.0,
+      "maxPvPowerW48v": 4800.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-083",
+      "type": "MPPT",
+      "manufacturer": "Victron",
+      "model": "SmartSolar VE.Can versions",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150-250",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "VE.Can network",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-084",
+      "type": "MPPT",
+      "manufacturer": "Epever",
+      "model": "Tracer AN with MT50 meter",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100-200",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "External meter",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-085",
+      "type": "MPPT",
+      "manufacturer": "Renogy",
+      "model": "Commander / higher series",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "BT advanced",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-086",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "Bluetooth only no LCD",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "BT only",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "App focused"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-087",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "With load output MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Load control"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-088",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "Temperature sensor included",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100-150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Better battery care"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-089",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "RS485 / Modbus capable",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Communication",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-090",
+      "type": "MPPT",
+      "manufacturer": "Morningstar",
+      "model": "SunSaver MPPT",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 15.0,
+      "maxPvVoltageV": 75.0,
+      "maxPvVoltageVRaw": "75",
+      "maxPvPowerW12v": 200.0,
+      "maxPvPowerW24v": 400.0,
+      "maxPvPowerW48v": null,
+      "communication": "Simple",
+      "sourceDocuments": [
+        "Reliable small"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-091",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "Fan cooled high power",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Active cooling"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-092",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "Fanless design",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100-150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Quiet"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-093",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "Automotive / RV specific",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Negative ground"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-094",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "Marine IP65/67",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Salt resistant"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-095",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "Portable suitcase integrated",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50-100",
+      "maxPvPowerW12v": 100.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Simple",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Portable kits"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-096",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "48V only high current",
+      "batteryVoltage": "48",
+      "maxChargeCurrentA": 50.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150-200",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": 2400.0,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-097",
+      "type": "MPPT",
+      "manufacturer": "Generic",
+      "model": "Multi-voltage auto detect",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 100.0,
+      "maxPvVoltageVRaw": "100-150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-098",
+      "type": "MPPT",
+      "manufacturer": "Victron / Epever / Renogy parallel",
+      "model": "Multiple units",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 0,
+      "maxPvVoltageVRaw": "Various",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Network",
+      "reviewFlags": [
+        "Courant source non numérique; non sélectionnable automatiquement",
+        "Tension PV maximale non exploitable",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Large arrays"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-099",
+      "type": "MPPT",
+      "manufacturer": "Premium",
+      "model": "Outback / Midnite / Morningstar class",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 150.0,
+      "maxPvVoltageVRaw": "150+",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Advanced",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Long life"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-100",
+      "type": "MPPT",
+      "manufacturer": "Budget AIO",
+      "model": "Various Chinese 10-100A MPPT",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 60.0,
+      "maxPvVoltageVRaw": "60-150",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Entry level"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-101",
+      "type": "PWM",
+      "manufacturer": "Renogy",
+      "model": "Wanderer 10A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": 260.0,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "sourceDocuments": [
+        "Best budget PWM"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-102",
+      "type": "PWM",
+      "manufacturer": "Renogy",
+      "model": "Wanderer 20A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 260.0,
+      "maxPvPowerW24v": 520.0,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-103",
+      "type": "PWM",
+      "manufacturer": "Renogy",
+      "model": "Wanderer 30A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 390.0,
+      "maxPvPowerW24v": 780.0,
+      "maxPvPowerW48v": null,
+      "communication": "LED/Li versions",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-104",
+      "type": "PWM",
+      "manufacturer": "Renogy",
+      "model": "Wanderer Li 30A",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 390.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED lithium ready",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-105",
+      "type": "PWM",
+      "manufacturer": "Renogy",
+      "model": "Voyager 20A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 260.0,
+      "maxPvPowerW24v": 520.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD IP67",
+      "sourceDocuments": [
+        "Waterproof"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-106",
+      "type": "PWM",
+      "manufacturer": "Renogy",
+      "model": "Adventurer 30A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 390.0,
+      "maxPvPowerW24v": 780.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD flush mount",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-107",
+      "type": "PWM",
+      "manufacturer": "Morningstar",
+      "model": "SunSaver 10A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": 260.0,
+      "maxPvPowerW48v": null,
+      "communication": "Simple",
+      "sourceDocuments": [
+        "Very reliable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-108",
+      "type": "PWM",
+      "manufacturer": "Morningstar",
+      "model": "SunSaver 20A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 260.0,
+      "maxPvPowerW24v": 520.0,
+      "maxPvPowerW48v": null,
+      "communication": "Simple",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-109",
+      "type": "PWM",
+      "manufacturer": "Morningstar",
+      "model": "TriStar 45A PWM",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 45.0,
+      "maxPvVoltageV": 125.0,
+      "maxPvVoltageVRaw": "125",
+      "maxPvPowerW12v": 600.0,
+      "maxPvPowerW24v": 1200.0,
+      "maxPvPowerW48v": 2400.0,
+      "communication": "Network optional",
+      "sourceDocuments": [
+        "Premium PWM"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-110",
+      "type": "PWM",
+      "manufacturer": "Morningstar",
+      "model": "TriStar 60A PWM",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 125.0,
+      "maxPvVoltageVRaw": "125",
+      "maxPvPowerW12v": 800.0,
+      "maxPvPowerW24v": 1600.0,
+      "maxPvPowerW48v": 3200.0,
+      "communication": "Network",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-111",
+      "type": "PWM",
+      "manufacturer": "Epever",
+      "model": "LandStar / ViewStar PWM series",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Common"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-112",
+      "type": "PWM",
+      "manufacturer": "Epever",
+      "model": "VS / LS series 10-30A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": 390.0,
+      "maxPvPowerW48v": null,
+      "communication": "LED/LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-113",
+      "type": "PWM",
+      "manufacturer": "BougeRV",
+      "model": "30A PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 390.0,
+      "maxPvPowerW24v": 780.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD USB",
+      "sourceDocuments": [
+        "Lithium ready"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-114",
+      "type": "PWM",
+      "manufacturer": "Anern",
+      "model": "30A PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 390.0,
+      "maxPvPowerW24v": 780.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD timer",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-115",
+      "type": "PWM",
+      "manufacturer": "PowMr",
+      "model": "30A PWM",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD multi voltage",
+      "reviewFlags": [
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-116",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "10A PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": 260.0,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "sourceDocuments": [
+        "Very cheap"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-117",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "15A PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 15.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 195.0,
+      "maxPvPowerW24v": 390.0,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-118",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "20A PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 260.0,
+      "maxPvPowerW24v": 520.0,
+      "maxPvPowerW48v": null,
+      "communication": "LED/LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-119",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "25A PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 25.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 325.0,
+      "maxPvPowerW24v": 650.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-120",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "30A PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 390.0,
+      "maxPvPowerW24v": 780.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD USB common",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-121",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "40A PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 520.0,
+      "maxPvPowerW24v": 1040.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-122",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "50A PWM",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 50.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 650.0,
+      "maxPvPowerW24v": 1300.0,
+      "maxPvPowerW48v": 2600.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-123",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "60A PWM",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 800.0,
+      "maxPvPowerW24v": 1600.0,
+      "maxPvPowerW48v": 3200.0,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-124",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Lithium ready 20-30A PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 260.0,
+      "maxPvPowerW24v": 390.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD LiFePO4",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-125",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "With dual USB 10-30A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD USB",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-126",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Waterproof IP67 10-20A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Outdoor / marine"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-127",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Flush mount 20-30A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "RV panels"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-128",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Negative ground PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Vehicle friendly"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-129",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Timer / load control PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Lighting systems"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-130",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Multi voltage 12-48V PWM",
+      "batteryVoltage": "12/24/36/48",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-131",
+      "type": "PWM",
+      "manufacturer": "Morningstar",
+      "model": "ProStar PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 15.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Reliable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-132",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Basic LED only no display",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 5.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 65.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Ultra budget"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-133",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "With temperature compensation",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-134",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Equalization capable PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD lead-acid",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-135",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Street light dedicated PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Timer",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Solar street lights"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-136",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Portable kit PWM 5-10A",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 5.0,
+      "maxPvVoltageV": 30.0,
+      "maxPvVoltageVRaw": "30-50",
+      "maxPvPowerW12v": 65.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Simple",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Small kits"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-137",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "High current 80A PWM",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 80.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 1000.0,
+      "maxPvPowerW24v": 2000.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "sourceDocuments": [
+        "Large but rare PWM"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-138",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "100A PWM",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 100.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 1300.0,
+      "maxPvPowerW24v": 2600.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "sourceDocuments": [
+        "Rare high power PWM"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-139",
+      "type": "PWM",
+      "manufacturer": "Renogy",
+      "model": "Wanderer series variations",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED/Li",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-140",
+      "type": "PWM",
+      "manufacturer": "Epever",
+      "model": "LandStar EW / other",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-141",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Chinese no-name 10A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "sourceDocuments": [
+        "Mass market"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-142",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Chinese 20A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 260.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED/LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-143",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Chinese 30A with USB",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 390.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD USB",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-144",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Chinese 40A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 520.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-145",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Chinese 50A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 50.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 650.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-146",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Chinese 60A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 780.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-147",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "With battery type selector",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "AGM/Gel/Flooded/Li"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-148",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Over discharge protection focus",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Load protect"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-149",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Simple 3-stage PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Basic"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-150",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "4-stage PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Better charging"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-151",
+      "type": "PWM",
+      "manufacturer": "Morningstar",
+      "model": "SunLight / other PWM",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Simple lighting",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-152",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "RV specific flush",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-153",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Marine waterproof",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD IP67",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-154",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Agricultural / farm",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Tough"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-155",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Backup system PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-156",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Low self-consumption",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Efficient standby"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-157",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "With remote meter option",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD + remote",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-158",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Parallel capable rare PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-159",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "12V only small",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 5.0,
+      "maxPvVoltageV": 30.0,
+      "maxPvVoltageVRaw": "30-50",
+      "maxPvPowerW12v": 65.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Tiny systems"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-160",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "24V preferred",
+      "batteryVoltage": "24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": 520.0,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-161",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "48V PWM",
+      "batteryVoltage": "48",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": 1500.0,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Less common"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-162",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "With short circuit protection",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-163",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Reverse polarity protected",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED/LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-164",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Over temperature protect",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-165",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Budget no brand 10A",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-166",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Budget 20A LCD",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 260.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-167",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Budget 30A dual USB",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 390.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD USB",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-168",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Mid-range 40A",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 520.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-169",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Mid-range 50A multi-V",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 50.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 650.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-170",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "High 60A multi-V",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 60.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 780.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-171",
+      "type": "PWM",
+      "manufacturer": "Renogy / similar",
+      "model": "Li specific PWM",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED Li",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-172",
+      "type": "PWM",
+      "manufacturer": "Epever / similar",
+      "model": "ViewStar PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-173",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Street / garden light",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 5.0,
+      "maxPvVoltageV": 30.0,
+      "maxPvVoltageVRaw": "30-50",
+      "maxPvPowerW12v": 65.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Timer",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Lighting"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-174",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Kit included PWM",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Simple",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "With panels"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-175",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Industrial PWM",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD tough",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-176",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Low cost Amazon style",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED/LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Mass market"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-177",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "With display backlight",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-178",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Auto 12/24 detect",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-179",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Manual voltage select",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-180",
+      "type": "PWM",
+      "manufacturer": "Morningstar",
+      "model": "Reliable long life PWM",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50-125",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Simple/Network",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Tension PV source fournie comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Premium"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-181",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Fanless",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-182",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "With heat sink",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-183",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Compact size",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 5.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 65.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée"
+      ],
+      "sourceDocuments": [
+        "Space limited"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-184",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Wall mount",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-185",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "DIN rail rare",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD industrial",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-186",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "With RS485 rare PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "Communication",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-187",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "App Bluetooth rare PWM",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "BT",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Less common"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-188",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Basic protection only",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-189",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Full protection suite",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-190",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Equalize every X days",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD lead-acid",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-191",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Float focus",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-192",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Boost + float",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-193",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "4 stage full",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 30.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-194",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Lithium profile fixed",
+      "batteryVoltage": "12",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": 130.0,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-195",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "User adjustable",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 20.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD advanced",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-196",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Load output timed",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD lighting",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-197",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "No load output pure charge",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 10.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED/LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-198",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "High reliability industrial",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 40.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-199",
+      "type": "PWM",
+      "manufacturer": "Generic",
+      "model": "Entry level Chinese",
+      "batteryVoltage": "12/24",
+      "maxChargeCurrentA": 5.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Cheapest"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-regulator-200",
+      "type": "PWM",
+      "manufacturer": "Premium / Budget mix",
+      "model": "Various 5-100A PWM",
+      "batteryVoltage": "12/24/48",
+      "maxChargeCurrentA": 5.0,
+      "maxPvVoltageV": 50.0,
+      "maxPvVoltageVRaw": "50",
+      "maxPvPowerW12v": null,
+      "maxPvPowerW24v": null,
+      "maxPvPowerW48v": null,
+      "communication": "LED/LCD",
+      "reviewFlags": [
+        "Courant source fourni comme gamme; borne basse conservatrice utilisée",
+        "Puissance PV maximale non exploitable"
+      ],
+      "sourceDocuments": [
+        "Full range"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
     }
   ]
 }

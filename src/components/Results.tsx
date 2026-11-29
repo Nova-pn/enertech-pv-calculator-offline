@@ -160,6 +160,17 @@ export default function Results() {
           {state.onduleurChoisi && <p>{t('retainedInverter')} : {state.onduleurChoisi.manufacturer} {state.onduleurChoisi.model}</p>}
         </div>
       )}
+
+      <section className="mb-8 rounded-lg border border-sun-dark/40 bg-sun/10 p-5">
+        <p className="font-mono-num text-xs tracking-widest text-forest-700 mb-1">SÉLECTION AUTOMATIQUE</p>
+        <h3 className="font-display text-xl font-semibold text-forest-950 mb-2">Équipements recommandés</h3>
+        <p className="text-sm text-ink/70 mb-4">Le moteur retient uniquement les modèles dont les limites publiées couvrent le besoin, puis minimise l’excédent de capacité.</p>
+        <div className="grid sm:grid-cols-3 gap-3 text-sm">
+          <RecommendationCard label="Batterie" item={results.recommandationsAutomatiques.batterie.equipement ? `${results.recommandationsAutomatiques.batterie.equipement.manufacturer} ${results.recommandationsAutomatiques.batterie.equipement.model}` : null} count={results.recommandationsAutomatiques.batterie.candidatsCompatibles} />
+          <RecommendationCard label={state.info.architectureSysteme === 'Hybride' ? 'Convertisseur hybride' : 'Onduleur'} item={results.recommandationsAutomatiques.onduleur.equipement ? `${results.recommandationsAutomatiques.onduleur.equipement.manufacturer} ${results.recommandationsAutomatiques.onduleur.equipement.model}` : null} count={results.recommandationsAutomatiques.onduleur.candidatsCompatibles} />
+          <RecommendationCard label={state.regulateurParams.type} item={results.recommandationsAutomatiques.regulateur.equipement ? `${results.recommandationsAutomatiques.regulateur.equipement.manufacturer} ${results.recommandationsAutomatiques.regulateur.equipement.model}` : null} count={results.recommandationsAutomatiques.regulateur.candidatsCompatibles} />
+        </div>
+      </section>
       <QuoteBuilder />
 
       <div className="mt-10 border border-sun-dark/40 bg-sun/10 rounded-md px-4 py-3 text-sm text-ink/80">
@@ -183,5 +194,15 @@ function BigStat({ value, unit }: { value: string; unit: string }) {
     <p className="font-mono-num text-2xl font-semibold text-forest-950">
       {value} <span className="text-sm font-body font-normal text-ink/60">{unit}</span>
     </p>
+  );
+}
+
+function RecommendationCard({ label, item, count }: { label: string; item: string | null; count: number }) {
+  return (
+    <div className="rounded-md border border-forest-200 bg-white p-3">
+      <p className="text-xs text-ink/55">{label}</p>
+      <p className="mt-1 font-medium text-forest-950">{item ?? 'Aucun modèle compatible'}</p>
+      <p className="mt-1 text-xs text-ink/55">{count} candidat(s) compatible(s)</p>
+    </div>
   );
 }

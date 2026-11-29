@@ -1044,6 +1044,582 @@
         "550 W verified as DeepBlue 3.0; DeepBlue 4.0 official range reviewed starts at 555 W"
       ],
       "verificationLevel": "RECHERCHE_OFFICIELLE — DÉNOMINATION CORRIGÉE"
+    },
+    {
+      "id": "csv-panel-001",
+      "manufacturer": "Jackery",
+      "model": "SolarSaga 100 (JS-100F)",
+      "technology": "Monocristallin IBC",
+      "powerWp": 100.0,
+      "voc": 24.8,
+      "vmp": 20.0,
+      "isc": 5.4,
+      "imp": 5.0,
+      "dimensions": "1220 mm × 552 mm × 20 mm",
+      "weightKg": 3.6,
+      "moduleType": "Portable pliable",
+      "pmaxTempCoefficient": "-0.29 %/°C",
+      "sourceDocuments": [
+        "Datasheet JS-100F STC"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-002",
+      "manufacturer": "Jackery",
+      "model": "SolarSaga 100 Air",
+      "technology": "Monocristallin",
+      "powerWp": 100.0,
+      "voc": 29.7,
+      "vmp": 25.4,
+      "isc": 4.1,
+      "imp": 3.95,
+      "dimensions": "1060 mm × 560 mm × 16 mm",
+      "weightKg": 3.2,
+      "moduleType": "Portable",
+      "sourceDocuments": [
+        "Manuel / specs constructeur"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-004",
+      "manufacturer": "Anker SOLIX",
+      "model": "PS100 Bifacial",
+      "technology": "N-type bifacial",
+      "powerWp": 100.0,
+      "voc": 25.9,
+      "vmp": 21.6,
+      "isc": 4.86,
+      "imp": 4.63,
+      "dimensions": "1030 mm × 600 mm × 17 mm",
+      "weightKg": 2.8,
+      "moduleType": "Portable pliable IP68",
+      "sourceDocuments": [
+        "Datasheet Anker"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-005",
+      "manufacturer": "Anker SOLIX",
+      "model": "PS200 Bifacial",
+      "technology": "N-type bifacial",
+      "powerWp": 200.0,
+      "voc": 57.6,
+      "vmp": 48.0,
+      "isc": 4.38,
+      "imp": 4.16,
+      "dimensions": "1377 mm × 792 mm × 17 mm",
+      "weightKg": 4.75,
+      "moduleType": "Portable pliable IP68",
+      "sourceDocuments": [
+        "Datasheet Anker"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-006",
+      "manufacturer": "Anker SOLIX",
+      "model": "PS400 Bifacial",
+      "technology": "N-type bifacial",
+      "powerWp": 400.0,
+      "voc": 57.6,
+      "vmp": 48.0,
+      "isc": 8.75,
+      "imp": 8.33,
+      "dimensions": "2292 mm × 983 mm × 17 mm",
+      "weightKg": 9.95,
+      "moduleType": "Portable pliable IP68",
+      "sourceDocuments": [
+        "Datasheet Anker"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-007",
+      "manufacturer": "Jinko Solar",
+      "model": "Tiger Neo N-type 54HL4-B 400W (JKM400N-54HL4-B)",
+      "technology": "TOPCon N-type",
+      "powerWp": 400.0,
+      "voc": 37.38,
+      "vmp": 31.28,
+      "isc": 13.55,
+      "imp": 12.79,
+      "dimensions": "1722 mm × 1134 mm × 30 mm",
+      "weightKg": 22.0,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.29 %/°C",
+      "sourceDocuments": [
+        "ENF / datasheet Jinko"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-008",
+      "manufacturer": "Jinko Solar",
+      "model": "Tiger Neo N-type 54HL4-B 405W (JKM405N-54HL4-B)",
+      "technology": "TOPCon N-type",
+      "powerWp": 405.0,
+      "voc": 37.58,
+      "vmp": 31.47,
+      "isc": 13.62,
+      "imp": 12.87,
+      "dimensions": "1722 mm × 1134 mm × 30 mm",
+      "weightKg": 22.0,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.29 %/°C",
+      "sourceDocuments": [
+        "ENF / datasheet Jinko"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-009",
+      "manufacturer": "Jinko Solar",
+      "model": "Tiger Neo N-type 54HL4-B 410W (JKM410N-54HL4-B)",
+      "technology": "TOPCon N-type",
+      "powerWp": 410.0,
+      "voc": 37.77,
+      "vmp": 31.66,
+      "isc": 13.68,
+      "imp": 12.95,
+      "dimensions": "1722 mm × 1134 mm × 30 mm",
+      "weightKg": 22.0,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.29 %/°C",
+      "sourceDocuments": [
+        "ENF / datasheet Jinko"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-010",
+      "manufacturer": "Jinko Solar",
+      "model": "Tiger Neo N-type 54HL4-B 415W (JKM415N-54HL4-B)",
+      "technology": "TOPCon N-type",
+      "powerWp": 415.0,
+      "voc": 37.96,
+      "vmp": 31.85,
+      "isc": 13.74,
+      "imp": 13.03,
+      "dimensions": "1722 mm × 1134 mm × 30 mm",
+      "weightKg": 22.0,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.29 %/°C",
+      "sourceDocuments": [
+        "ENF / datasheet Jinko"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-011",
+      "manufacturer": "Jinko Solar",
+      "model": "Tiger Neo N-type 54HL4-B 420W (JKM420N-54HL4-B)",
+      "technology": "TOPCon N-type",
+      "powerWp": 420.0,
+      "voc": 38.15,
+      "vmp": 32.04,
+      "isc": 13.8,
+      "imp": 13.11,
+      "dimensions": "1722 mm × 1134 mm × 30 mm",
+      "weightKg": 22.0,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.29 %/°C",
+      "sourceDocuments": [
+        "ENF / datasheet Jinko"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-018",
+      "manufacturer": "Aiko",
+      "model": "Neostar 3P54 AIKO-A470-MCE54Mw",
+      "technology": "N-type ABC",
+      "powerWp": 470.0,
+      "voc": 40.7,
+      "vmp": 34.3,
+      "isc": 14.72,
+      "imp": 13.71,
+      "dimensions": "1762 mm × 1134 mm × 30 mm",
+      "weightKg": 20.6,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.26 %/°C",
+      "sourceDocuments": [
+        "Datasheet Aiko officiel"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-019",
+      "manufacturer": "Aiko",
+      "model": "Neostar 3P54 AIKO-A475-MCE54Mw",
+      "technology": "N-type ABC",
+      "powerWp": 475.0,
+      "voc": 40.8,
+      "vmp": 34.4,
+      "isc": 14.76,
+      "imp": 13.81,
+      "dimensions": "1762 mm × 1134 mm × 30 mm",
+      "weightKg": 20.6,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.26 %/°C",
+      "sourceDocuments": [
+        "Datasheet Aiko officiel"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-020",
+      "manufacturer": "Aiko",
+      "model": "Neostar 3P54 AIKO-A480-MCE54Mw",
+      "technology": "N-type ABC",
+      "powerWp": 480.0,
+      "voc": 40.9,
+      "vmp": 34.5,
+      "isc": 14.8,
+      "imp": 13.92,
+      "dimensions": "1762 mm × 1134 mm × 30 mm",
+      "weightKg": 20.6,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.26 %/°C",
+      "sourceDocuments": [
+        "Datasheet Aiko officiel"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-021",
+      "manufacturer": "Aiko",
+      "model": "Neostar 3P54 AIKO-A485-MCE54Mw",
+      "technology": "N-type ABC",
+      "powerWp": 485.0,
+      "voc": 41.0,
+      "vmp": 34.6,
+      "isc": 14.84,
+      "imp": 14.02,
+      "dimensions": "1762 mm × 1134 mm × 30 mm",
+      "weightKg": 20.6,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.26 %/°C",
+      "sourceDocuments": [
+        "Datasheet Aiko officiel"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-022",
+      "manufacturer": "Aiko",
+      "model": "Neostar 3P54 AIKO-A490-MCE54Mw",
+      "technology": "N-type ABC",
+      "powerWp": 490.0,
+      "voc": 41.1,
+      "vmp": 34.7,
+      "isc": 14.88,
+      "imp": 14.13,
+      "dimensions": "1762 mm × 1134 mm × 30 mm",
+      "weightKg": 20.6,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.26 %/°C",
+      "sourceDocuments": [
+        "Datasheet Aiko officiel"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-023",
+      "manufacturer": "Aiko",
+      "model": "Neostar 3P54 AIKO-A495-MCE54Mw",
+      "technology": "N-type ABC",
+      "powerWp": 495.0,
+      "voc": 41.2,
+      "vmp": 34.8,
+      "isc": 14.92,
+      "imp": 14.23,
+      "dimensions": "1762 mm × 1134 mm × 30 mm",
+      "weightKg": 20.6,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.26 %/°C",
+      "sourceDocuments": [
+        "Datasheet Aiko officiel"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-024",
+      "manufacturer": "Aiko",
+      "model": "Neostar 3P54 AIKO-A500-MCE54Mw",
+      "technology": "N-type ABC",
+      "powerWp": 500.0,
+      "voc": 41.3,
+      "vmp": 34.9,
+      "isc": 14.96,
+      "imp": 14.33,
+      "dimensions": "1762 mm × 1134 mm × 30 mm",
+      "weightKg": 20.6,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.26 %/°C",
+      "sourceDocuments": [
+        "Datasheet Aiko officiel"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-025",
+      "manufacturer": "LONGi",
+      "model": "EcoLife LR7-54HJBB-500M",
+      "technology": "HPBC / BC dual-glass",
+      "powerWp": 500.0,
+      "voc": 41.45,
+      "vmp": 34.27,
+      "isc": 15.26,
+      "imp": 14.59,
+      "dimensions": "1800 mm × 1134 mm × 30 mm",
+      "weightKg": 23.5,
+      "moduleType": "Rigide residential",
+      "pmaxTempCoefficient": "-0.24 %/°C",
+      "sourceDocuments": [
+        "Datasheet LONGi EcoLife"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-029",
+      "manufacturer": "LONGi",
+      "model": "LR7-54HVD-475M (dual glass)",
+      "technology": "HPBC 2.0 dual-glass",
+      "powerWp": 475.0,
+      "voc": 40.42,
+      "vmp": 33.4,
+      "isc": 14.88,
+      "imp": 14.23,
+      "dimensions": "1800 mm × 1134 mm × 30 mm",
+      "moduleType": "Rigide residential",
+      "sourceDocuments": [
+        "Datasheet LONGi"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-030",
+      "manufacturer": "LONGi",
+      "model": "LR7-54HVD-480M (dual glass)",
+      "technology": "HPBC 2.0 dual-glass",
+      "powerWp": 480.0,
+      "voc": 40.53,
+      "vmp": 33.51,
+      "isc": 14.98,
+      "imp": 14.33,
+      "dimensions": "1800 mm × 1134 mm × 30 mm",
+      "moduleType": "Rigide residential",
+      "sourceDocuments": [
+        "Datasheet LONGi"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-031",
+      "manufacturer": "LONGi",
+      "model": "LR7-54HVD-485M (dual glass)",
+      "technology": "HPBC 2.0 dual-glass",
+      "powerWp": 485.0,
+      "voc": 40.64,
+      "vmp": 33.62,
+      "isc": 15.08,
+      "imp": 14.43,
+      "dimensions": "1800 mm × 1134 mm × 30 mm",
+      "moduleType": "Rigide residential",
+      "sourceDocuments": [
+        "Datasheet LONGi"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-032",
+      "manufacturer": "LONGi",
+      "model": "LR7-54HVD-490M (dual glass)",
+      "technology": "HPBC 2.0 dual-glass",
+      "powerWp": 490.0,
+      "voc": 40.75,
+      "vmp": 33.73,
+      "isc": 15.18,
+      "imp": 14.53,
+      "dimensions": "1800 mm × 1134 mm × 30 mm",
+      "moduleType": "Rigide residential",
+      "sourceDocuments": [
+        "Datasheet LONGi"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-033",
+      "manufacturer": "LONGi",
+      "model": "LR7-54HVD-495M (dual glass)",
+      "technology": "HPBC 2.0 dual-glass",
+      "powerWp": 495.0,
+      "voc": 40.86,
+      "vmp": 33.84,
+      "isc": 15.28,
+      "imp": 14.63,
+      "dimensions": "1800 mm × 1134 mm × 30 mm",
+      "moduleType": "Rigide residential",
+      "sourceDocuments": [
+        "Datasheet LONGi"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-034",
+      "manufacturer": "Jinko Solar",
+      "model": "Tiger Neo 72HL4 570W",
+      "technology": "TOPCon N-type",
+      "powerWp": 570.0,
+      "voc": 51.99,
+      "vmp": 42.99,
+      "isc": 13.89,
+      "imp": 13.26,
+      "dimensions": "2278 mm × 1134 mm × 30 mm",
+      "weightKg": 27.0,
+      "moduleType": "Rigide commercial",
+      "sourceDocuments": [
+        "Datasheet Jinko 72HL4"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-035",
+      "manufacturer": "Jinko Solar",
+      "model": "Tiger Neo 72HL4 575W",
+      "technology": "TOPCon N-type",
+      "powerWp": 575.0,
+      "voc": 52.15,
+      "vmp": 43.17,
+      "isc": 13.95,
+      "imp": 13.32,
+      "dimensions": "2278 mm × 1134 mm × 30 mm",
+      "weightKg": 27.0,
+      "moduleType": "Rigide commercial",
+      "sourceDocuments": [
+        "Datasheet Jinko 72HL4"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-036",
+      "manufacturer": "Jinko Solar",
+      "model": "Tiger Neo 72HL4 580W",
+      "technology": "TOPCon N-type",
+      "powerWp": 580.0,
+      "voc": 52.31,
+      "vmp": 43.35,
+      "isc": 14.01,
+      "imp": 13.38,
+      "dimensions": "2278 mm × 1134 mm × 30 mm",
+      "weightKg": 27.0,
+      "moduleType": "Rigide commercial",
+      "sourceDocuments": [
+        "Datasheet Jinko 72HL4"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "csv-panel-037",
+      "manufacturer": "Jinko Solar",
+      "model": "Tiger Neo 72HL4 585W",
+      "technology": "TOPCon N-type",
+      "powerWp": 585.0,
+      "voc": 52.47,
+      "vmp": 43.53,
+      "isc": 14.07,
+      "imp": 13.44,
+      "dimensions": "2278 mm × 1134 mm × 30 mm",
+      "weightKg": 27.0,
+      "moduleType": "Rigide commercial",
+      "sourceDocuments": [
+        "Datasheet Jinko 72HL4"
+      ],
+      "reviewFlags": [
+        "Import CSV fourni par l’utilisateur; fiche électrique complète"
+      ],
+      "verificationLevel": "FOURNI_UTILISATEUR"
     }
   ]
 }
