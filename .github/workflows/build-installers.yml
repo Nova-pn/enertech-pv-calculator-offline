@@ -7,7 +7,7 @@ on:
       - 'v*'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   desktop:
@@ -39,11 +39,21 @@ jobs:
       - name: Build desktop package
         run: npm run desktop:${{ matrix.target }}
       - name: Upload desktop installer
+        if: github.event_name != 'push' || !startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
           path: release/*
           if-no-files-found: error
+
+      - name: Publish Windows installer to GitHub Release
+        if: matrix.target == 'windows' && startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "EnerTech PV Calculator $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" release/*.exe --clobber
 
   android:
     name: Android APK
@@ -71,6 +81,7 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug
       - name: Upload APK
+        if: github.event_name != 'push' || !startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@v4
         with:
           name: android-apk-debug
