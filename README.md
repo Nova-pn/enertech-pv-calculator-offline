@@ -113,6 +113,12 @@ hébergeur de fichiers statiques.
 
 Aucune variable d'environnement n'est nécessaire : l'application ne dépend d'aucune API externe pour fonctionner.
 
+## 6 bis. Installer l'application sur Windows sans Internet
+
+Pour un poste client non connecté, il faut utiliser l'installateur Windows NSIS généré par Electron Builder, et non le mode portable ou une archive `.bin` extraite dans un dossier temporaire. L'installateur crée un raccourci permanent et embarque l'interface complète dans l'application : aucune connexion à Vercel n'est nécessaire après l'installation.
+
+La procédure complète est décrite dans [docs/INSTALLATION_WINDOWS_OFFLINE.md](docs/INSTALLATION_WINDOWS_OFFLINE.md). Le workflow GitHub Actions produit l'artefact `windows-installer` sur un runner Windows avec `npm run desktop:windows`.
+
 ## 7. Variables d'environnement
 
 Aucune. Tous les calculs et la génération du PDF s'exécutent dans le navigateur.
