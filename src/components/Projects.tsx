@@ -36,7 +36,7 @@ export default function Projects() {
     }
   };
 
-  const load = (project: SavedProject) => { setState(project.state); navigate('/resultats'); };
+  const load = (project: SavedProject) => { setState(project.state); navigate(project.state.pompe ? '/dimensionnement/pompes' : '/resultats'); };
   const remove = async (id: string) => { await deleteSavedProject(id); await refresh(); };
 
   return <div className="max-w-4xl">
@@ -54,6 +54,6 @@ export default function Projects() {
       <button onClick={() => void save()} className="mt-4 bg-forest-900 hover:bg-forest-700 text-white font-medium px-4 py-2.5 rounded-md">{t('saveProject')}</button>
       {message && <p className="text-sm text-forest-800 mt-3" role="status">{message}</p>}
     </div>
-    {projects.length === 0 ? <div className="border border-sun-dark/40 bg-sun/10 rounded-md p-5 text-sm">{t('noSavedProjects')}</div> : <div className="space-y-3">{projects.map((project) => <article key={project.id} className="border border-forest-200 rounded-lg bg-white p-5 flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-display font-semibold text-forest-950">{project.name}</h3><p className="text-xs text-ink/55 mt-1">{t('lastModified')}: {new Date(project.updatedAt).toLocaleString()}</p></div><div className="flex gap-2"><button onClick={() => load(project)} className="bg-forest-900 text-white text-sm px-3 py-2 rounded">{t('openProject')}</button><button onClick={() => void remove(project.id)} className="border border-alert/40 text-alert text-sm px-3 py-2 rounded">{t('deleteProject')}</button></div></article>)}</div>}
+    {projects.length === 0 ? <div className="border border-sun-dark/40 bg-sun/10 rounded-md p-5 text-sm">{t('noSavedProjects')}</div> : <div className="space-y-3">{projects.map((project) => <article key={project.id} className="border border-forest-200 rounded-lg bg-white p-5 flex flex-wrap items-center justify-between gap-3"><div><span className="inline-block rounded-full bg-forest-100 px-2 py-1 text-xs font-medium text-forest-900">{project.state.pompe ? t('sessionPump') : t('sessionPv')}</span><h3 className="font-display font-semibold text-forest-950 mt-2">{project.name}</h3><p className="text-xs text-ink/55 mt-1">{t('lastModified')}: {new Date(project.updatedAt).toLocaleString()}</p></div><div className="flex gap-2"><button onClick={() => load(project)} className="bg-forest-900 text-white text-sm px-3 py-2 rounded">{t('openProject')}</button><button onClick={() => void remove(project.id)} className="border border-alert/40 text-alert text-sm px-3 py-2 rounded">{t('deleteProject')}</button></div></article>)}</div>}
   </div>;
 }

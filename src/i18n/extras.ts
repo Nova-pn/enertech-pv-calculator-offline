@@ -21,10 +21,20 @@ export const extraTranslations: Record<Language, Record<string, string>> = {
 Object.assign(extraTranslations.fr, {
   heroDescription:'Dimensionnez votre installation à partir de votre consommation électrique : champ PV, batterie, onduleur et contrôleur, calculés automatiquement à chaque modification, à partir de catalogues d’équipements réels.',
   disclaimer:'Les résultats fournis sont des estimations de dimensionnement et doivent être vérifiés par un professionnel qualifié avant toute installation.',
+  homeIntro:'Deux parcours simples pour apprendre et dimensionner : choisissez le type de système qui correspond à votre exercice.',
+  pvSessionTitle:'Dimensionnement d’un champ photovoltaïque', pvSessionDesc:'Calculez le bilan énergétique, les panneaux, batteries, onduleur, régulateur et câblage.',
+  pumpSessionTitle:'Dimensionnement d’une pompe solaire', pumpSessionDesc:'Calculez le débit, la hauteur manométrique, la puissance moteur et le champ PV nécessaire.',
+  savedProjectsCta:'Retrouver mes dimensionnements', trainingAudience:'Pensé pour les travaux pratiques, en classe et sur téléphone.',
+  sessionPv:'Champ PV', sessionPump:'Pompe solaire', accessibilityNote:'Les champs indiquent leurs unités, les résultats se mettent à jour automatiquement et chaque projet peut être sauvegardé hors ligne.',
 });
 Object.assign(extraTranslations.en, {
   heroDescription:'Size your installation from your electricity consumption: PV array, battery, inverter and controller calculated automatically from real equipment catalogs.',
   disclaimer:'The results provided are sizing estimates and must be checked by a qualified professional before installation.',
+  homeIntro:'Two simple paths for learning and sizing: choose the system that matches your exercise.',
+  pvSessionTitle:'PV array sizing', pvSessionDesc:'Calculate the energy balance, panels, batteries, inverter, controller and wiring.',
+  pumpSessionTitle:'Solar pump sizing', pumpSessionDesc:'Calculate flow, total head, motor power and the required PV array.',
+  savedProjectsCta:'Find my saved sizings', trainingAudience:'Designed for practical training, in class and on mobile.',
+  sessionPv:'PV array', sessionPump:'Solar pump', accessibilityNote:'Fields show their units, results update automatically and every project can be saved offline.',
 });
 Object.assign(extraTranslations.es, {
   heroDescription:'Dimensione su instalación a partir de su consumo eléctrico: campo FV, batería, inversor y controlador calculados automáticamente con catálogos reales.',

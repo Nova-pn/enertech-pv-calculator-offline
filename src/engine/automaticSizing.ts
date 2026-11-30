@@ -1,12 +1,22 @@
-import type { BatteryCatalogItem, InverterCatalogItem, RegulatorCatalogItem } from '../data/catalog';
+import type { BatteryCatalogItem, InverterCatalogItem, PanelCatalogItem, RegulatorCatalogItem } from '../data/catalog';
 import { parseVoltageRange } from '../data/catalog';
-import type { Batterie, ConfigurationBatterie } from '../types';
-import { trouverConfigurationBatterie } from './calculations';
+import type { Batterie, ConfigurationBatterie, LimitesOnduleurRegulateur } from '../types';
+import { calculerNombrePanneaux, trouverConfigurationBatterie, trouverConfigurationSeriParallele } from './calculations';
 
 export interface SelectionAutomatique<T> {
   equipement: T | null;
   raisons: string[];
   candidatsCompatibles: number;
+}
+
+export function selectionnerPanneauAutomatique(items: PanelCatalogItem[], puissancePvRequiseW: number, limites: LimitesOnduleurRegulateur): SelectionAutomatique<PanelCatalogItem> & { configuration: ReturnType<typeof trouverConfigurationSeriParallele> | null } {
+  const candidats = items.flatMap((item) => {
+    const panneau = { puissanceW: item.powerWp, voc: item.voc, vmp: item.vmp, isc: item.isc, imp: item.imp };
+    const sizing = calculerNombrePanneaux(puissancePvRequiseW, panneau);
+    const configuration = trouverConfigurationSeriParallele(panneau, sizing.nombrePanneaux, limites);
+    return configuration.compatible ? [{ item, configuration }] : [];
+  }).sort((a, b) => a.configuration.puissanceChamp - b.configuration.puissanceChamp || a.item.powerWp - b.item.powerWp);
+  return { equipement: candidats[0]?.item ?? null, configuration: candidats[0]?.configuration ?? null, candidatsCompatibles: candidats.length, raisons: candidats[0] ? ['Panneau retenu avec la plus faible puissance installée compatible avec la demande et les limites électriques.'] : ['Aucun panneau du catalogue ne permet une configuration série/parallèle compatible avec les limites saisies.'] };
 }
 
 export interface BesoinOnduleurAutomatique {

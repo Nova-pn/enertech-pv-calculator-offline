@@ -6,6 +6,8 @@ import EquipmentPicker from './EquipmentPicker';
 import { useI18n } from '../i18n';
 import { batteryCatalog, mapBatteryTechnology, type BatteryCatalogItem } from '../data/catalog';
 import { calculerBilan, calculerBesoinBatterie, trouverConfigurationBatterie } from '../engine/calculations';
+import { selectionnerBatterieAutomatique } from '../engine/automaticSizing';
+import AutomaticRecommendation from './AutomaticRecommendation';
 
 const technologies = ['Lithium', 'AGM', 'GEL', 'Plomb', 'Autre'] as const;
 
@@ -16,6 +18,7 @@ export default function StepBattery() {
 
   const bilan = calculerBilan(state.appareils);
   const besoin = calculerBesoinBatterie(bilan.energieJourWh, state.batterieParams, Number(state.info.tensionSysteme));
+  const recommandation = selectionnerBatterieAutomatique(batteryCatalog, besoin.capaciteAh, Number(state.info.tensionSysteme));
   const config = trouverConfigurationBatterie(state.batterie, besoin.capaciteAh, Number(state.info.tensionSysteme));
 
   const valide = state.batterieParams.dod > 0 && state.batterieParams.dod <= 1 && state.batterieParams.rendementBatterie > 0 && state.batterie.tensionNominale > 0 && state.batterie.capaciteAh > 0;
@@ -71,6 +74,10 @@ export default function StepBattery() {
           ))}
         </div>
       </Field>
+
+      <AutomaticRecommendation title="Batterie proposée pour le besoin calculé" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} disabled={!recommandation.equipement} onApply={() => recommandation.equipement && choisirBatterie(recommandation.equipement)}>
+        {recommandation.equipement && recommandation.configuration ? <p><strong>{recommandation.equipement.manufacturer} {recommandation.equipement.model}</strong> — {recommandation.configuration.totalBatteries} unité(s), {recommandation.configuration.enSerie}S × {recommandation.configuration.enParallele}P, {recommandation.configuration.capaciteTotaleAh.toFixed(0)} Ah.</p> : <p>Aucun modèle avec tension, capacité et DoD suffisamment documentés n'est recommandable automatiquement.</p>}
+      </AutomaticRecommendation>
 
       <h3 className="font-display font-medium text-forest-950 mb-3 mt-6">{t('chooseBattery', { technology: state.batterie.technologie })}</h3>
       <EquipmentPicker

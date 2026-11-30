@@ -30,6 +30,7 @@ const defaultState: ProjectState = {
   cablage: { longueurAllerM: 10, chuteTensionMaxPourcent: 3 },
   cableChoisi: null,
   protectionChoisie: null,
+  pompe: null,
 };
 
 interface ProjectContextValue {
@@ -45,6 +46,7 @@ interface ProjectContextValue {
   updateOnduleurParams: (patch: Partial<ProjectState['onduleurParams']>) => void;
   updateRegulateurParams: (patch: Partial<ProjectState['regulateurParams']>) => void;
   updateCablage: (patch: Partial<ProjectState['cablage']>) => void;
+  updatePompe: (patch: Partial<NonNullable<ProjectState['pompe']>>) => void;
   setPanneauChoisi: (v: ProjectState['panneauChoisi']) => void;
   setBatterieChoisie: (v: ProjectState['batterieChoisie']) => void;
   setOnduleurChoisi: (v: ProjectState['onduleurChoisi']) => void;
@@ -82,6 +84,8 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, regulateurParams: { ...s.regulateurParams, ...patch } }));
   const updateCablage: ProjectContextValue['updateCablage'] = (patch) =>
     setState((s) => ({ ...s, cablage: { ...s.cablage, ...patch } }));
+  const updatePompe: ProjectContextValue['updatePompe'] = (patch) =>
+    setState((s) => ({ ...s, pompe: { ...(s.pompe ?? { debitM3H: 3, hauteurManometriqueM: 30, heuresFonctionnementJour: 6, rendementPompe: 0.6, hsp: 5, rendementSysteme: 0.75, margePourcent: 20 }), ...patch } }));
 
   const setPanneauChoisi: ProjectContextValue['setPanneauChoisi'] = (v) => setState((s) => ({ ...s, panneauChoisi: v }));
   const setBatterieChoisie: ProjectContextValue['setBatterieChoisie'] = (v) => setState((s) => ({ ...s, batterieChoisie: v }));
@@ -122,6 +126,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
         updateOnduleurParams,
         updateRegulateurParams,
         updateCablage,
+        updatePompe,
         setPanneauChoisi,
         setBatterieChoisie,
         setOnduleurChoisi,

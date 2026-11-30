@@ -6,6 +6,9 @@ import EquipmentPicker from './EquipmentPicker';
 import { useI18n } from '../i18n';
 import { inverterCatalog, type InverterCatalogItem } from '../data/catalog';
 import { calculerOnduleur } from '../engine/calculations';
+import { calculerPuissancePV, calculerBilan as calculerBilanLocal } from '../engine/calculations';
+import { selectionnerOnduleurAutomatique } from '../engine/automaticSizing';
+import AutomaticRecommendation from './AutomaticRecommendation';
 
 export default function StepInverter() {
   const { state, updateOnduleurParams, setOnduleurChoisi } = useProject();
@@ -18,6 +21,9 @@ export default function StepInverter() {
   const catalogueFiltre = hybride
     ? inverterCatalog.filter((o) => isHybridWithPvInput(o) && o.maxPvPowerW > 0)
     : inverterCatalog;
+
+  const puissancePvW = calculerPuissancePV(calculerBilanLocal(state.appareils).energieJourWh, state.solaire.hsp, state.solaire.rendementGlobal);
+  const recommandation = selectionnerOnduleurAutomatique(catalogueFiltre, { puissanceMinW: res.puissanceMinRecommandeeW, puissancePvW, tensionBatterieV: Number(state.info.tensionSysteme), architectureHybride: hybride });
 
   const choisi = state.onduleurChoisi;
   const saisieManuelle = choisi?.id === 'manual-hybrid-inverter';
@@ -79,6 +85,10 @@ export default function StepInverter() {
           </p>
         </div>
       )}
+
+      <AutomaticRecommendation title="Onduleur / convertisseur proposé" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} disabled={!recommandation.equipement} onApply={() => recommandation.equipement && choisirOnduleur(recommandation.equipement)}>
+        {recommandation.equipement ? <p><strong>{recommandation.equipement.manufacturer} {recommandation.equipement.model}</strong> — {(recommandation.equipement.nominalPowerW / 1000).toFixed(2)} kW nominal, {(recommandation.equipement.maxPvPowerW / 1000).toFixed(2)} kWc PV maximum.</p> : <p>Aucun modèle compatible avec la puissance AC et le champ PV actuels.</p>}
+      </AutomaticRecommendation>
 
       {hybride && (
         <div className="mb-6 rounded-md border border-forest-200 bg-white px-4 py-3">

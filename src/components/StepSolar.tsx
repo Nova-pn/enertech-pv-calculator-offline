@@ -6,6 +6,8 @@ import StepHeader from './StepHeader';
 import EquipmentPicker from './EquipmentPicker';
 import { useI18n } from '../i18n';
 import { panelCatalog, type PanelCatalogItem } from '../data/catalog';
+import AutomaticRecommendation from './AutomaticRecommendation';
+import { selectionnerPanneauAutomatique } from '../engine/automaticSizing';
 import {
   calculerBilan,
   calculerPuissancePV,
@@ -23,6 +25,7 @@ export default function StepSolar() {
   const puissancePvW = calculerPuissancePV(bilan.energieJourWh, state.solaire.hsp, state.solaire.rendementGlobal);
   const dimensionnement = calculerNombrePanneaux(puissancePvW, state.panneau);
   const autoConfig = trouverConfigurationSeriParallele(state.panneau, dimensionnement.nombrePanneaux, state.limites);
+  const recommandation = selectionnerPanneauAutomatique(panelCatalog, puissancePvW, state.limites);
   const config = state.configurationPVManuelle
     ? construireConfigurationPVManuelle(state.panneau, state.configurationPVManuelle.enSerie, state.configurationPVManuelle.enParallele, state.limites)
     : autoConfig;
@@ -51,6 +54,10 @@ export default function StepSolar() {
         {t('theoreticalPv')} : <span className="font-mono-num font-semibold">{isFinite(puissancePvW) ? puissancePvW.toFixed(0) : '—'} W</span>
         {' '}({(puissancePvW / 1000).toFixed(2)} kWc)
       </div>
+
+      <AutomaticRecommendation title="Panneau et configuration proposés" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} disabled={!recommandation.equipement || !recommandation.configuration} onApply={() => { if (recommandation.equipement && recommandation.configuration) { choisirPanneau(recommandation.equipement); updateConfigurationPVManuelle(null); } }}>
+        {recommandation.equipement && recommandation.configuration ? <p><strong>{recommandation.equipement.manufacturer} {recommandation.equipement.model}</strong> — {recommandation.equipement.powerWp} Wc, {recommandation.configuration.totalPanneaux} panneaux ({recommandation.configuration.enSerie}S × {recommandation.configuration.enParallele}P), {(recommandation.configuration.puissanceChamp / 1000).toFixed(2)} kWc.</p> : <p>Aucun panneau suffisamment documenté et compatible avec les limites actuelles.</p>}
+      </AutomaticRecommendation>
 
       <h3 className="font-display font-medium text-forest-950 mb-3">{t('choosePanel')}</h3>
       <EquipmentPicker

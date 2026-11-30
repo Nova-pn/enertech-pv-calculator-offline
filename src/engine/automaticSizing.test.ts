@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { dimensionnerPompeSolaire } from './pumpSizing';
-import { selectionnerBatterieAutomatique, selectionnerOnduleurAutomatique, selectionnerRegulateurAutomatique } from './automaticSizing';
-import type { BatteryCatalogItem, InverterCatalogItem, RegulatorCatalogItem } from '../data/catalog';
+import { selectionnerBatterieAutomatique, selectionnerOnduleurAutomatique, selectionnerRegulateurAutomatique, selectionnerPanneauAutomatique } from './automaticSizing';
+import type { BatteryCatalogItem, InverterCatalogItem, PanelCatalogItem, RegulatorCatalogItem } from '../data/catalog';
 
 describe('dimensionnement pompe solaire', () => {
   it('convertit le débit et applique la formule hydraulique', () => {
@@ -32,7 +32,21 @@ describe('dimensionnement pompe solaire', () => {
 describe('sélection automatique des équipements', () => {
   const battery = (id: string, capacity: number): BatteryCatalogItem => ({ id, manufacturer: 'Test', model: id, technology: 'LiFePO4', nominalVoltage: 48, nominalCapacityAh: capacity, nominalEnergyKWh: (capacity * 48) / 1000, maxDoD: 95, maxPower: capacity * 48 });
   const inverter = (id: string, power: number): InverterCatalogItem => ({ id, manufacturer: 'Test', model: id, type: 'Hybrid', nominalPowerW: power, maxPvPowerW: power * 1.5, maxAcPowerW: power, batteryVoltageRange: '48-600 V' });
+  const panel = (id: string, powerWp: number): PanelCatalogItem => ({ id, manufacturer: 'Test', model: id, technology: 'Mono', powerWp, voc: 50, vmp: 42, isc: 14, imp: 13 });
   const regulator = (id: string, current: number): RegulatorCatalogItem => ({ id, type: 'MPPT', manufacturer: 'Test', model: id, batteryVoltage: '48 V', maxChargeCurrentA: current, maxPvVoltageV: 150, maxPvPowerW48v: current * 48 });
+
+
+  it('retient le panneau compatible avec le plus faible excédent', () => {
+    const result = selectionnerPanneauAutomatique([panel('550W', 550), panel('450W', 450)], 900, { tensionPvMax: 500, tensionMpptMin: 0, tensionMpptMax: 500, courantPvMax: 30 });
+    expect(result.equipement?.id).toBe('450W');
+    expect(result.configuration?.totalPanneaux).toBe(2);
+  });
+
+  it('retourne une recommandation vide si aucune configuration PV ne respecte les limites', () => {
+    const result = selectionnerPanneauAutomatique([panel('550W', 550)], 1000, { tensionPvMax: 40, tensionMpptMin: 0, tensionMpptMax: 500, courantPvMax: 30 });
+    expect(result.equipement).toBeNull();
+    expect(result.candidatsCompatibles).toBe(0);
+  });
 
   it('retient la batterie couvrant le besoin avec le moins de capacité excédentaire', () => {
     const result = selectionnerBatterieAutomatique([battery('petite', 100), battery('grande', 200)], 150, 48);

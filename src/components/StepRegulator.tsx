@@ -6,6 +6,8 @@ import EquipmentPicker from './EquipmentPicker';
 import { useI18n } from '../i18n';
 import { regulatorCatalog, type RegulatorCatalogItem } from '../data/catalog';
 import { useResults } from '../engine/useResults';
+import { selectionnerRegulateurAutomatique } from '../engine/automaticSizing';
+import AutomaticRecommendation from './AutomaticRecommendation';
 
 const calibresCourants = [40, 50, 60, 80, 100, 120, 150];
 
@@ -21,6 +23,7 @@ export default function StepRegulator() {
   const champDimensionne = dimensionnementPanneaux.nombrePanneaux > 0 && configPV.totalPanneaux > 0;
 
   const catalogueFiltre = regulatorCatalog.filter((r) => r.type === type);
+  const recommandation = selectionnerRegulateurAutomatique(catalogueFiltre, { type, tensionBatterieV: Number(state.info.tensionSysteme), courantRecommandeA: res.courantAvecMargeA, tensionPvVocV: configPV.vocChamp, puissancePvW: configPV.puissanceChamp });
 
   const choisirRegulateur = (r: RegulatorCatalogItem) => {
     setRegulateurChoisi(r);
@@ -81,6 +84,10 @@ export default function StepRegulator() {
           </>
         )}
       </div>
+
+      <AutomaticRecommendation title="Régulateur proposé" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} disabled={!champDimensionne || !recommandation.equipement} onApply={() => recommandation.equipement && choisirRegulateur(recommandation.equipement)}>
+        {recommandation.equipement ? <p><strong>{recommandation.equipement.manufacturer} {recommandation.equipement.model}</strong> — calibre {recommandation.equipement.maxChargeCurrentA} A, type {recommandation.equipement.type}.</p> : <p>Aucun régulateur suffisamment documenté ne couvre le courant, la tension et les limites PV demandés.</p>}
+      </AutomaticRecommendation>
 
       <h3 className="font-display font-medium text-forest-950 mb-3">{t('chooseController', { type })}</h3>
       <EquipmentPicker

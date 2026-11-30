@@ -6,6 +6,7 @@ import type {
   CableCatalogItem,
   ProtectionCatalogItem,
 } from './data/catalog';
+import type { ParametresPompeSolaire } from './engine/pumpSizing';
 
 export type TensionSysteme = 12 | 24 | 48 | number;
 
@@ -136,4 +137,6 @@ export interface ProjectState {
   cablage: ParametresCablage;
   cableChoisi: CableCatalogItem | null;
   protectionChoisie: ProtectionCatalogItem | null;
+  /** Paramètres de la session pompe ; null pour un projet PV classique. */
+  pompe: ParametresPompeSolaire | null;
 }
