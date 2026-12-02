@@ -7,6 +7,7 @@ import type {
   ProtectionCatalogItem,
 } from './data/catalog';
 import type { ParametresPompeSolaire } from './engine/pumpSizing';
+import type { FinancialParameters } from './engine/financialAnalysis';
 
 export type TensionSysteme = 12 | 24 | 48 | number;
 
@@ -35,6 +36,11 @@ export interface Appareil {
 export interface ParametresSolaires {
   hsp: number;
   rendementGlobal: number;
+  azimutDeg: number;
+  inclinaisonDeg: number;
+  ombragePourcent: number;
+  profilMensuelHsp: number[];
+  profilConsommationMensuel: number[];
 }
 
 export interface Panneau {
@@ -139,4 +145,5 @@ export interface ProjectState {
   protectionChoisie: ProtectionCatalogItem | null;
   /** Paramètres de la session pompe ; null pour un projet PV classique. */
   pompe: ParametresPompeSolaire | null;
+  economie: FinancialParameters;
 }

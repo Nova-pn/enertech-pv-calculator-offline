@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
-import { createProjectsBackup, deleteSavedProject, downloadProjectsBackup, listSavedProjects, restoreProjectsBackup, saveProject, type SavedProject } from '../lib/projectStorage';
+import { clearAllSavedProjects, createProjectsBackup, deleteSavedProject, downloadProjectsBackup, listSavedProjects, restoreProjectsBackup, saveProject, type SavedProject } from '../lib/projectStorage';
 import { useI18n } from '../i18n';
 
 export default function Projects() {
@@ -36,8 +36,9 @@ export default function Projects() {
     }
   };
 
-  const load = (project: SavedProject) => { setState(project.state); navigate(project.state.pompe ? '/dimensionnement/pompes' : '/resultats'); };
-  const remove = async (id: string) => { await deleteSavedProject(id); await refresh(); };
+  const load = (project: SavedProject) => { setState((current) => ({ ...current, ...project.state, solaire: { ...current.solaire, ...project.state.solaire }, economie: { ...current.economie, ...project.state.economie } })); navigate(project.state.pompe ? '/dimensionnement/pompes' : '/resultats'); };
+  const remove = async (id: string) => { if (!window.confirm('Supprimer ce projet local ?')) return; await deleteSavedProject(id); await refresh(); };
+  const clearAll = async () => { if (!window.confirm('Effacer définitivement toutes les sauvegardes locales ? Exportez-les avant si nécessaire.')) return; await clearAllSavedProjects(); await refresh(); setMessage('Toutes les sauvegardes locales ont été effacées.'); };
 
   return <div className="max-w-4xl">
     <div className="flex flex-wrap items-start justify-between gap-4 mb-8 pb-5 border-b border-forest-200">
@@ -46,6 +47,7 @@ export default function Projects() {
         <Link to="/dimensionnement/projet" className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md">{t('newProject')}</Link>
         <button type="button" onClick={() => void exportAll()} className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md">{t('exportProjects')}</button>
         <button type="button" onClick={() => fileInputRef.current?.click()} className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md">{t('importProjects')}</button>
+        <button type="button" onClick={() => void clearAll()} className="border border-alert/40 text-alert text-sm font-medium px-4 py-2.5 rounded-md">Effacer toutes les données</button>
         <input ref={fileInputRef} type="file" accept="application/json,.json" className="hidden" onChange={(event) => { const file = event.target.files?.[0]; if (file) void importBackup(file); event.target.value = ''; }} />
       </div>
     </div>

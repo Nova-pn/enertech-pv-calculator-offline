@@ -72,6 +72,9 @@ export async function generateReport(state: ProjectState, results: Results, _lan
   y = drawKeyValueTable(doc, y, [
     ['Heures solaires de pointe (HSP)', `${state.solaire.hsp} h/jour`],
     ['Rendement global du système', formatNumber(state.solaire.rendementGlobal)],
+    ['Orientation / azimut', `${formatNumber(state.solaire.azimutDeg)}°`],
+    ['Inclinaison', `${formatNumber(state.solaire.inclinaisonDeg)}°`],
+    ['Ombrage moyen estimé', `${formatNumber(state.solaire.ombragePourcent)} %`],
     ['Puissance PV théorique nécessaire', `${results.puissancePvW.toFixed(0)} W`],
     ['Champ PV', `${state.panneau.puissanceW} W - Voc ${formatNumber(state.panneau.voc)} V, Vmp ${formatNumber(state.panneau.vmp)} V, Isc ${formatNumber(state.panneau.isc)} A, Imp ${formatNumber(state.panneau.imp)} A`],
     ['Nombre de panneaux', `${results.dimensionnementPanneaux.nombrePanneaux}`],
@@ -118,6 +121,15 @@ export async function generateReport(state: ProjectState, results: Results, _lan
   doc.setFillColor(PALE); doc.rect(LEFT, y, CONTENT_W, 34, 'F'); doc.setFillColor(FOREST); doc.rect(LEFT, y, 3, 34, 'F');
   doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(FOREST); doc.text('Avertissement.', LEFT + 9, y + 14);
   doc.setFont('helvetica', 'normal'); doc.setTextColor(TEXT); doc.text(doc.splitTextToSize('Ce rapport présente le dimensionnement de l’installation selon les données saisies. Une vérification par un professionnel qualifié reste recommandée avant toute installation.', CONTENT_W - 82), LEFT + 72, y + 14);
+
+  y = ensureSectionSpace(doc, y + 48, 150);
+  y = drawSection(doc, '7. Simulation mensuelle et hypothèses', y);
+  autoTable(doc, { startY: y, margin: { left: LEFT, right: PAGE_W - RIGHT }, tableWidth: CONTENT_W, theme: 'plain', head: [['Mois', 'HSP', 'Consommation (kWh)', 'Production PV (kWh)', 'Surplus', 'Déficit']], body: results.simulationMensuelle.rows.map((row) => [row.label, row.hsp.toFixed(2), (row.consumptionWh / 1000).toFixed(1), (row.pvProductionWh / 1000).toFixed(1), (row.surplusWh / 1000).toFixed(1), (row.deficitWh / 1000).toFixed(1)]), styles: { font: 'helvetica', fontSize: 7.5, textColor: TEXT, cellPadding: 3, lineColor: BORDER, lineWidth: 0.3 }, headStyles: { fillColor: FOREST, textColor: '#FFFFFF' }, alternateRowStyles: { fillColor: PALE } });
+  y = (doc as any).lastAutoTable.finalY + 10;
+  y = drawKeyValueTable(doc, y, [['Couverture solaire', `${(results.simulationMensuelle.solarCoverageRate * 100).toFixed(0)} %`], ['Autoconsommation PV', `${(results.simulationMensuelle.selfConsumptionRate * 100).toFixed(0)} %`], ['Surplus annuel', `${(results.simulationMensuelle.annualSurplusWh / 1000).toFixed(1)} kWh`], ['Déficit annuel', `${(results.simulationMensuelle.annualDeficitWh / 1000).toFixed(1)} kWh`], ['Hypothèse', 'Profil HSP relatif modifiable ; ne constitue pas une prévision météo locale']]);
+  y = ensureSectionSpace(doc, y + 14, 100);
+  y = drawSection(doc, '8. Analyse économique indicative', y);
+  y = drawKeyValueTable(doc, y, [['Investissement initial', `${state.economie.investissementInitial}`], ['Économie annuelle estimée', `${results.analyseEconomique.annualSavings.toFixed(0)}`], ['Retour simple', results.analyseEconomique.simplePaybackYears === null ? 'Non disponible' : `${results.analyseEconomique.simplePaybackYears.toFixed(1)} ans`], ['VAN', results.analyseEconomique.npv === null ? 'Non disponible' : results.analyseEconomique.npv.toFixed(0)], ['CO₂ évité / an', `${results.analyseEconomique.co2AvoidedKgPerYear.toFixed(0)} kg`]]);
 
   if (edits?.technicalNotes || edits?.conclusion) doc.setProperties({ subject: [edits.technicalNotes, edits.conclusion].filter(Boolean).join(' ') });
   for (let page = 1; page <= doc.getNumberOfPages(); page += 1) { doc.setPage(page); drawFooter(doc, page, brand.companyName); }

@@ -10,6 +10,7 @@ import BrandingEditor from './BrandingEditor';
 import ReportEditor from './ReportEditor';
 import { loadReportEdits, type ReportEdits } from '../lib/reportEdits';
 import QuoteBuilder from './QuoteBuilder';
+import AdvancedAnalysis from './AdvancedAnalysis';
 
 export default function Results() {
   const { state, reset } = useProject();
@@ -160,6 +161,8 @@ export default function Results() {
           {state.onduleurChoisi && <p>{t('retainedInverter')} : {state.onduleurChoisi.manufacturer} {state.onduleurChoisi.model}</p>}
         </div>
       )}
+
+      <AdvancedAnalysis />
 
       <section className="mb-8 rounded-lg border border-sun-dark/40 bg-sun/10 p-5">
         <p className="font-mono-num text-xs tracking-widest text-forest-700 mb-1">SÉLECTION AUTOMATIQUE</p>

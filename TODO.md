@@ -1,36 +1,28 @@
 # TODO — Application autonome offline
 
-## Retirer les dépendances distantes
+## Fonctionnalités livrées
 
-- [x] L'application ne monte plus `AuthProvider` et ne propose plus de route ou d'écran de compte.
-- [x] Les analytics distantes et le tableau de statistiques Supabase sont retirés du parcours applicatif.
-- [x] Le package Supabase, les variables d'environnement Supabase et les imports associés sont retirés.
-- [x] Aucun projet, résultat, événement ou donnée utilisateur n'est envoyé à un serveur.
+- [x] Parcours PV et pompe solaire dans le même espace de projets locaux.
+- [x] Catalogue d’équipements et recommandations automatiques conservés.
+- [x] Paramètres solaires avancés : azimut, inclinaison, ombrage et profils mensuels.
+- [x] Simulation mensuelle : production, consommation, batterie, surplus, déficit, couverture et autoconsommation.
+- [x] Graphique mensuel offline en SVG/CSS et indicateurs pédagogiques dans les résultats.
+- [x] Analyse économique paramétrable et comparaison de scénarios.
+- [x] Mode débutant/expert persisté localement.
+- [x] Brouillon automatique local versionné et compatibilité avec anciens projets.
+- [x] Confirmation des suppressions, purge explicite des données locales et stockage offline documenté.
+- [x] Rapport PDF enrichi avec hypothèses, tableau mensuel, énergie et économie indicative.
 
-## Préserver le fonctionnement local
+## Vérifications réalisées
 
-- [x] Le moteur de calcul et ses formules restent inchangés.
-- [x] La base d'équipements embarquée reste inchangée.
-- [x] Les projets sont créés, modifiés, ouverts et supprimés dans IndexedDB/Dexie.
-- [x] L'export et l'import JSON restent disponibles pour les sauvegardes manuelles.
-- [x] La génération PDF reste locale.
-- [x] La PWA et le Service Worker conservent les ressources nécessaires au fonctionnement hors ligne.
+- [x] `npm test -- --run` : 72 tests réussis, 0 échec.
+- [x] `npm run build` : compilation TypeScript, Vite et génération PWA réussies.
+- [x] `npm run lint` : 0 erreur ; avertissements historiques non bloquants conservés.
+- [x] Les nouvelles formules traitent les valeurs négatives, manquantes et extrêmes sans produire de faux résultats compatibles.
+- [x] Aucun appel réseau n’est requis par les nouveaux moteurs ou l’interface avancée.
 
-## Valider la livraison
+## Évolutions ultérieures possibles
 
-- [x] `npm test` réussit : 57 tests, 0 échec.
-- [x] `npm run build` réussit sans variables Supabase.
-- [x] `npm run lint` réussit avec 0 erreur et 6 avertissements non bloquants.
-- [x] Un audit des références réseau confirme qu'aucun appel Supabase ou analytics distant ne subsiste.
-- [x] Le diff confirme que `src/engine` et `src/pdf` n'ont pas été modifiés.
-
-## Module devis local — tranche 1
-
-- [x] Afficher une section de devis depuis l’écran Résultats.
-- [x] Préremplir les lignes avec les panneaux, batteries, onduleur, régulateur, câbles et protections sélectionnés.
-- [x] Permettre de modifier la désignation, la quantité et le prix unitaire de chaque ligne.
-- [x] Permettre d’ajouter et de supprimer des lignes manuelles.
-- [x] Calculer le sous-total, la main-d’œuvre, le transport, la remise, la taxe et le total général en FCFA/XOF.
-- [x] Sauvegarder le brouillon du devis localement, sans envoi cloud.
-- [x] Générer un PDF de devis local.
-- [x] Tester les calculs de lignes, totaux et remise/taxe : 3 tests réussis.
+- Ajouter des profils tarifaires par pays/devise avec données éditoriales contrôlées.
+- Ajouter l’export CSV du tableau mensuel et un éditeur de scénarios plus complet.
+- Ajouter une étude d’ombrage détaillée par sous-chaîne lorsque des données locales sont disponibles.

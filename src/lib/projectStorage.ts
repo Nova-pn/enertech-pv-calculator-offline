@@ -160,6 +160,14 @@ export async function deleteSavedProject(id: string, userId?: string): Promise<v
   if (project && project.ownerScope === ownerScope(userId)) await projectDatabase.projects.delete(id);
 }
 
+export async function clearAllSavedProjects(userId?: string): Promise<void> {
+  await ensureProjectStorageReady();
+  const projects = await projectDatabase.projects.where('ownerScope').equals(ownerScope(userId)).toArray();
+  await projectDatabase.transaction('rw', projectDatabase.projects, async () => {
+    await projectDatabase.projects.bulkDelete(projects.map((project) => project.id));
+  });
+}
+
 export async function createProjectsBackup(userId?: string): Promise<ProjectBackup> {
   return { format: 'enertech-project-backup', schemaVersion: 1, exportedAt: new Date().toISOString(), projects: await listSavedProjects(userId) };
 }

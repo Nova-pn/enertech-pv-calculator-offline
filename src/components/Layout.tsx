@@ -10,6 +10,7 @@ export default function Layout() {
   const { language, setLanguage, t } = useI18n();
   const { state } = useProject();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [expertMode, setExpertMode] = useState(() => localStorage.getItem('enertech-ui-mode') === 'expert');
   const menuRef = useRef<HTMLDetailsElement>(null);
   const dansLeWizard = location.pathname.startsWith('/dimensionnement') || location.pathname === '/resultats';
   useEffect(() => {
@@ -67,6 +68,9 @@ export default function Layout() {
                 {languages.map((item) => <option key={item.value} value={item.value}>{item.flag} {item.label}</option>)}
               </select>
             </label>
+            <button type="button" onClick={() => { const next = !expertMode; setExpertMode(next); localStorage.setItem('enertech-ui-mode', next ? 'expert' : 'beginner'); }} className="rounded border border-forest-700 px-2 py-1 text-xs text-forest-100 hover:bg-forest-800" title="Afficher ou masquer les réglages avancés">
+              {expertMode ? 'Expert' : 'Débutant'}
+            </button>
           </nav>
         </div>
       </header>

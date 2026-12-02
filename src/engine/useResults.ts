@@ -18,6 +18,8 @@ import {
 import { parseVoltageRange } from '../data/catalog';
 import { batteryCatalog, inverterCatalog, regulatorCatalog } from '../data/catalog';
 import { selectionnerBatterieAutomatique, selectionnerOnduleurAutomatique, selectionnerRegulateurAutomatique } from './automaticSizing';
+import { simulerProductionMensuelle } from './monthlySimulation';
+import { analyserEconomie } from './financialAnalysis';
 
 export function useResults(state: ProjectState) {
   return useMemo(() => {
@@ -109,6 +111,19 @@ export function useResults(state: ProjectState) {
       chuteDeTension,
       calibreProtection,
     });
+    const simulationMensuelle = simulerProductionMensuelle({
+      appareils: state.appareils,
+      puissancePvW: configPV.puissanceChamp || dimensionnementPanneaux.puissanceInstalleeW,
+      solaire: state.solaire,
+      energieBatterieUtilisableWh: configBatterie.energieUtilisableWh,
+    });
+    const analyseEconomique = analyserEconomie({
+      annualConsumptionWh: simulationMensuelle.annualConsumptionWh,
+      annualProductionWh: simulationMensuelle.annualProductionWh,
+      annualSurplusWh: simulationMensuelle.annualSurplusWh,
+      annualDeficitWh: simulationMensuelle.annualDeficitWh,
+      parameters: state.economie ?? { investissementInitial: 0, tarifAchatKwh: 0, tarifInjectionKwh: 0, maintenanceAnnuellePourcent: 0, coutRemplacement: 0, anneeRemplacement: 0, dureeAnalyseAnnees: 20, tauxActualisationPourcent: 5, facteurCo2KgParKwh: 0.5 },
+    });
 
     return {
       bilan,
@@ -124,6 +139,8 @@ export function useResults(state: ProjectState) {
       calibreProtectionRecommandeeA: calibreProtectionCalc.calibreRecommandeA,
       avertissements,
       recommandationsAutomatiques,
+      simulationMensuelle,
+      analyseEconomique,
     };
   }, [state]);
 }

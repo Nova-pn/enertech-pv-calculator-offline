@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { ProjectState, Appareil } from '../types';
 
 const defaultState: ProjectState = {
@@ -15,7 +15,7 @@ const defaultState: ProjectState = {
     { id: crypto.randomUUID(), nom: 'Réfrigérateur', puissanceW: 150, quantite: 1, heuresParJour: 10, coefficient: 1, demarrageImportant: true, puissanceDemarrageW: null },
     { id: crypto.randomUUID(), nom: 'Ampoule LED', puissanceW: 10, quantite: 6, heuresParJour: 6, coefficient: 1, demarrageImportant: false, puissanceDemarrageW: null },
   ],
-  solaire: { hsp: 5, rendementGlobal: 0.75 },
+  solaire: { hsp: 5, rendementGlobal: 0.75, azimutDeg: 0, inclinaisonDeg: 25, ombragePourcent: 0, profilMensuelHsp: [0.82, 0.86, 0.94, 1.02, 1.08, 1.12, 1.14, 1.12, 1.04, 0.96, 0.86, 0.82], profilConsommationMensuel: Array(12).fill(1) },
   panneau: { puissanceW: 550, voc: 49.5, vmp: 41.5, isc: 14.0, imp: 13.3 },
   panneauChoisi: null,
   limites: { tensionPvMax: 500, tensionMpptMin: 120, tensionMpptMax: 450, courantPvMax: 30 },
@@ -31,7 +31,21 @@ const defaultState: ProjectState = {
   cableChoisi: null,
   protectionChoisie: null,
   pompe: null,
+  economie: { investissementInitial: 0, tarifAchatKwh: 150, tarifInjectionKwh: 0, maintenanceAnnuellePourcent: 1, coutRemplacement: 0, anneeRemplacement: 10, dureeAnalyseAnnees: 20, tauxActualisationPourcent: 5, facteurCo2KgParKwh: 0.5 },
 };
+
+const DRAFT_KEY = 'enertech-project-draft:v2';
+
+function loadDraft(): ProjectState {
+  if (typeof localStorage === 'undefined') return defaultState;
+  try {
+    const parsed = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null') as Partial<ProjectState> | null;
+    if (!parsed || typeof parsed !== 'object') return defaultState;
+    return { ...defaultState, ...parsed, info: { ...defaultState.info, ...(parsed.info || {}) }, solaire: { ...defaultState.solaire, ...(parsed.solaire || {}) }, economie: { ...defaultState.economie, ...(parsed.economie || {}) } };
+  } catch {
+    return defaultState;
+  }
+}
 
 interface ProjectContextValue {
   state: ProjectState;
@@ -47,6 +61,7 @@ interface ProjectContextValue {
   updateRegulateurParams: (patch: Partial<ProjectState['regulateurParams']>) => void;
   updateCablage: (patch: Partial<ProjectState['cablage']>) => void;
   updatePompe: (patch: Partial<NonNullable<ProjectState['pompe']>>) => void;
+  updateEconomie: (patch: Partial<ProjectState['economie']>) => void;
   setPanneauChoisi: (v: ProjectState['panneauChoisi']) => void;
   setBatterieChoisie: (v: ProjectState['batterieChoisie']) => void;
   setOnduleurChoisi: (v: ProjectState['onduleurChoisi']) => void;
@@ -62,7 +77,11 @@ interface ProjectContextValue {
 const ProjectContext = createContext<ProjectContextValue | null>(null);
 
 export function ProjectProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<ProjectState>(defaultState);
+  const [state, setState] = useState<ProjectState>(loadDraft);
+  useEffect(() => {
+    const handle = window.setTimeout(() => localStorage.setItem(DRAFT_KEY, JSON.stringify({ schemaVersion: 2, savedAt: new Date().toISOString(), ...state })), 350);
+    return () => window.clearTimeout(handle);
+  }, [state]);
 
   const updateInfo: ProjectContextValue['updateInfo'] = (patch) =>
     setState((s) => ({ ...s, info: { ...s.info, ...patch } }));
@@ -86,6 +105,8 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, cablage: { ...s.cablage, ...patch } }));
   const updatePompe: ProjectContextValue['updatePompe'] = (patch) =>
     setState((s) => ({ ...s, pompe: { ...(s.pompe ?? { debitM3H: 3, hauteurManometriqueM: 30, heuresFonctionnementJour: 6, rendementPompe: 0.6, hsp: 5, rendementSysteme: 0.75, margePourcent: 20 }), ...patch } }));
+  const updateEconomie: ProjectContextValue['updateEconomie'] = (patch) =>
+    setState((s) => ({ ...s, economie: { ...s.economie, ...patch } }));
 
   const setPanneauChoisi: ProjectContextValue['setPanneauChoisi'] = (v) => setState((s) => ({ ...s, panneauChoisi: v }));
   const setBatterieChoisie: ProjectContextValue['setBatterieChoisie'] = (v) => setState((s) => ({ ...s, batterieChoisie: v }));
@@ -127,6 +148,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
         updateRegulateurParams,
         updateCablage,
         updatePompe,
+        updateEconomie,
         setPanneauChoisi,
         setBatterieChoisie,
         setOnduleurChoisi,

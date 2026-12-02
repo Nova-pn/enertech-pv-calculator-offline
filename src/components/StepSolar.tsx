@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { useProject } from '../context/ProjectContext';
 import { Field, NumberInput } from './Fields';
 import { Spec } from './Fields';
@@ -20,6 +21,7 @@ export default function StepSolar() {
   const { state, updateSolaire, updatePanneau, updateLimites, updateConfigurationPVManuelle, setPanneauChoisi } = useProject();
   const navigate = useNavigate();
   const { t } = useI18n();
+  const [expert, setExpert] = useState(() => localStorage.getItem('enertech-ui-mode') === 'expert');
 
   const bilan = calculerBilan(state.appareils);
   const puissancePvW = calculerPuissancePV(bilan.energieJourWh, state.solaire.hsp, state.solaire.rendementGlobal);
@@ -50,10 +52,32 @@ export default function StepSolar() {
         </Field>
       </div>
 
+      <div className="border border-forest-200 rounded-lg bg-white p-5 mb-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+          <div>
+            <h3 className="font-display font-medium text-forest-950">Orientation, inclinaison et ombrage</h3>
+            <p className="text-xs text-ink/60">Correction pédagogique ; elle ne remplace pas une étude météo locale.</p>
+          </div>
+          <button type="button" className="text-xs text-forest-700 hover:underline" onClick={() => setExpert((value) => !value)}>{expert ? 'Masquer les réglages experts' : 'Afficher les réglages experts'}</button>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <Field label="Azimut (°)" hint="0° = sud ; ±90° = est/ouest"><NumberInput value={state.solaire.azimutDeg} min={-180} max={180} step={1} onChange={(v) => updateSolaire({ azimutDeg: v })} /></Field>
+          <Field label="Inclinaison (°)" hint="Inclinaison du plan"><NumberInput value={state.solaire.inclinaisonDeg} min={0} max={90} step={1} onChange={(v) => updateSolaire({ inclinaisonDeg: v })} /></Field>
+          <Field label="Ombrage (%)" hint="Pertes moyennes estimées"><NumberInput value={state.solaire.ombragePourcent} min={0} max={95} step={1} onChange={(v) => updateSolaire({ ombragePourcent: v })} /></Field>
+        </div>
+        {expert && <div className="mt-5">
+          <p className="text-xs text-ink/60 mb-2">Profil mensuel HSP relatif (1,00 = moyenne saisie)</p>
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            {state.solaire.profilMensuelHsp.map((value, index) => <label key={index} className="text-[11px] text-ink/60">{['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Aoû','Sep','Oct','Nov','Déc'][index]}<NumberInput value={value} min={0} max={3} step={0.01} onChange={(v) => { const profile = [...state.solaire.profilMensuelHsp]; profile[index] = v; updateSolaire({ profilMensuelHsp: profile }); }} /></label>)}
+          </div>
+        </div>}
+      </div>
+
       <div className="bg-forest-100 rounded-md px-4 py-3 mb-8 text-sm">
         {t('theoreticalPv')} : <span className="font-mono-num font-semibold">{isFinite(puissancePvW) ? puissancePvW.toFixed(0) : '—'} W</span>
         {' '}({(puissancePvW / 1000).toFixed(2)} kWc)
       </div>
+      {(!Number.isFinite(state.solaire.hsp) || state.solaire.hsp <= 0 || !Number.isFinite(state.solaire.rendementGlobal) || state.solaire.rendementGlobal <= 0 || state.solaire.rendementGlobal > 1 || state.solaire.ombragePourcent < 0 || state.solaire.ombragePourcent > 95) && <div className="rounded-md border border-alert/40 bg-alert/5 px-4 py-3 mb-6 text-sm text-alert" role="alert">Vérifiez les paramètres solaires : HSP et rendement doivent être positifs, le rendement ne peut pas dépasser 100 % et l’ombrage doit rester entre 0 et 95 %.</div>}
 
       <AutomaticRecommendation title="Panneau et configuration proposés" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} disabled={!recommandation.equipement || !recommandation.configuration} onApply={() => { if (recommandation.equipement && recommandation.configuration) { choisirPanneau(recommandation.equipement); updateConfigurationPVManuelle(null); } }}>
         {recommandation.equipement && recommandation.configuration ? <p><strong>{recommandation.equipement.manufacturer} {recommandation.equipement.model}</strong> — {recommandation.equipement.powerWp} Wc, {recommandation.configuration.totalPanneaux} panneaux ({recommandation.configuration.enSerie}S × {recommandation.configuration.enParallele}P), {(recommandation.configuration.puissanceChamp / 1000).toFixed(2)} kWc.</p> : <p>Aucun panneau suffisamment documenté et compatible avec les limites actuelles.</p>}
