@@ -5,18 +5,19 @@ import { calculerNombrePanneaux, trouverConfigurationBatterie, trouverConfigurat
 
 export interface SelectionAutomatique<T> {
   equipement: T | null;
+  candidats: T[];
   raisons: string[];
   candidatsCompatibles: number;
 }
 
-export function selectionnerPanneauAutomatique(items: PanelCatalogItem[], puissancePvRequiseW: number, limites: LimitesOnduleurRegulateur): SelectionAutomatique<PanelCatalogItem> & { configuration: ReturnType<typeof trouverConfigurationSeriParallele> | null } {
+export function selectionnerPanneauAutomatique(items: PanelCatalogItem[], puissancePvRequiseW: number, limites: LimitesOnduleurRegulateur): SelectionAutomatique<PanelCatalogItem> & { configuration: ReturnType<typeof trouverConfigurationSeriParallele> | null; configurations: Array<{ item: PanelCatalogItem; configuration: ReturnType<typeof trouverConfigurationSeriParallele> }> } {
   const candidats = items.flatMap((item) => {
     const panneau = { puissanceW: item.powerWp, voc: item.voc, vmp: item.vmp, isc: item.isc, imp: item.imp };
     const sizing = calculerNombrePanneaux(puissancePvRequiseW, panneau);
     const configuration = trouverConfigurationSeriParallele(panneau, sizing.nombrePanneaux, limites);
     return configuration.compatible ? [{ item, configuration }] : [];
   }).sort((a, b) => a.configuration.puissanceChamp - b.configuration.puissanceChamp || a.item.powerWp - b.item.powerWp);
-  return { equipement: candidats[0]?.item ?? null, configuration: candidats[0]?.configuration ?? null, candidatsCompatibles: candidats.length, raisons: candidats[0] ? ['Panneau retenu avec la plus faible puissance installée compatible avec la demande et les limites électriques.'] : ['Aucun panneau du catalogue ne permet une configuration série/parallèle compatible avec les limites saisies.'] };
+  return { equipement: candidats[0]?.item ?? null, candidats: candidats.map(({ item }) => item), configurations: candidats, configuration: candidats[0]?.configuration ?? null, candidatsCompatibles: candidats.length, raisons: candidats[0] ? ['Panneau retenu avec la plus faible puissance installée compatible avec la demande et les limites électriques.'] : ['Aucun panneau du catalogue ne permet une configuration série/parallèle compatible avec les limites saisies.'] };
 }
 
 export interface BesoinOnduleurAutomatique {
@@ -81,6 +82,7 @@ export function selectionnerBatterieAutomatique(
   );
   return {
     equipement: sorted[0]?.item ?? null,
+    candidats: sorted.map(({ item }) => item),
     configuration: sorted[0]?.config ?? null,
     candidatsCompatibles: sorted.length,
     raisons: sorted[0] ? ['Équipement compatible retenu avec le nombre minimal d’unités et le plus faible excédent de capacité.'] : ['Aucune batterie du catalogue ne couvre simultanément la tension, la capacité et la puissance demandées.'],
@@ -100,6 +102,7 @@ export function selectionnerOnduleurAutomatique(
   }).sort((a, b) => a.nominalPowerW - b.nominalPowerW || a.maxPvPowerW - b.maxPvPowerW);
   return {
     equipement: candidats[0] ?? null,
+    candidats,
     candidatsCompatibles: candidats.length,
     raisons: candidats[0] ? ['Onduleur compatible retenu au plus près de la puissance requise, sans sous-dimensionnement.'] : ['Aucun onduleur du catalogue ne couvre simultanément la puissance AC, la puissance PV et la tension batterie demandées.'],
   };
@@ -120,6 +123,7 @@ export function selectionnerRegulateurAutomatique(
   }).sort((a, b) => a.maxChargeCurrentA - b.maxChargeCurrentA || (Number(a.maxPvVoltageV) || Infinity) - (Number(b.maxPvVoltageV) || Infinity));
   return {
     equipement: candidats[0] ?? null,
+    candidats,
     candidatsCompatibles: candidats.length,
     raisons: candidats[0] ? ['Contrôleur compatible retenu avec le plus petit calibre couvrant le courant et les limites PV.'] : ['Aucun contrôleur du catalogue ne couvre simultanément la tension batterie, le courant et les limites PV demandés.'],
   };

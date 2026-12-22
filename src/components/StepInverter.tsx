@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
 import { Field, NumberInput, Spec } from './Fields';
@@ -8,7 +9,7 @@ import { inverterCatalog, type InverterCatalogItem } from '../data/catalog';
 import { calculerOnduleur } from '../engine/calculations';
 import { calculerPuissancePV, calculerBilan as calculerBilanLocal } from '../engine/calculations';
 import { selectionnerOnduleurAutomatique } from '../engine/automaticSizing';
-import AutomaticRecommendation from './AutomaticRecommendation';
+import AutomaticRecommendation, { RecommendationOptions } from './AutomaticRecommendation';
 
 export default function StepInverter() {
   const { state, updateOnduleurParams, setOnduleurChoisi } = useProject();
@@ -24,6 +25,7 @@ export default function StepInverter() {
 
   const puissancePvW = calculerPuissancePV(calculerBilanLocal(state.appareils).energieJourWh, state.solaire.hsp, state.solaire.rendementGlobal);
   const recommandation = selectionnerOnduleurAutomatique(catalogueFiltre, { puissanceMinW: res.puissanceMinRecommandeeW, puissancePvW, tensionBatterieV: Number(state.info.tensionSysteme), architectureHybride: hybride });
+  const [candidateId, setCandidateId] = useState(recommandation.equipement?.id ?? '');
 
   const choisi = state.onduleurChoisi;
   const saisieManuelle = choisi?.id === 'manual-hybrid-inverter';
@@ -86,8 +88,8 @@ export default function StepInverter() {
         </div>
       )}
 
-      <AutomaticRecommendation title="Onduleur / convertisseur proposé" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} disabled={!recommandation.equipement} onApply={() => recommandation.equipement && choisirOnduleur(recommandation.equipement)}>
-        {recommandation.equipement ? <p><strong>{recommandation.equipement.manufacturer} {recommandation.equipement.model}</strong> — {(recommandation.equipement.nominalPowerW / 1000).toFixed(2)} kW nominal, {(recommandation.equipement.maxPvPowerW / 1000).toFixed(2)} kWc PV maximum.</p> : <p>Aucun modèle compatible avec la puissance AC et le champ PV actuels.</p>}
+      <AutomaticRecommendation title="Onduleur / convertisseur proposé" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} applied={choisi?.id === candidateId} disabled={!recommandation.equipement} onApply={() => { const selected = recommandation.candidats.find((item) => item.id === candidateId); if (selected) choisirOnduleur(selected); }}>
+        {recommandation.equipement ? <><p><strong>{recommandation.candidats.find((item) => item.id === candidateId)?.manufacturer} {recommandation.candidats.find((item) => item.id === candidateId)?.model}</strong> — {((recommandation.candidats.find((item) => item.id === candidateId)?.nominalPowerW ?? 0) / 1000).toFixed(2)} kW nominal, {((recommandation.candidats.find((item) => item.id === candidateId)?.maxPvPowerW ?? 0) / 1000).toFixed(2)} kWc PV maximum.</p><RecommendationOptions options={recommandation.candidats.map((item) => ({ id: item.id, label: `${item.manufacturer} ${item.model} — ${(item.nominalPowerW / 1000).toFixed(2)} kW` }))} value={candidateId} onChange={setCandidateId} /></> : <p>Aucun modèle compatible avec la puissance AC et le champ PV actuels.</p>}
       </AutomaticRecommendation>
 
       {hybride && (

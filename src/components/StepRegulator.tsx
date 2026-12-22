@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
 import { Field, NumberInput, Spec } from './Fields';
@@ -7,12 +8,13 @@ import { useI18n } from '../i18n';
 import { regulatorCatalog, type RegulatorCatalogItem } from '../data/catalog';
 import { useResults } from '../engine/useResults';
 import { selectionnerRegulateurAutomatique } from '../engine/automaticSizing';
-import AutomaticRecommendation from './AutomaticRecommendation';
+import AutomaticRecommendation, { RecommendationOptions } from './AutomaticRecommendation';
 
 const calibresCourants = [40, 50, 60, 80, 100, 120, 150];
 
 export default function StepRegulator() {
   const { state, updateRegulateurParams, setRegulateurChoisi } = useProject();
+  const [candidateId, setCandidateId] = useState('');
   // Résultats calculés une seule fois, à partir des mêmes données de champ PV que la page Résultats et le PDF.
   const results = useResults(state);
   const { t } = useI18n();
@@ -24,6 +26,7 @@ export default function StepRegulator() {
 
   const catalogueFiltre = regulatorCatalog.filter((r) => r.type === type);
   const recommandation = selectionnerRegulateurAutomatique(catalogueFiltre, { type, tensionBatterieV: Number(state.info.tensionSysteme), courantRecommandeA: res.courantAvecMargeA, tensionPvVocV: configPV.vocChamp, puissancePvW: configPV.puissanceChamp });
+  const activeCandidateId = candidateId || recommandation.equipement?.id || '';
 
   const choisirRegulateur = (r: RegulatorCatalogItem) => {
     setRegulateurChoisi(r);
@@ -85,8 +88,8 @@ export default function StepRegulator() {
         )}
       </div>
 
-      <AutomaticRecommendation title="Régulateur proposé" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} disabled={!champDimensionne || !recommandation.equipement} onApply={() => recommandation.equipement && choisirRegulateur(recommandation.equipement)}>
-        {recommandation.equipement ? <p><strong>{recommandation.equipement.manufacturer} {recommandation.equipement.model}</strong> — calibre {recommandation.equipement.maxChargeCurrentA} A, type {recommandation.equipement.type}.</p> : <p>Aucun régulateur suffisamment documenté ne couvre le courant, la tension et les limites PV demandés.</p>}
+      <AutomaticRecommendation title="Régulateur proposé" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} applied={state.regulateurChoisi?.id === activeCandidateId} disabled={!champDimensionne || !recommandation.equipement} onApply={() => { const selected = recommandation.candidats.find((item) => item.id === activeCandidateId); if (selected) choisirRegulateur(selected); }}>
+        {recommandation.equipement ? <><p><strong>{recommandation.candidats.find((item) => item.id === activeCandidateId)?.manufacturer} {recommandation.candidats.find((item) => item.id === activeCandidateId)?.model}</strong> — calibre {recommandation.candidats.find((item) => item.id === activeCandidateId)?.maxChargeCurrentA} A, type {recommandation.candidats.find((item) => item.id === activeCandidateId)?.type}.</p><RecommendationOptions options={recommandation.candidats.map((item) => ({ id: item.id, label: `${item.manufacturer} ${item.model} — ${item.maxChargeCurrentA} A` }))} value={activeCandidateId} onChange={setCandidateId} /></> : <p>Aucun régulateur suffisamment documenté ne couvre le courant, la tension et les limites PV demandés.</p>}
       </AutomaticRecommendation>
 
       <h3 className="font-display font-medium text-forest-950 mb-3">{t('chooseController', { type })}</h3>

@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { useProject } from '../context/ProjectContext';
 import { useResults } from '../engine/useResults';
 import { useI18n } from '../i18n';
-import { calculateQuoteTotals, createQuoteFromProject, formatXof, loadQuoteDraft, saveQuoteDraft, type QuoteDraft, type QuoteLine } from '../quote/quoteEngine';
+import { calculateQuoteTotals, createQuoteFromProject, formatXof, loadQuoteDraft, saveQuoteDraft, syncQuoteEquipmentLines, type QuoteDraft, type QuoteLine } from '../quote/quoteEngine';
 
 export default function QuoteBuilder() {
   const { state } = useProject();
@@ -12,19 +12,22 @@ export default function QuoteBuilder() {
   const { t } = useI18n();
   const [quote, setQuote] = useState<QuoteDraft>(() => loadQuoteDraft() ?? createQuoteFromProject(state, results));
   const [saved, setSaved] = useState(false);
+  const selectionSignature = useMemo(() => [state.panneauChoisi?.id, state.batterieChoisie?.id, state.onduleurChoisi?.id, state.regulateurChoisi?.id, state.cableChoisi?.id, state.protectionChoisie?.id, results.dimensionnementPanneaux.nombrePanneaux, results.configBatterie.totalBatteries].join('|'), [state.panneauChoisi?.id, state.batterieChoisie?.id, state.onduleurChoisi?.id, state.regulateurChoisi?.id, state.cableChoisi?.id, state.protectionChoisie?.id, results.dimensionnementPanneaux.nombrePanneaux, results.configBatterie.totalBatteries]);
+  useEffect(() => { setQuote((current) => syncQuoteEquipmentLines(current, state, results)); }, [selectionSignature]);
   const totals = useMemo(() => calculateQuoteTotals(quote), [quote]);
   const update = (patch: Partial<QuoteDraft>) => { setQuote((current) => ({ ...current, ...patch })); setSaved(false); };
   const updateLine = (id: string, patch: Partial<QuoteLine>) => update({ lines: quote.lines.map((line) => line.id === id ? { ...line, ...patch } : line) });
-  const addLine = () => update({ lines: [...quote.lines, { id: `manual-${Date.now()}`, description: t('quoteNewLine'), quantity: 1, unitPrice: 0 }] });
+  const addLine = () => update({ lines: [...quote.lines, { id: `manual-${Date.now()}`, description: t('quoteNewLine'), quantity: 1, unitPrice: 0, source: 'manual' }] });
   const removeLine = (id: string) => update({ lines: quote.lines.filter((line) => line.id !== id) });
   const save = () => { saveQuoteDraft(quote); setSaved(true); };
   const exportPdf = () => {
     const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-    doc.setTextColor('#0b241c'); doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text(t('quoteTitle'), 40, 52);
-    doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.text(`${quote.quoteNumber} — ${quote.date}`, 40, 70); doc.text(`${t('quoteClient')}: ${quote.clientName || '—'}`, 40, 87); doc.text(`${t('quoteValidity')}: ${quote.validDays} ${t('days')}`, 40, 104);
-    autoTable(doc, { startY: 125, head: [[t('quoteDescription'), t('quoteQuantity'), t('quoteUnitPrice'), t('quoteAmount')]], body: quote.lines.map((line) => [line.description, String(line.quantity), `${formatXof(line.unitPrice)} XOF`, `${formatXof(line.quantity * line.unitPrice)} XOF`]), styles: { fontSize: 9 }, headStyles: { fillColor: '#0f3d2e' }, alternateRowStyles: { fillColor: '#e7f3ec' } });
-    const y = (doc as any).lastAutoTable.finalY + 24;
-    doc.setFont('helvetica', 'normal'); doc.text(`${t('quoteSubtotal')}: ${formatXof(totals.subtotal)} XOF`, 350, y); doc.text(`${t('quoteLabour')}: ${formatXof(quote.labour)} XOF`, 350, y + 16); doc.text(`${t('quoteTransport')}: ${formatXof(quote.transport)} XOF`, 350, y + 32); doc.text(`${t('quoteDiscount')}: -${formatXof(quote.discount)} XOF`, 350, y + 48); doc.text(`${t('quoteTax')}: ${formatXof(totals.tax)} XOF`, 350, y + 64); doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.text(`${t('quoteTotal')}: ${formatXof(totals.total)} XOF`, 350, y + 88);
+    const pageWidth = doc.internal.pageSize.getWidth();
+    doc.setFillColor('#0f3d2e'); doc.rect(0, 0, pageWidth, 86, 'F'); doc.setTextColor('#ffffff'); doc.setFont('helvetica', 'bold'); doc.setFontSize(20); doc.text(t('quoteTitle'), 40, 38); doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.text('EnerTech PV Calculator', 40, 58); doc.text(`${quote.quoteNumber}  ·  ${quote.date}`, pageWidth - 180, 38);
+    doc.setTextColor('#0b241c'); doc.setFontSize(10); doc.text(`${t('quoteClient')}: ${quote.clientName || '—'}`, 40, 112); doc.text(`${t('quoteContact')}: ${quote.clientContact || '—'}`, 40, 128); doc.text(`${t('quoteValidity')}: ${quote.validDays} ${t('days')}`, pageWidth - 180, 112);
+    autoTable(doc, { startY: 154, margin: { left: 40, right: 40 }, head: [[t('quoteDescription'), t('quoteQuantity'), t('quoteUnitPrice'), t('quoteAmount')]], body: quote.lines.map((line) => [line.description, String(line.quantity), `${formatXof(line.unitPrice)} XOF`, `${formatXof(line.quantity * line.unitPrice)} XOF`]), styles: { fontSize: 9, cellPadding: 8, textColor: '#23352d' }, headStyles: { fillColor: '#2f6b52', textColor: '#ffffff', fontStyle: 'bold' }, alternateRowStyles: { fillColor: '#f1f7f3' }, columnStyles: { 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' } } });
+    const y = (doc as any).lastAutoTable.finalY + 28;
+    doc.setFillColor('#f1f7f3'); doc.roundedRect(pageWidth - 250, y - 14, 210, 118, 6, 6, 'F'); doc.setTextColor('#23352d'); doc.setFont('helvetica', 'normal'); doc.text(`${t('quoteSubtotal')}: ${formatXof(totals.subtotal)} XOF`, pageWidth - 230, y + 8); doc.text(`${t('quoteLabour')}: ${formatXof(quote.labour)} XOF`, pageWidth - 230, y + 26); doc.text(`${t('quoteTransport')}: ${formatXof(quote.transport)} XOF`, pageWidth - 230, y + 44); doc.text(`${t('quoteDiscount')}: -${formatXof(quote.discount)} XOF`, pageWidth - 230, y + 62); doc.text(`${t('quoteTax')}: ${formatXof(totals.tax)} XOF`, pageWidth - 230, y + 80); doc.setFont('helvetica', 'bold'); doc.setFontSize(13); doc.text(`${t('quoteTotal')}: ${formatXof(totals.total)} XOF`, pageWidth - 230, y + 98); doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor('#60756a'); doc.text('Devis local — valable selon les conditions indiquées ci-dessus.', 40, 770); doc.text('EnerTech PV Calculator', pageWidth - 140, 770);
     doc.save(`${quote.quoteNumber}.pdf`);
   };
 

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
 import { Field, NumberInput, SelectInput, Spec } from './Fields';
@@ -7,7 +8,7 @@ import { useI18n } from '../i18n';
 import { batteryCatalog, mapBatteryTechnology, type BatteryCatalogItem } from '../data/catalog';
 import { calculerBilan, calculerBesoinBatterie, trouverConfigurationBatterie } from '../engine/calculations';
 import { selectionnerBatterieAutomatique } from '../engine/automaticSizing';
-import AutomaticRecommendation from './AutomaticRecommendation';
+import AutomaticRecommendation, { RecommendationOptions } from './AutomaticRecommendation';
 
 const technologies = ['Lithium', 'AGM', 'GEL', 'Plomb', 'Autre'] as const;
 
@@ -19,6 +20,7 @@ export default function StepBattery() {
   const bilan = calculerBilan(state.appareils);
   const besoin = calculerBesoinBatterie(bilan.energieJourWh, state.batterieParams, Number(state.info.tensionSysteme));
   const recommandation = selectionnerBatterieAutomatique(batteryCatalog, besoin.capaciteAh, Number(state.info.tensionSysteme));
+  const [candidateId, setCandidateId] = useState(recommandation.equipement?.id ?? '');
   const config = trouverConfigurationBatterie(state.batterie, besoin.capaciteAh, Number(state.info.tensionSysteme));
 
   const valide = state.batterieParams.dod > 0 && state.batterieParams.dod <= 1 && state.batterieParams.rendementBatterie > 0 && state.batterie.tensionNominale > 0 && state.batterie.capaciteAh > 0;
@@ -75,8 +77,8 @@ export default function StepBattery() {
         </div>
       </Field>
 
-      <AutomaticRecommendation title="Batterie proposée pour le besoin calculé" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} disabled={!recommandation.equipement} onApply={() => recommandation.equipement && choisirBatterie(recommandation.equipement)}>
-        {recommandation.equipement && recommandation.configuration ? <p><strong>{recommandation.equipement.manufacturer} {recommandation.equipement.model}</strong> — {recommandation.configuration.totalBatteries} unité(s), {recommandation.configuration.enSerie}S × {recommandation.configuration.enParallele}P, {recommandation.configuration.capaciteTotaleAh.toFixed(0)} Ah.</p> : <p>Aucun modèle avec tension, capacité et DoD suffisamment documentés n'est recommandable automatiquement.</p>}
+      <AutomaticRecommendation title="Batterie proposée pour le besoin calculé" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} applied={state.batterieChoisie?.id === candidateId} disabled={!recommandation.equipement} onApply={() => { const selected = recommandation.candidats.find((item) => item.id === candidateId); if (selected) choisirBatterie(selected); }}>
+        {recommandation.equipement && recommandation.configuration ? <><p><strong>{recommandation.candidats.find((item) => item.id === candidateId)?.manufacturer} {recommandation.candidats.find((item) => item.id === candidateId)?.model}</strong> — {recommandation.configuration.totalBatteries} unité(s), {recommandation.configuration.enSerie}S × {recommandation.configuration.enParallele}P, {recommandation.configuration.capaciteTotaleAh.toFixed(0)} Ah.</p><RecommendationOptions options={recommandation.candidats.map((item) => ({ id: item.id, label: `${item.manufacturer} ${item.model} — ${item.nominalVoltage ?? '—'} V / ${item.nominalCapacityAh ?? '—'} Ah` }))} value={candidateId} onChange={setCandidateId} /></> : <p>Aucun modèle avec tension, capacité et DoD suffisamment documentés n'est recommandable automatiquement.</p>}
       </AutomaticRecommendation>
 
       <h3 className="font-display font-medium text-forest-950 mb-3 mt-6">{t('chooseBattery', { technology: state.batterie.technologie })}</h3>

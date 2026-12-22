@@ -18,8 +18,12 @@ export default function AdvancedAnalysis() {
       <p className="font-mono-num text-xs tracking-widest text-forest-700 mb-1">ANALYSE MENSUELLE</p>
       <h3 className="font-display text-xl font-semibold text-forest-950">Production, consommation et autonomie</h3>
       <p className="text-sm text-ink/65 mt-1 mb-5">Estimation pédagogique à partir des HSP, des pertes, de l’orientation et du profil mensuel saisis. Les conditions météo réelles peuvent varier.</p>
+      <div className="mb-4 rounded-md border border-forest-200 bg-forest-100/50 px-3 py-2 text-sm text-ink/75">
+        <strong>Comment lire le graphique :</strong> chaque mois comporte deux barres. La barre verte représente l’électricité produite par les panneaux et la barre jaune la consommation. Lorsque la barre verte est plus haute, le surplus peut couvrir une partie des mois moins favorables.
+      </div>
       <div className="overflow-x-auto">
         <div className="min-w-[620px]">
+          <p className="mb-2 text-xs text-ink/55">Énergie estimée (kWh par mois)</p>
           <div className="flex items-end gap-2 h-44 border-b border-forest-200 px-2">
             {simulation.rows.map((row) => <div key={row.month} className="flex-1 flex items-end gap-0.5 h-full" title={`${row.label} : PV ${(row.pvProductionWh / 1000).toFixed(0)} kWh / consommation ${(row.consumptionWh / 1000).toFixed(0)} kWh`}>
               <div className="w-1/2 bg-forest-500 rounded-t" style={{ height: `${Math.max(2, row.pvProductionWh / maxBar * 100)}%` }} />
@@ -31,11 +35,15 @@ export default function AdvancedAnalysis() {
         </div>
       </div>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-5">
-        <Metric label="Couverture solaire" value={`${(simulation.solarCoverageRate * 100).toFixed(0)} %`} />
-        <Metric label="Autoconsommation PV" value={`${(simulation.selfConsumptionRate * 100).toFixed(0)} %`} />
-        <Metric label="Surplus annuel" value={`${(simulation.annualSurplusWh / 1000).toFixed(0)} kWh`} />
-        <Metric label="Déficit annuel" value={`${(simulation.annualDeficitWh / 1000).toFixed(0)} kWh`} />
+        <Metric label="Couverture solaire" hint="Part de la consommation couverte par le PV" value={`${(simulation.solarCoverageRate * 100).toFixed(0)} %`} />
+        <Metric label="Autoconsommation PV" hint="Part de la production utilisée sur place" value={`${(simulation.selfConsumptionRate * 100).toFixed(0)} %`} />
+        <Metric label="Surplus annuel" hint="Production estimée non consommée" value={`${(simulation.annualSurplusWh / 1000).toFixed(0)} kWh`} />
+        <Metric label="Déficit annuel" hint="Consommation restant à couvrir" value={`${(simulation.annualDeficitWh / 1000).toFixed(0)} kWh`} />
       </div>
+      <details className="mt-5 rounded-md border border-forest-200 bg-white">
+        <summary className="cursor-pointer px-3 py-2 text-sm font-medium text-forest-900">Voir les valeurs de chaque mois</summary>
+        <div className="overflow-x-auto px-3 pb-3"><table className="w-full min-w-[620px] text-xs"><thead><tr className="border-b border-forest-200 text-left text-ink/60"><th className="py-2">Mois</th><th className="py-2 text-right">Production PV</th><th className="py-2 text-right">Consommation</th><th className="py-2 text-right">Solde</th></tr></thead><tbody>{simulation.rows.map((row) => <tr key={row.month} className="border-b border-forest-100"><td className="py-2">{row.label}</td><td className="py-2 text-right font-mono-num">{(row.pvProductionWh / 1000).toFixed(1)} kWh</td><td className="py-2 text-right font-mono-num">{(row.consumptionWh / 1000).toFixed(1)} kWh</td><td className={`py-2 text-right font-mono-num ${row.surplusWh >= row.deficitWh ? 'text-forest-800' : 'text-alert'}`}>{row.surplusWh >= row.deficitWh ? '+' : '-'}{((row.surplusWh || row.deficitWh) / 1000).toFixed(1)} kWh</td></tr>)}</tbody></table></div>
+      </details>
     </div>
 
     <div className="rounded-lg border border-forest-200 bg-white p-5">
@@ -58,4 +66,4 @@ export default function AdvancedAnalysis() {
   </section>;
 }
 
-function Metric({ label, value }: { label: string; value: string }) { return <div className="border-l-2 border-forest-500 pl-3"><p className="text-xs text-ink/55">{label}</p><p className="font-mono-num text-lg font-semibold text-forest-950">{value}</p></div>; }
+function Metric({ label, hint, value }: { label: string; hint?: string; value: string }) { return <div className="border-l-2 border-forest-500 pl-3"><p className="text-xs text-ink/55">{label}</p><p className="font-mono-num text-lg font-semibold text-forest-950">{value}</p>{hint && <p className="mt-1 text-[11px] leading-tight text-ink/50">{hint}</p>}</div>; }

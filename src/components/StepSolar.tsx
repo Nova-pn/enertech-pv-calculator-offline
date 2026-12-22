@@ -7,7 +7,7 @@ import StepHeader from './StepHeader';
 import EquipmentPicker from './EquipmentPicker';
 import { useI18n } from '../i18n';
 import { panelCatalog, type PanelCatalogItem } from '../data/catalog';
-import AutomaticRecommendation from './AutomaticRecommendation';
+import AutomaticRecommendation, { RecommendationOptions } from './AutomaticRecommendation';
 import { selectionnerPanneauAutomatique } from '../engine/automaticSizing';
 import {
   calculerBilan,
@@ -28,6 +28,7 @@ export default function StepSolar() {
   const dimensionnement = calculerNombrePanneaux(puissancePvW, state.panneau);
   const autoConfig = trouverConfigurationSeriParallele(state.panneau, dimensionnement.nombrePanneaux, state.limites);
   const recommandation = selectionnerPanneauAutomatique(panelCatalog, puissancePvW, state.limites);
+  const [candidateId, setCandidateId] = useState(recommandation.equipement?.id ?? '');
   const config = state.configurationPVManuelle
     ? construireConfigurationPVManuelle(state.panneau, state.configurationPVManuelle.enSerie, state.configurationPVManuelle.enParallele, state.limites)
     : autoConfig;
@@ -79,8 +80,8 @@ export default function StepSolar() {
       </div>
       {(!Number.isFinite(state.solaire.hsp) || state.solaire.hsp <= 0 || !Number.isFinite(state.solaire.rendementGlobal) || state.solaire.rendementGlobal <= 0 || state.solaire.rendementGlobal > 1 || state.solaire.ombragePourcent < 0 || state.solaire.ombragePourcent > 95) && <div className="rounded-md border border-alert/40 bg-alert/5 px-4 py-3 mb-6 text-sm text-alert" role="alert">Vérifiez les paramètres solaires : HSP et rendement doivent être positifs, le rendement ne peut pas dépasser 100 % et l’ombrage doit rester entre 0 et 95 %.</div>}
 
-      <AutomaticRecommendation title="Panneau et configuration proposés" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} disabled={!recommandation.equipement || !recommandation.configuration} onApply={() => { if (recommandation.equipement && recommandation.configuration) { choisirPanneau(recommandation.equipement); updateConfigurationPVManuelle(null); } }}>
-        {recommandation.equipement && recommandation.configuration ? <p><strong>{recommandation.equipement.manufacturer} {recommandation.equipement.model}</strong> — {recommandation.equipement.powerWp} Wc, {recommandation.configuration.totalPanneaux} panneaux ({recommandation.configuration.enSerie}S × {recommandation.configuration.enParallele}P), {(recommandation.configuration.puissanceChamp / 1000).toFixed(2)} kWc.</p> : <p>Aucun panneau suffisamment documenté et compatible avec les limites actuelles.</p>}
+      <AutomaticRecommendation title="Panneau et configuration proposés" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} applied={state.panneauChoisi?.id === candidateId} disabled={!recommandation.equipement || !recommandation.configuration} onApply={() => { const selected = recommandation.configurations.find(({ item }) => item.id === candidateId); if (selected) { choisirPanneau(selected.item); updateConfigurationPVManuelle(null); } }}>
+        {recommandation.equipement && recommandation.configuration ? <><p><strong>{recommandation.configurations.find(({ item }) => item.id === candidateId)?.item.manufacturer} {recommandation.configurations.find(({ item }) => item.id === candidateId)?.item.model}</strong> — {recommandation.configurations.find(({ item }) => item.id === candidateId)?.item.powerWp} Wc, {recommandation.configurations.find(({ item }) => item.id === candidateId)?.configuration.totalPanneaux} panneaux ({recommandation.configurations.find(({ item }) => item.id === candidateId)?.configuration.enSerie}S × {recommandation.configurations.find(({ item }) => item.id === candidateId)?.configuration.enParallele}P), {((recommandation.configurations.find(({ item }) => item.id === candidateId)?.configuration.puissanceChamp ?? 0) / 1000).toFixed(2)} kWc.</p><RecommendationOptions options={recommandation.configurations.map(({ item, configuration }) => ({ id: item.id, label: `${item.manufacturer} ${item.model} — ${configuration.totalPanneaux} panneaux, ${(configuration.puissanceChamp / 1000).toFixed(2)} kWc` }))} value={candidateId} onChange={setCandidateId} /></> : <p>Aucun panneau suffisamment documenté et compatible avec les limites actuelles.</p>}
       </AutomaticRecommendation>
 
       <h3 className="font-display font-medium text-forest-950 mb-3">{t('choosePanel')}</h3>
