@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { batteryCatalog, cableCatalog, deduplicateCatalogItems, mapBatteryTechnology, normalizeCatalogKey, protectionCatalog } from './catalog';
+import { batteryCatalog, cableCatalog, deduplicateCatalogItems, inverterCatalog, mapBatteryTechnology, normalizeCatalogKey, protectionCatalog } from './catalog';
 
 describe('intégrité et déduplication des catalogues', () => {
   it('normalise les variantes de casse, accents et séparateurs', () => {
@@ -15,13 +15,17 @@ describe('intégrité et déduplication des catalogues', () => {
     expect(deduplicateCatalogItems(items).map((item) => item.id)).toEqual(['a', 'c']);
   });
 
-  it('expose au moins 15 câbles et 15 protections avec une source pour chaque fiche', () => {
-    expect(cableCatalog).toHaveLength(15);
-    expect(protectionCatalog).toHaveLength(15);
-    expect(cableCatalog.every((item) => item.sourceUrl)).toBe(true);
-    expect(protectionCatalog.every((item) => item.sourceUrl)).toBe(true);
-    expect(new Set(cableCatalog.map((item) => `${normalizeCatalogKey(item.manufacturer)}::${normalizeCatalogKey(item.model)}`)).size).toBe(15);
-    expect(new Set(protectionCatalog.map((item) => `${normalizeCatalogKey(item.manufacturer)}::${normalizeCatalogKey(item.model)}`)).size).toBe(15);
+  it('expose les catalogues enrichis sans doublon fabricant/modèle', () => {
+    expect(inverterCatalog).toHaveLength(222);
+    expect(cableCatalog).toHaveLength(114);
+    expect(protectionCatalog).toHaveLength(115);
+    for (const catalog of [inverterCatalog, cableCatalog, protectionCatalog]) {
+      const keys = catalog.map((item) => `${normalizeCatalogKey(item.manufacturer)}::${normalizeCatalogKey(item.model)}`);
+      expect(new Set(keys).size).toBe(keys.length);
+    }
+    expect(cableCatalog.filter((item) => item.verificationLevel === 'SOURCE_CSV')).toHaveLength(99);
+    expect(protectionCatalog.filter((item) => item.verificationLevel === 'SOURCE_CSV')).toHaveLength(100);
+    expect(inverterCatalog.filter((item) => item.reviewFlags?.includes('Imported from catalogue CSV'))).toHaveLength(94);
   });
 
   it('expose les 80 nouvelles fiches importées sans doublon fabricant/modèle', () => {

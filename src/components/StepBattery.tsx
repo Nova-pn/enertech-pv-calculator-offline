@@ -47,10 +47,10 @@ export default function StepBattery() {
           <NumberInput value={state.batterieParams.autonomieJours} min={0.1} onChange={(v) => updateBatterieParams({ autonomieJours: v })} />
         </Field>
         <Field label={t('depthDischarge')} hint="Entre 0 et 1.">
-          <NumberInput value={state.batterieParams.dod} min={0.01} max={1} step={0.05} onChange={(v) => updateBatterieParams({ dod: v })} />
+          <NumberInput value={state.batterieParams.dod} min={0.01} max={1} step={0.05} onChange={(v) => { updateBatterieParams({ dod: v }); updateBatterie({ dodRecommande: v }); }} />
         </Field>
         <Field label={t('batteryEfficiency')}>
-          <NumberInput value={state.batterieParams.rendementBatterie} min={0.01} max={1} step={0.01} onChange={(v) => updateBatterieParams({ rendementBatterie: v })} />
+          <NumberInput value={state.batterieParams.rendementBatterie} min={0.01} max={1} step={0.01} onChange={(v) => { updateBatterieParams({ rendementBatterie: v }); updateBatterie({ rendement: v }); }} />
         </Field>
       </div>
 

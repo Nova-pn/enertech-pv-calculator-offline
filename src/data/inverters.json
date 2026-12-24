@@ -3008,6 +3008,1518 @@
         "Puissance PV source fournie comme gamme; borne basse conservatrice utilisée"
       ],
       "verificationLevel": "FOURNI_UTILISATEUR"
+    },
+    {
+      "id": "deye-sun3ksg04lp1eu",
+      "manufacturer": "Deye",
+      "model": "SUN-3K-SG04LP1-EU",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 3900,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 70.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV",
+        "IP65 backup rapide"
+      ]
+    },
+    {
+      "id": "deye-sun36ksg04lp1eu",
+      "manufacturer": "Deye",
+      "model": "SUN-3.6K-SG04LP1-EU",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 4680,
+      "maxAcPowerW": 3600,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 90.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV",
+        "IP65"
+      ]
+    },
+    {
+      "id": "deye-sun5ksg04lp1eu",
+      "manufacturer": "Deye",
+      "model": "SUN-5K-SG04LP1-EU",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 6500,
+      "maxAcPowerW": 5000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 120.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV",
+        "Tres populaire"
+      ]
+    },
+    {
+      "id": "deye-sun3ksg05lp1eu",
+      "manufacturer": "Deye",
+      "model": "SUN-3K-SG05LP1-EU",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 3900,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 70.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV",
+        "Serie recente"
+      ]
+    },
+    {
+      "id": "deye-sun36ksg05lp1eu",
+      "manufacturer": "Deye",
+      "model": "SUN-3.6K-SG05LP1-EU",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 4680,
+      "maxAcPowerW": 3600,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 90.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "victron-multiplus488009",
+      "manufacturer": "Victron",
+      "model": "MultiPlus 48/800/9",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 700,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 700,
+      "mpptCount": 0,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 9.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV",
+        "MPPT externe"
+      ]
+    },
+    {
+      "id": "victron-multiplus48120013",
+      "manufacturer": "Victron",
+      "model": "MultiPlus 48/1200/13",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1000,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 1000,
+      "mpptCount": 0,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 13.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "victron-multiplus48160020",
+      "manufacturer": "Victron",
+      "model": "MultiPlus 48/1600/20",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1300,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 1300,
+      "mpptCount": 0,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 20.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "victron-multiplus48200025",
+      "manufacturer": "Victron",
+      "model": "MultiPlus 48/2000/25",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1600,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 1600,
+      "mpptCount": 0,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 25.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "victron-multiplusii48300035",
+      "manufacturer": "Victron",
+      "model": "MultiPlus-II 48/3000/35",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 2400,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 2400,
+      "mpptCount": 0,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 35.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV",
+        "Continu 2400W"
+      ]
+    },
+    {
+      "id": "victron-multiplusii4830003550",
+      "manufacturer": "Victron",
+      "model": "MultiPlus-II 48/3000/35-50",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 2400,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 2400,
+      "mpptCount": 0,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 35.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "growatt-spf3000es",
+      "manufacturer": "Growatt",
+      "model": "SPF 3000 ES",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "growatt-spf3500es",
+      "manufacturer": "Growatt",
+      "model": "SPF 3500 ES",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3500,
+      "maxPvPowerW": 4500,
+      "maxAcPowerW": 3500,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "solis-s6eh1p3kl",
+      "manufacturer": "Solis",
+      "model": "S6-EH1P3K-L",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4800,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 70.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "solis-s6eh1p36kl",
+      "manufacturer": "Solis",
+      "model": "S6-EH1P3.6K-L",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 5760,
+      "maxAcPowerW": 3600,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "solis-s6eh1p5kl",
+      "manufacturer": "Solis",
+      "model": "S6-EH1P5K-L",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 8000,
+      "maxAcPowerW": 5000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 112.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "goodwe-es3kwg2",
+      "manufacturer": "GoodWe",
+      "model": "ES 3kW G2",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4500,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "goodwe-es36kwg2",
+      "manufacturer": "GoodWe",
+      "model": "ES 3.6kW G2",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 5400,
+      "maxAcPowerW": 3600,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 70.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "goodwe-es5kwg2",
+      "manufacturer": "GoodWe",
+      "model": "ES 5kW G2",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 7500,
+      "maxAcPowerW": 5000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "sungrow-sh30rs",
+      "manufacturer": "Sungrow",
+      "model": "SH3.0RS",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4500,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": null,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "sungrow-sh36rs",
+      "manufacturer": "Sungrow",
+      "model": "SH3.6RS",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 5400,
+      "maxAcPowerW": 3600,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": null,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "sungrow-sh50rs",
+      "manufacturer": "Sungrow",
+      "model": "SH5.0RS",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 7500,
+      "maxAcPowerW": 5000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": null,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "srne-hesp3kw",
+      "manufacturer": "SRNE",
+      "model": "HESP 3kW",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "srne-hesp5kw",
+      "manufacturer": "SRNE",
+      "model": "HESP 5kW",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 6500,
+      "maxAcPowerW": 5000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "luxpower-sna3000wpv",
+      "manufacturer": "LuxPower",
+      "model": "SNA 3000 WPV",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "luxpower-sna5000wpv",
+      "manufacturer": "LuxPower",
+      "model": "SNA 5000 WPV",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 6500,
+      "maxAcPowerW": 5000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "felicity-ivem3048",
+      "manufacturer": "Felicity",
+      "model": "IVEM 3048",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "felicity-ivem5048",
+      "manufacturer": "Felicity",
+      "model": "IVEM 5048",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 6500,
+      "maxAcPowerW": 5000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "sumry-3600whybrid",
+      "manufacturer": "SUMRY",
+      "model": "3600W Hybrid",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 4500,
+      "maxAcPowerW": 3600,
+      "mpptCount": 1,
+      "batteryVoltageRange": "24",
+      "maxBatteryChargeCurrent": 120.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV",
+        "24V"
+      ]
+    },
+    {
+      "id": "vevor-3000whybrid",
+      "manufacturer": "VEVOR",
+      "model": "3000W Hybrid",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "24/48",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "powmr-powsunsmart3k",
+      "manufacturer": "PowMr",
+      "model": "POW-Sunsmart 3K",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "powmr-powsunsmart4k",
+      "manufacturer": "PowMr",
+      "model": "POW-Sunsmart 4K",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 4000,
+      "maxPvPowerW": 5000,
+      "maxAcPowerW": 4000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "eg4-3000ehv48",
+      "manufacturer": "EG4",
+      "model": "3000EHV-48",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 5000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "deye-sun3ksg04lp124eu",
+      "manufacturer": "Deye",
+      "model": "SUN-3K-SG04LP1-24-EU",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 3900,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "24",
+      "maxBatteryChargeCurrent": 90.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "victron-multiplus12120050",
+      "manufacturer": "Victron",
+      "model": "MultiPlus 12/1200/50",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1000,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 1000,
+      "mpptCount": 0,
+      "batteryVoltageRange": "12",
+      "maxBatteryChargeCurrent": 50.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "victron-multiplus12160070",
+      "manufacturer": "Victron",
+      "model": "MultiPlus 12/1600/70",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1300,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 1300,
+      "mpptCount": 0,
+      "batteryVoltageRange": "12",
+      "maxBatteryChargeCurrent": 70.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "victron-multiplus24120025",
+      "manufacturer": "Victron",
+      "model": "MultiPlus 24/1200/25",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1000,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 1000,
+      "mpptCount": 0,
+      "batteryVoltageRange": "24",
+      "maxBatteryChargeCurrent": 25.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "victron-multiplus24160040",
+      "manufacturer": "Victron",
+      "model": "MultiPlus 24/1600/40",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1300,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 1300,
+      "mpptCount": 0,
+      "batteryVoltageRange": "24",
+      "maxBatteryChargeCurrent": 40.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "growatt-min2500tlxh",
+      "manufacturer": "Growatt",
+      "model": "MIN 2500TL-XH",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 2500,
+      "maxPvPowerW": 3750,
+      "maxAcPowerW": 2500,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": null,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "growatt-min3600tlxh",
+      "manufacturer": "Growatt",
+      "model": "MIN 3600TL-XH",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 5400,
+      "maxAcPowerW": 3600,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": null,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "solax-x1hybrid30",
+      "manufacturer": "SolaX",
+      "model": "X1-Hybrid 3.0",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4500,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": 30.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "solax-x1hybrid36",
+      "manufacturer": "SolaX",
+      "model": "X1-Hybrid 3.6",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 5400,
+      "maxAcPowerW": 3600,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": 30.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "solax-x1hybrid50",
+      "manufacturer": "SolaX",
+      "model": "X1-Hybrid 5.0",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 7500,
+      "maxAcPowerW": 5000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": 30.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "fronius-primogen2430",
+      "manufacturer": "Fronius",
+      "model": "Primo GEN24 3.0",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4500,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": null,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "fronius-primogen2436",
+      "manufacturer": "Fronius",
+      "model": "Primo GEN24 3.6",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 5400,
+      "maxAcPowerW": 3600,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": null,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "fronius-primogen2440",
+      "manufacturer": "Fronius",
+      "model": "Primo GEN24 4.0",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 4000,
+      "maxPvPowerW": 6000,
+      "maxAcPowerW": 4000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": null,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "huawei-sun20003ktll1",
+      "manufacturer": "Huawei",
+      "model": "SUN2000-3KTL-L1",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4500,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": null,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "huawei-sun2000368ktll1",
+      "manufacturer": "Huawei",
+      "model": "SUN2000-3.68KTL-L1",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3680,
+      "maxPvPowerW": 5520,
+      "maxAcPowerW": 3680,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": null,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "deye-sun4ksg05lp3eu",
+      "manufacturer": "Deye",
+      "model": "SUN-4K-SG05LP3-EU",
+      "type": "Hybrid",
+      "topology": "Three-phase",
+      "nominalPowerW": 4000,
+      "maxPvPowerW": 6400,
+      "maxAcPowerW": 4000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 120.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "deye-sun5ksg05lp3eu",
+      "manufacturer": "Deye",
+      "model": "SUN-5K-SG05LP3-EU",
+      "type": "Hybrid",
+      "topology": "Three-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 8000,
+      "maxAcPowerW": 5000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 150.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "solis-s6eh3p5kh",
+      "manufacturer": "Solis",
+      "model": "S6-EH3P5K-H",
+      "type": "Hybrid",
+      "topology": "Three-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 8000,
+      "maxAcPowerW": 5000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "HV",
+      "maxBatteryChargeCurrent": 50.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-budget1kwhybrid12v",
+      "manufacturer": "Generic",
+      "model": "Budget 1kW Hybrid 12V",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1000,
+      "maxPvPowerW": 1500,
+      "maxAcPowerW": 1000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "12",
+      "maxBatteryChargeCurrent": 40.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-budget15kwhybrid1224v",
+      "manufacturer": "Generic",
+      "model": "Budget 1.5kW Hybrid 12/24V",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1500,
+      "maxPvPowerW": 2000,
+      "maxAcPowerW": 1500,
+      "mpptCount": 1,
+      "batteryVoltageRange": "12/24",
+      "maxBatteryChargeCurrent": 50.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-budget2kwhybrid24v",
+      "manufacturer": "Generic",
+      "model": "Budget 2kW Hybrid 24V",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 2000,
+      "maxPvPowerW": 2500,
+      "maxAcPowerW": 2000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "24",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-budget25kwhybrid24v",
+      "manufacturer": "Generic",
+      "model": "Budget 2.5kW Hybrid 24V",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 2500,
+      "maxPvPowerW": 3000,
+      "maxAcPowerW": 2500,
+      "mpptCount": 1,
+      "batteryVoltageRange": "24",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-budget3kwhybrid48v",
+      "manufacturer": "Generic",
+      "model": "Budget 3kW Hybrid 48V",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-budget35kwhybrid48v",
+      "manufacturer": "Generic",
+      "model": "Budget 3.5kW Hybrid 48V",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3500,
+      "maxPvPowerW": 4500,
+      "maxAcPowerW": 3500,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-budget4kwhybrid48v",
+      "manufacturer": "Generic",
+      "model": "Budget 4kW Hybrid 48V",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 4000,
+      "maxPvPowerW": 5000,
+      "maxAcPowerW": 4000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "victron-multiplus485006",
+      "manufacturer": "Victron",
+      "model": "MultiPlus 48/500/6",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 430,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 430,
+      "mpptCount": 0,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 6.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "victron-phoenixinverter121200",
+      "manufacturer": "Victron",
+      "model": "Phoenix Inverter 12/1200",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1000,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 1000,
+      "mpptCount": 0,
+      "batteryVoltageRange": "12",
+      "maxBatteryChargeCurrent": null,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "deye-sun36ksg04lp1",
+      "manufacturer": "Deye",
+      "model": "SUN-3.6K-SG04LP1",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 4680,
+      "maxAcPowerW": 3600,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 90.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "deye-sun5ksg04lp1",
+      "manufacturer": "Deye",
+      "model": "SUN-5K-SG04LP1",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 6500,
+      "maxAcPowerW": 5000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 120.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "solis-s6eh1p4kl",
+      "manufacturer": "Solis",
+      "model": "S6-EH1P4K-L",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 4000,
+      "maxPvPowerW": 6400,
+      "maxAcPowerW": 4000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 90.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "goodwe-es4kw",
+      "manufacturer": "GoodWe",
+      "model": "ES 4kW",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 4000,
+      "maxPvPowerW": 6000,
+      "maxAcPowerW": 4000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "sunsynk-sunsynk36k",
+      "manufacturer": "Sunsynk",
+      "model": "SUNSYNK-3.6K",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 4680,
+      "maxAcPowerW": 3600,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 90.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "sunsynk-sunsynk5k",
+      "manufacturer": "Sunsynk",
+      "model": "SUNSYNK-5K",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 6500,
+      "maxAcPowerW": 5000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 120.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "luxpower-lxp36kw",
+      "manufacturer": "LuxPower",
+      "model": "LXP 3.6kW",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 4680,
+      "maxAcPowerW": 3600,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "luxpower-lxp5kw",
+      "manufacturer": "LuxPower",
+      "model": "LXP 5kW",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 6500,
+      "maxAcPowerW": 5000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "must-pv183k",
+      "manufacturer": "Must",
+      "model": "PV18-3K",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "must-pv184k",
+      "manufacturer": "Must",
+      "model": "PV18-4K",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 4000,
+      "maxPvPowerW": 5000,
+      "maxAcPowerW": 4000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "easun-isolarsmhiii3kw",
+      "manufacturer": "Easun",
+      "model": "ISolar SMH-III 3kW",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "24",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "easun-isolarsmhiii5kw",
+      "manufacturer": "Easun",
+      "model": "ISolar SMH-III 5kW",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 5000,
+      "maxPvPowerW": 6000,
+      "maxAcPowerW": 5000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "powmr-3kwpuresinehybrid",
+      "manufacturer": "PowMr",
+      "model": "3kW Pure Sine Hybrid",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "24/48",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "powmr-4kwpuresinehybrid",
+      "manufacturer": "PowMr",
+      "model": "4kW Pure Sine Hybrid",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 4000,
+      "maxPvPowerW": 5000,
+      "maxAcPowerW": 4000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "aninerel-3kwhybrid",
+      "manufacturer": "Aninerel",
+      "model": "3kW Hybrid",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "aninerel-4kwhybrid",
+      "manufacturer": "Aninerel",
+      "model": "4kW Hybrid",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 4000,
+      "maxPvPowerW": 5000,
+      "maxAcPowerW": 4000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "yh-3kwhybrid",
+      "manufacturer": "Y&H",
+      "model": "3kW Hybrid",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "yh-4kwhybrid",
+      "manufacturer": "Y&H",
+      "model": "4kW Hybrid",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 4000,
+      "maxPvPowerW": 5000,
+      "maxAcPowerW": 4000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-1kwhybrid12vpuresine",
+      "manufacturer": "Generic",
+      "model": "1kW Hybrid 12V pure sine",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1000,
+      "maxPvPowerW": 1500,
+      "maxAcPowerW": 1000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "12",
+      "maxBatteryChargeCurrent": 40.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-12kwhybrid12v",
+      "manufacturer": "Generic",
+      "model": "1.2kW Hybrid 12V",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1200,
+      "maxPvPowerW": 1800,
+      "maxAcPowerW": 1200,
+      "mpptCount": 1,
+      "batteryVoltageRange": "12",
+      "maxBatteryChargeCurrent": 50.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-15kwhybrid24v",
+      "manufacturer": "Generic",
+      "model": "1.5kW Hybrid 24V",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 1500,
+      "maxPvPowerW": 2000,
+      "maxAcPowerW": 1500,
+      "mpptCount": 1,
+      "batteryVoltageRange": "24",
+      "maxBatteryChargeCurrent": 50.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-2kwhybrid24vpuresine",
+      "manufacturer": "Generic",
+      "model": "2kW Hybrid 24V pure sine",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 2000,
+      "maxPvPowerW": 2500,
+      "maxAcPowerW": 2000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "24",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-25kwhybrid48v",
+      "manufacturer": "Generic",
+      "model": "2.5kW Hybrid 48V",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 2500,
+      "maxPvPowerW": 3000,
+      "maxAcPowerW": 2500,
+      "mpptCount": 1,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 50.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-3kwhybrid48vdualmppt",
+      "manufacturer": "Generic",
+      "model": "3kW Hybrid 48V dual MPPT",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-36kwhybrid48vdualmppt",
+      "manufacturer": "Generic",
+      "model": "3.6kW Hybrid 48V dual MPPT",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3600,
+      "maxPvPowerW": 4680,
+      "maxAcPowerW": 3600,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-4kwhybrid48vdualmppt",
+      "manufacturer": "Generic",
+      "model": "4kW Hybrid 48V dual MPPT",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 4000,
+      "maxPvPowerW": 5200,
+      "maxAcPowerW": 4000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "victron-multiplusii24300070",
+      "manufacturer": "Victron",
+      "model": "MultiPlus-II 24/3000/70",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 2400,
+      "maxPvPowerW": 0,
+      "maxAcPowerW": 2400,
+      "mpptCount": 0,
+      "batteryVoltageRange": "24",
+      "maxBatteryChargeCurrent": 70.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "deye-sun3ksg05lp3eu",
+      "manufacturer": "Deye",
+      "model": "SUN-3K-SG05LP3-EU",
+      "type": "Hybrid",
+      "topology": "Three-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4800,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 100.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "solis-s6eh1p25kl",
+      "manufacturer": "Solis",
+      "model": "S6-EH1P2.5K-L",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 2500,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 2500,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 50.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "goodwe-es25kw",
+      "manufacturer": "GoodWe",
+      "model": "ES 2.5kW",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 2500,
+      "maxPvPowerW": 3750,
+      "maxAcPowerW": 2500,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 50.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "growatt-spf2000es",
+      "manufacturer": "Growatt",
+      "model": "SPF 2000 ES",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 2000,
+      "maxPvPowerW": 2500,
+      "maxAcPowerW": 2000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "24",
+      "maxBatteryChargeCurrent": 50.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-parallelcapable3kw",
+      "manufacturer": "Generic",
+      "model": "Parallel capable 3kW",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 3000,
+      "maxPvPowerW": 4000,
+      "maxAcPowerW": 3000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 60.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "generic-parallelcapable4kw",
+      "manufacturer": "Generic",
+      "model": "Parallel capable 4kW",
+      "type": "Hybrid",
+      "topology": "Single-phase",
+      "nominalPowerW": 4000,
+      "maxPvPowerW": 5200,
+      "maxAcPowerW": 4000,
+      "mpptCount": 2,
+      "batteryVoltageRange": "48",
+      "maxBatteryChargeCurrent": 80.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV"
+      ]
+    },
+    {
+      "id": "mixpremiumbudget-various15kwhybrid",
+      "manufacturer": "Mix Premium/Budget",
+      "model": "Various 1-5kW Hybrid",
+      "type": "Hybrid",
+      "topology": "Unknown",
+      "nominalPowerW": 1000,
+      "maxPvPowerW": 1500,
+      "maxAcPowerW": 1000,
+      "mpptCount": 1,
+      "batteryVoltageRange": "12/24/48/HV",
+      "maxBatteryChargeCurrent": 40.0,
+      "reviewFlags": [
+        "Imported from catalogue CSV",
+        "Catalogue petites puissances"
+      ]
     }
   ]
 }
