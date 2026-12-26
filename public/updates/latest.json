@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "build": 1,
+  "releaseDate": "2026-12-26T00:00:00Z",
+  "releaseNotes": [
+    "Première version Windows hors ligne."
+  ],
+  "windows": {
+    "url": "https://private-us-east-1.manuscdn.com/user_upload_by_module/session_file/310519663951427458/VbLOEWjUdjZVOciz.exe?Expires=1798894198&Signature=DrmH6qVZf~FY32eme49VsWr~aLP7pxsykqRnwDfVMcuBeGMNycQTvOvgD9h-Vw3r2FCSo7sdlPr0N5w0SPmOrZ07t0RfWapO-pyACPkW9uYeQVnf7hWCuUsf5naJJdflsQyuWtcI4-bhIQxuLmei2wGUBMNIfV5X1bqNoyX0wpo9aleUllu~KIUKsR2oMthxVOqYWKRw851eH4iA~bPYR62jleM401NIqu3U3fy5KUne2sAT~5qPlp3m4IODWbmS61z2DprASNrOemqppyNjcsPE71pFpoaCqODxSV9ns9PSIWqqJ3zXysRVq6OBG6umswkDw6zsF8l-AP8m7B15sg__&Key-Pair-Id=K10M74EMLURLMC",
+    "sha256": "3ecad6c69a799524d1b788b612d471b9d7f74ae4688ba312b30f50d014f8c52f",
+    "size": 127963575
+  }
+}
