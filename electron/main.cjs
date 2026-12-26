@@ -1,7 +1,7 @@
 const { app, BrowserWindow, Menu, dialog, shell } = require('electron');
 const path = require('node:path');
 
-const UPDATE_METADATA_URL = 'https://enertech-pv-calculator.vercel.app/updates/latest.json';
+const UPDATE_METADATA_URL = 'https://enertech-pv-calculator-offline.vercel.app/updates/latest.json';
 
 function compareVersions(left, right) {
   const a = String(left).split('.').map((part) => Number.parseInt(part, 10) || 0);

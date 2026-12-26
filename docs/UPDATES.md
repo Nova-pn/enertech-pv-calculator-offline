@@ -5,7 +5,7 @@ L’application Windows vérifie la version distante après son démarrage, uniq
 ## URL permanente des métadonnées
 
 ```text
-https://enertech-pv-calculator.vercel.app/updates/latest.json
+https://enertech-pv-calculator-offline.vercel.app/updates/latest.json
 ```
 
 Le fichier contient la version publiée, les notes de version, l’URL de téléchargement Windows, la taille et l’empreinte SHA-256 de l’installeur.
