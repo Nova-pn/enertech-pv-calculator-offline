@@ -3,6 +3,68 @@ import type { Results } from '../engine/useResults';
 
 export const QUOTE_STORAGE_KEY = 'enertech-quote-draft-v1';
 
+export const CURRENCY_OPTIONS = [
+  { code: 'XOF', label: 'Franc CFA BCEAO', symbol: 'FCFA' },
+  { code: 'XAF', label: 'Franc CFA BEAC', symbol: 'FCFA' },
+  { code: 'EUR', label: 'Euro', symbol: '€' },
+  { code: 'USD', label: 'Dollar américain', symbol: '$' },
+  { code: 'GBP', label: 'Livre sterling', symbol: '£' },
+  { code: 'CAD', label: 'Dollar canadien', symbol: 'CA$' },
+  { code: 'AUD', label: 'Dollar australien', symbol: 'A$' },
+  { code: 'CHF', label: 'Franc suisse', symbol: 'CHF' },
+  { code: 'MAD', label: 'Dirham marocain', symbol: 'MAD' },
+  { code: 'DZD', label: 'Dinar algérien', symbol: 'DZD' },
+  { code: 'TND', label: 'Dinar tunisien', symbol: 'TND' },
+  { code: 'NGN', label: 'Naira nigérian', symbol: '₦' },
+  { code: 'GHS', label: 'Cedi ghanéen', symbol: 'GH₵' },
+  { code: 'KES', label: 'Shilling kényan', symbol: 'KES' },
+  { code: 'TZS', label: 'Shilling tanzanien', symbol: 'TZS' },
+  { code: 'UGX', label: 'Shilling ougandais', symbol: 'UGX' },
+  { code: 'ZAR', label: 'Rand sud-africain', symbol: 'R' },
+  { code: 'BRL', label: 'Real brésilien', symbol: 'R$' },
+  { code: 'CNY', label: 'Yuan chinois', symbol: '元' },
+  { code: 'INR', label: 'Roupie indienne', symbol: '₹' },
+  { code: 'JPY', label: 'Yen japonais', symbol: '¥' },
+  { code: 'AED', label: 'Dirham des Émirats arabes unis', symbol: 'AED' },
+  { code: 'SAR', label: 'Riyal saoudien', symbol: 'SAR' },
+] as const;
+
+export type CurrencyCode = typeof CURRENCY_OPTIONS[number]['code'];
+
+const CURRENCY_BY_REGION: Record<string, CurrencyCode> = {
+  BJ: 'XOF', BF: 'XOF', CI: 'XOF', GW: 'XOF', ML: 'XOF', NE: 'XOF', SN: 'XOF', TG: 'XOF',
+  CM: 'XAF', CF: 'XAF', CG: 'XAF', GA: 'XAF', GQ: 'XAF', TD: 'XAF',
+  FR: 'EUR', DE: 'EUR', ES: 'EUR', IT: 'EUR', PT: 'EUR', BE: 'EUR', NL: 'EUR', LU: 'EUR', AT: 'EUR', IE: 'EUR', FI: 'EUR', GR: 'EUR',
+  US: 'USD', GB: 'GBP', CA: 'CAD', AU: 'AUD', CH: 'CHF', MA: 'MAD', DZ: 'DZD', TN: 'TND', NG: 'NGN', GH: 'GHS', KE: 'KES', TZ: 'TZS', UG: 'UGX', ZA: 'ZAR', BR: 'BRL', CN: 'CNY', IN: 'INR', JP: 'JPY', AE: 'AED', SA: 'SAR',
+};
+
+/** Détecte une devise locale sans Internet à partir de la région du navigateur et du fuseau horaire. */
+export function detectLocalCurrency(): CurrencyCode {
+  try {
+    const locale = typeof navigator !== 'undefined' ? navigator.language : '';
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (timezone.startsWith('Africa/')) {
+      if (timezone.includes('Lagos')) return 'NGN';
+      if (timezone.includes('Accra')) return 'GHS';
+      if (timezone.includes('Nairobi')) return 'KES';
+      if (timezone.includes('Dar_es_Salaam')) return 'TZS';
+      if (timezone.includes('Kampala')) return 'UGX';
+      if (timezone.includes('Johannesburg')) return 'ZAR';
+      return 'XOF';
+    }
+    if (timezone.startsWith('Europe/')) return 'EUR';
+    if (timezone.startsWith('America/')) return timezone.includes('Toronto') || timezone.includes('Vancouver') ? 'CAD' : 'USD';
+    if (timezone.startsWith('Australia/')) return 'AUD';
+    const region = locale.match(/[-_]([A-Z]{2})$/i)?.[1]?.toUpperCase();
+    if (region && CURRENCY_BY_REGION[region]) return CURRENCY_BY_REGION[region];
+  } catch { /* Environnement sans API régionale : valeur par défaut hors ligne. */ }
+  return 'XOF';
+}
+
+export function getCurrencyLabel(code: CurrencyCode): string {
+  return CURRENCY_OPTIONS.find((currency) => currency.code === code)?.label ?? code;
+}
+
 export interface QuoteLine {
   id: string;
   description: string;
@@ -17,7 +79,7 @@ export interface QuoteDraft {
   validDays: number;
   clientName: string;
   clientContact: string;
-  currency: 'XOF';
+  currency: CurrencyCode;
   lines: QuoteLine[];
   labour: number;
   transport: number;
@@ -56,7 +118,7 @@ export function createQuoteFromProject(state: ProjectState, results: Results): Q
     validDays: 30,
     clientName: state.info.nomClient,
     clientContact: '',
-    currency: 'XOF',
+    currency: detectLocalCurrency(),
     lines,
     labour: 0,
     transport: 0,
@@ -77,7 +139,10 @@ export function syncQuoteEquipmentLines(quote: QuoteDraft, state: ProjectState, 
 export function loadQuoteDraft(): QuoteDraft | null {
   try {
     const raw = localStorage.getItem(QUOTE_STORAGE_KEY);
-    return raw ? JSON.parse(raw) as QuoteDraft : null;
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as QuoteDraft;
+    const currency = CURRENCY_OPTIONS.some((item) => item.code === parsed.currency) ? parsed.currency : 'XOF';
+    return { ...parsed, currency };
   } catch { return null; }
 }
 
@@ -87,6 +152,14 @@ export function saveQuoteDraft(quote: QuoteDraft): void {
 
 export function formatXof(value: number): string {
   return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(Math.round(value));
+}
+
+export function formatCurrency(value: number, currency: CurrencyCode): string {
+  try {
+    return new Intl.NumberFormat('fr-FR', { style: 'currency', currency, currencyDisplay: 'symbol', maximumFractionDigits: 0 }).format(Math.round(value));
+  } catch {
+    return `${formatXof(value)} ${getCurrencyLabel(currency)}`;
+  }
 }
 
 function positive(value: number): number { return Number.isFinite(value) && value > 0 ? value : 0; }
