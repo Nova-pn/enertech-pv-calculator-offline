@@ -22,6 +22,7 @@ export default function StepBattery() {
   const recommandation = selectionnerBatterieAutomatique(batteryCatalog, besoin.capaciteAh, Number(state.info.tensionSysteme));
   const [candidateId, setCandidateId] = useState(recommandation.equipement?.id ?? '');
   const config = trouverConfigurationBatterie(state.batterie, besoin.capaciteAh, Number(state.info.tensionSysteme));
+  const candidatSelectionne = recommandation.configurations.find(({ item }) => item.id === candidateId) ?? recommandation.configurations[0];
 
   const valide = state.batterieParams.dod > 0 && state.batterieParams.dod <= 1 && state.batterieParams.rendementBatterie > 0 && state.batterie.tensionNominale > 0 && state.batterie.capaciteAh > 0;
 
@@ -78,7 +79,7 @@ export default function StepBattery() {
       </Field>
 
       <AutomaticRecommendation title="Batterie proposée pour le besoin calculé" candidates={recommandation.candidatsCompatibles} reason={recommandation.raisons[0]} applied={state.batterieChoisie?.id === candidateId} disabled={!recommandation.equipement} onApply={() => { const selected = recommandation.candidats.find((item) => item.id === candidateId); if (selected) choisirBatterie(selected); }}>
-        {recommandation.equipement && recommandation.configuration ? <><p><strong>{recommandation.candidats.find((item) => item.id === candidateId)?.manufacturer} {recommandation.candidats.find((item) => item.id === candidateId)?.model}</strong> — {recommandation.configuration.totalBatteries} unité(s), {recommandation.configuration.enSerie}S × {recommandation.configuration.enParallele}P, {recommandation.configuration.capaciteTotaleAh.toFixed(0)} Ah.</p><RecommendationOptions options={recommandation.candidats.map((item) => ({ id: item.id, label: `${item.manufacturer} ${item.model} — ${item.nominalVoltage ?? '—'} V / ${item.nominalCapacityAh ?? '—'} Ah` }))} value={candidateId} onChange={setCandidateId} /></> : <p>Aucun modèle avec tension, capacité et DoD suffisamment documentés n'est recommandable automatiquement.</p>}
+        {recommandation.equipement && candidatSelectionne ? <><p><strong>{candidatSelectionne.item.manufacturer} {candidatSelectionne.item.model}</strong> — {candidatSelectionne.configuration.totalBatteries} unité(s), {candidatSelectionne.configuration.enSerie}S × {candidatSelectionne.configuration.enParallele}P, {candidatSelectionne.configuration.capaciteTotaleAh.toFixed(0)} Ah, ratio {candidatSelectionne.ratio.toFixed(2)}.</p><RecommendationOptions options={recommandation.candidats.map((item) => ({ id: item.id, label: `${item.manufacturer} ${item.model} — ${item.nominalVoltage ?? '—'} V / ${item.nominalCapacityAh ?? '—'} Ah` }))} value={candidateId} onChange={setCandidateId} /></> : <p>Aucun modèle avec tension, capacité et DoD suffisamment documentés n'est recommandable automatiquement.</p>}
       </AutomaticRecommendation>
 
       <h3 className="font-display font-medium text-forest-950 mb-3 mt-6">{t('chooseBattery', { technology: state.batterie.technologie })}</h3>

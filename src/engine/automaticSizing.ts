@@ -10,6 +10,13 @@ export interface SelectionAutomatique<T> {
   candidatsCompatibles: number;
 }
 
+export interface RecommendationBatterie extends SelectionAutomatique<BatteryCatalogItem> {
+  configuration: ConfigurationBatterie | null;
+  ratio: number | null;
+  ratioCibleRespecte: boolean;
+  configurations: Array<{ item: BatteryCatalogItem; configuration: ConfigurationBatterie; ratio: number; ratioCibleRespecte: boolean }>;
+}
+
 export function selectionnerPanneauAutomatique(items: PanelCatalogItem[], puissancePvRequiseW: number, limites: LimitesOnduleurRegulateur): SelectionAutomatique<PanelCatalogItem> & { configuration: ReturnType<typeof trouverConfigurationSeriParallele> | null; configurations: Array<{ item: PanelCatalogItem; configuration: ReturnType<typeof trouverConfigurationSeriParallele> }> } {
   const candidats = items.flatMap((item) => {
     const panneau = { puissanceW: item.powerWp, voc: item.voc, vmp: item.vmp, isc: item.isc, imp: item.imp };
@@ -59,33 +66,39 @@ function batteryAsEngineInput(item: BatteryCatalogItem): Batterie | null {
   };
 }
 
-/** Choisit la batterie qui atteint le besoin avec le moins d'unités puis le moins de capacité excédentaire. */
+/** Choisit d'abord un ratio 1–1,25 avec au plus deux branches parallèles, puis la configuration la plus proche. */
 export function selectionnerBatterieAutomatique(
   items: BatteryCatalogItem[],
   capaciteAhRequise: number,
   tensionSysteme: number,
   puissanceOnduleurW?: number,
-): SelectionAutomatique<BatteryCatalogItem> & { configuration: ConfigurationBatterie | null } {
+): RecommendationBatterie {
   const candidats = items.flatMap((item) => {
     const input = batteryAsEngineInput(item);
     if (!input) return [];
     const config = trouverConfigurationBatterie(input, capaciteAhRequise, tensionSysteme);
-    if (!config.compatible) return [];
+    if (!config.compatible || config.enParallele < 1) return [];
     const puissanceMax = item.maxPower ?? (item.maxDischargeCurrent && item.nominalVoltage ? item.maxDischargeCurrent * item.nominalVoltage : null);
     if (puissanceOnduleurW && (!puissanceMax || puissanceMax * config.totalBatteries < puissanceOnduleurW)) return [];
-    return [{ item, config }];
+    const ratio = config.capaciteTotaleAh / capaciteAhRequise;
+    return [{ item, config, ratio, ratioCibleRespecte: config.enParallele <= 2 && ratio >= 1 && ratio <= 1.25 }];
   });
   const sorted = candidats.sort((a, b) =>
+    Number(b.ratioCibleRespecte) - Number(a.ratioCibleRespecte) ||
+    Number(a.config.enParallele > 2) - Number(b.config.enParallele > 2) ||
     a.config.totalBatteries - b.config.totalBatteries ||
-    a.config.capaciteTotaleAh - b.config.capaciteTotaleAh ||
+    Math.abs(a.ratio - 1.125) - Math.abs(b.ratio - 1.125) ||
     (a.item.nominalEnergyKWh ?? Number.POSITIVE_INFINITY) - (b.item.nominalEnergyKWh ?? Number.POSITIVE_INFINITY),
   );
   return {
     equipement: sorted[0]?.item ?? null,
     candidats: sorted.map(({ item }) => item),
     configuration: sorted[0]?.config ?? null,
+    ratio: sorted[0]?.ratio ?? null,
+    ratioCibleRespecte: sorted[0]?.ratioCibleRespecte ?? false,
+    configurations: sorted.map(({ item, config, ratio, ratioCibleRespecte }) => ({ item, configuration: config, ratio, ratioCibleRespecte })),
     candidatsCompatibles: sorted.length,
-    raisons: sorted[0] ? ['Équipement compatible retenu avec le nombre minimal d’unités et le plus faible excédent de capacité.'] : ['Aucune batterie du catalogue ne couvre simultanément la tension, la capacité et la puissance demandées.'],
+    raisons: sorted[0] ? [sorted[0].ratioCibleRespecte ? 'Batterie retenue dans la plage de ratio 1 à 1,25 avec au plus deux branches parallèles.' : 'Aucune configuration ne respecte entièrement la plage 1 à 1,25 avec au plus deux branches parallèles : voici la plus proche.'] : ['Aucune batterie du catalogue ne couvre simultanément la tension, la capacité et la puissance demandées.'],
   };
 }
 

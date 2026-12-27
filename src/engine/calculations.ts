@@ -54,6 +54,14 @@ export function puissanceSimultanee(appareils: Appareil[]): number {
   return appareils.reduce((s, a) => s + (Number.isFinite(a.puissanceW) ? a.puissanceW : 0) * (Number.isFinite(a.quantite) ? a.quantite : 0), 0);
 }
 
+/** Puissance de démarrage dérivée du coefficient, avec repli pour les anciens projets. */
+export function puissanceDemarrageAppareil(a: Appareil): number | null {
+  if (Number.isFinite(a.coefficientDemarrage) && (a.coefficientDemarrage as number) > 0 && Number.isFinite(a.puissanceW) && a.puissanceW > 0) {
+    return a.puissanceW * (a.coefficientDemarrage as number);
+  }
+  return a.puissanceDemarrageW !== null && Number.isFinite(a.puissanceDemarrageW) && a.puissanceDemarrageW > 0 ? a.puissanceDemarrageW : null;
+}
+
 // ---------------------------------------------------------------------------
 // 2. Puissance photovoltaïque nécessaire
 // ---------------------------------------------------------------------------
@@ -302,11 +310,13 @@ export interface DimensionnementOnduleur {
   puissanceMinRecommandeeW: number;
   aChargesDemarrage: boolean;
   puissanceDemarrageTotaleW: number;
+  puissancePointeW: number;
+  surplusDemarrageMaxW: number;
   puissanceDemarrageConnue: boolean;
 }
 
 /**
- * Puissance minimale recommandée = max(puissance nominale totale × (1 + marge), puissance de démarrage totale).
+ * Puissance minimale recommandée = max(puissance nominale totale × (1 + marge), puissance de pointe).
  * La marge s'applique à la puissance nominale ; la puissance de démarrage n'est jamais ignorée quand elle est
  * connue, mais n'est jamais non plus inventée quand elle ne l'est pas — seuls les appareils dont la puissance de
  * démarrage a été explicitement renseignée entrent dans le total.
@@ -314,25 +324,24 @@ export interface DimensionnementOnduleur {
 export function calculerOnduleur(appareils: Appareil[], margePourcent: number): DimensionnementOnduleur {
   const puissanceContinueW = puissanceSimultanee(appareils);
 
-  const appareilsAvecDemarrageConnu = appareils.filter(
-    (a) => a.puissanceDemarrageW !== null && a.puissanceDemarrageW !== undefined && Number.isFinite(a.puissanceDemarrageW) && a.puissanceDemarrageW > 0
-  );
+  const appareilsAvecDemarrageConnu = appareils.filter((a) => puissanceDemarrageAppareil(a) !== null);
   const puissanceDemarrageConnue = appareilsAvecDemarrageConnu.length > 0;
-  const puissanceDemarrageTotaleW = appareilsAvecDemarrageConnu.reduce(
-    (s, a) => s + (a.puissanceDemarrageW as number) * (Number.isFinite(a.quantite) ? a.quantite : 0),
-    0
-  );
+  const puissanceDemarrageTotaleW = appareilsAvecDemarrageConnu.reduce((s, a) => s + (puissanceDemarrageAppareil(a) as number) * (Number.isFinite(a.quantite) ? a.quantite : 0), 0);
+  const surplusDemarrageMaxW = appareilsAvecDemarrageConnu.reduce((max, a) => {
+    const nominal = Math.max(0, a.puissanceW) * (Number.isFinite(a.quantite) ? a.quantite : 0);
+    const demarrage = (puissanceDemarrageAppareil(a) as number) * (Number.isFinite(a.quantite) ? a.quantite : 0);
+    return Math.max(max, demarrage - nominal);
+  }, 0);
+  const puissancePointeW = puissanceContinueW + surplusDemarrageMaxW;
 
   const puissanceNominaleAvecMargeW = puissanceContinueW * (1 + margePourcent / 100);
-  const puissanceMinRecommandeeW = puissanceDemarrageConnue
-    ? Math.max(puissanceNominaleAvecMargeW, puissanceDemarrageTotaleW)
-    : puissanceNominaleAvecMargeW;
+  const puissanceMinRecommandeeW = puissanceDemarrageConnue ? Math.max(puissanceNominaleAvecMargeW, puissancePointeW) : puissanceNominaleAvecMargeW;
 
   // "Charge à démarrage important" reste signalé même sans valeur chiffrée : c'est un signal qualitatif distinct
   // de la puissance de démarrage quantifiée, qui invite à vérifier la fiche technique.
   const aChargesDemarrage = appareils.some((a) => a.demarrageImportant);
 
-  return { puissanceContinueW, puissanceMinRecommandeeW, aChargesDemarrage, puissanceDemarrageTotaleW, puissanceDemarrageConnue };
+  return { puissanceContinueW, puissanceMinRecommandeeW, aChargesDemarrage, puissanceDemarrageTotaleW, puissancePointeW, surplusDemarrageMaxW, puissanceDemarrageConnue };
 }
 
 // ---------------------------------------------------------------------------
@@ -424,12 +433,19 @@ export function calculerChuteDeTension(
 // ---------------------------------------------------------------------------
 
 export interface CalibreProtection {
+  calibreTheoriqueA: number;
   calibreRecommandeA: number;
+  formule: string;
 }
 
-/** Calibre recommandé pour la protection côté champ PV : 1,25 × Isc du champ (pratique courante IEC/NEC). */
-export function calculerCalibreProtection(courantIscChampA: number): CalibreProtection {
-  return { calibreRecommandeA: courantIscChampA * 1.25 };
+/** UTE C 15-712-2 : calibre théorique = 1,1 × nombre de chaînes × 1,25 × Isc unitaire. */
+export function calculerCalibreProtection(courantIscPanneauA: number, nombreChainesParalleles = 1, calibreNormaliseA?: number): CalibreProtection {
+  const calibreTheoriqueA = Math.max(0, courantIscPanneauA) * Math.max(1, nombreChainesParalleles) * 1.1 * 1.25;
+  return {
+    calibreTheoriqueA,
+    calibreRecommandeA: calibreNormaliseA ?? calibreTheoriqueA,
+    formule: 'UTE C 15-712-2 : 1,1 × chaînes en parallèle × 1,25 × Isc',
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -575,7 +591,7 @@ export function construireAvertissements(args: {
       avertissements.push({
         niveau: 'vert',
         titre: 'Protection DC compatible',
-        explication: `Calibre recommandé ${recommandeA.toFixed(1)} A (1,25 × Isc du champ), couvert par la protection choisie (${choisi.tensionV} V DC).`,
+        explication: `Calibre normalisé recommandé ${recommandeA.toFixed(0)} A (UTE C 15-712-2 : 1,1 × chaînes en parallèle × 1,25 × Isc), couvert par la protection choisie (${choisi.tensionV} V DC).`,
       });
     } else {
       const raisons: string[] = [];

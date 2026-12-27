@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
-import { calculerBilan, energieQuotidienneAppareil } from '../engine/calculations';
+import { calculerBilan, energieQuotidienneAppareil, puissanceDemarrageAppareil } from '../engine/calculations';
 import StepHeader from './StepHeader';
 import { useI18n } from '../i18n';
 
@@ -12,10 +12,11 @@ export default function StepConsumption() {
   const auMoinsUnAppareilValide = state.appareils.some((a) => a.puissanceW > 0 && a.quantite >= 1);
 
   const puissanceDemarrageTotaleW = state.appareils.reduce((s, a) => {
-    if (a.puissanceDemarrageW === null || !Number.isFinite(a.puissanceDemarrageW) || !Number.isFinite(a.quantite)) return s;
-    return s + a.puissanceDemarrageW * a.quantite;
+    const demarrage = puissanceDemarrageAppareil(a);
+    if (demarrage === null || !Number.isFinite(a.quantite)) return s;
+    return s + demarrage * a.quantite;
   }, 0);
-  const auMoinsUneDemarrageRenseignee = state.appareils.some((a) => a.puissanceDemarrageW !== null && Number.isFinite(a.puissanceDemarrageW));
+  const auMoinsUneDemarrageRenseignee = state.appareils.some((a) => puissanceDemarrageAppareil(a) !== null);
 
   return (
     <div>
@@ -31,10 +32,10 @@ export default function StepConsumption() {
             <tr className="text-left text-xs uppercase tracking-wide text-forest-700 bg-forest-100/70 border-b border-forest-200">
               <th className="py-3 pl-4 pr-2 font-medium">{t('device')}</th>
               <th className="py-3 px-2 font-medium">{t('nominalPower')}</th>
-              <th className="py-3 px-2 font-medium">{t('startupPower')}</th>
+              <th className="py-3 px-2 font-medium">Coefficient de démarrage</th>
               <th className="py-3 px-2 font-medium">{t('quantity')}</th>
               <th className="py-3 px-2 font-medium">{t('hoursDay')}</th>
-              <th className="py-3 px-2 font-medium">{t('coefficient')}</th>
+              <th className="py-3 px-2 font-medium">Coefficient d'utilisation</th>
               <th className="py-3 px-2 font-medium">{t('importantStartup')}</th>
               <th className="py-3 px-2 font-medium text-right">{t('dailyEnergy')}</th>
               <th className="py-3 pr-4 pl-2" />
@@ -64,12 +65,10 @@ export default function StepConsumption() {
                     type="number"
                     className="w-24 rounded border border-forest-200 px-2 py-1.5 font-mono-num focus:border-forest-500"
                     placeholder="—"
-                    value={a.puissanceDemarrageW === null || !Number.isFinite(a.puissanceDemarrageW) ? '' : a.puissanceDemarrageW}
+                    value={(Number.isFinite(a.coefficientDemarrage) ? a.coefficientDemarrage : (a.puissanceDemarrageW !== null && Number.isFinite(a.puissanceDemarrageW) && a.puissanceW > 0 ? a.puissanceDemarrageW / a.puissanceW : '')) ?? ''}
                     min={0}
-                    onChange={(e) => {
-                      const raw = e.target.value;
-                      updateAppareil(a.id, { puissanceDemarrageW: raw === '' ? null : parseFloat(raw) });
-                    }}
+                    step={0.1}
+                    onChange={(e) => updateAppareil(a.id, { coefficientDemarrage: e.target.value === '' ? null : parseFloat(e.target.value), puissanceDemarrageW: null })}
                   />
                 </td>
                 <td className="py-2 px-2">
@@ -133,10 +132,9 @@ export default function StepConsumption() {
       </button>
 
       <p className="text-xs text-ink/55 mt-3 max-w-xl leading-relaxed">
-        Le coefficient représente le fonctionnement moyen réel de l'appareil (par défaut 1 = fonctionnement continu
-        pendant les heures indiquées). La puissance de démarrage n'est jamais déduite automatiquement du nom de
-        l'appareil : laissez le champ vide si elle n'est pas connue, elle sera alors marquée comme non renseignée
-        plutôt que comptée comme nulle.
+        Le coefficient d'utilisation représente le fonctionnement moyen réel de l'appareil. Le coefficient de démarrage
+        permet de calculer la puissance de démarrage : coefficient × puissance nominale. La pointe d'onduleur ajoute
+        ensuite le plus grand surplus de démarrage à la puissance totale.
       </p>
 
       <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">

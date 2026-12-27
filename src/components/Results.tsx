@@ -162,6 +162,15 @@ export default function Results() {
         </div>
       )}
 
+      <section className="mb-8 rounded-lg border border-forest-200 bg-white p-5" aria-label="Vérifications">
+        <p className="font-mono-num text-xs tracking-widest text-forest-700 mb-1">VÉRIFICATIONS</p>
+        <h3 className="font-display text-xl font-semibold text-forest-950 mb-3">Vérifications</h3>
+        <div className="space-y-2">
+          {results.verifications.length === 0 && <p className="text-sm text-forest-800">Aucun problème détecté avec les données actuellement saisies.</p>}
+          {results.verifications.map((verification) => <VerificationRow key={verification.id} verification={verification} />)}
+        </div>
+      </section>
+
       <AdvancedAnalysis />
 
       <section className="mb-8 rounded-lg border border-sun-dark/40 bg-sun/10 p-5">
@@ -207,5 +216,22 @@ function RecommendationCard({ label, item, count }: { label: string; item: strin
       <p className="mt-1 font-medium text-forest-950">{item ?? 'Aucun modèle compatible'}</p>
       <p className="mt-1 text-xs text-ink/55">{count} candidat(s) compatible(s)</p>
     </div>
+  );
+}
+
+function VerificationRow({ verification }: { verification: { niveau: 'securite' | 'conseil' | 'ok'; titre: string; probleme: string; pourquoi: string; solution: string } }) {
+  const security = verification.niveau === 'securite';
+  const ok = verification.niveau === 'ok';
+  return (
+    <details className={`rounded-md border ${security ? 'border-red-300 bg-red-50' : ok ? 'border-forest-200 bg-forest-50' : 'border-orange-300 bg-orange-50'}`}>
+      <summary className="cursor-pointer list-none px-3 py-2 text-sm font-medium">
+        <span className={`mr-2 inline-block h-2 w-2 rounded-full ${security ? 'bg-red-600' : ok ? 'bg-forest-600' : 'bg-orange-500'}`} aria-hidden="true" />
+        {security ? 'Sécurité / norme — ' : ok ? 'Vérifié — ' : 'Conseil — '}{verification.titre} : {verification.probleme}
+      </summary>
+      <div className="border-t border-current/10 px-3 py-3 text-sm leading-relaxed text-ink/80">
+        <p><strong>Pourquoi :</strong> {verification.pourquoi}</p>
+        <p className="mt-1"><strong>Solution :</strong> {verification.solution}</p>
+      </div>
+    </details>
   );
 }

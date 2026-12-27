@@ -16,10 +16,11 @@ import {
   construireAvertissements,
 } from './calculations';
 import { parseVoltageRange } from '../data/catalog';
-import { batteryCatalog, inverterCatalog, regulatorCatalog } from '../data/catalog';
+import { batteryCatalog, inverterCatalog, regulatorCatalog, protectionCatalog } from '../data/catalog';
 import { selectionnerBatterieAutomatique, selectionnerOnduleurAutomatique, selectionnerRegulateurAutomatique } from './automaticSizing';
 import { simulerProductionMensuelle } from './monthlySimulation';
 import { analyserEconomie } from './financialAnalysis';
+import { calculerCourantCharge, calculerRatioBatterie, calculerTensionConseillee, calibreNormaliseSuperieur, limiteChargeBatterie, type Verification } from './verifications';
 
 export function useResults(state: ProjectState) {
   return useMemo(() => {
@@ -67,10 +68,14 @@ export function useResults(state: ProjectState) {
         )
       : null;
 
-    const calibreProtectionCalc = calculerCalibreProtection(courantIscChampA);
+    const calibresNormalises = [...new Set(protectionCatalog.flatMap((item) => [item.ratedCurrentMinA, item.ratedCurrentMaxA].filter((value): value is number => value !== null && Number.isFinite(value))))];
+    const calibreProtectionTheorique = calculerCalibreProtection(state.panneau.isc, configPV.enParallele);
+    const calibreProtectionNormalise = calibreNormaliseSuperieur(calibreProtectionTheorique.calibreTheoriqueA, calibresNormalises);
+    const calibreProtectionCalc = calculerCalibreProtection(state.panneau.isc, configPV.enParallele, calibreProtectionNormalise ?? undefined);
     const calibreProtection = state.protectionChoisie
       ? {
           recommandeA: calibreProtectionCalc.calibreRecommandeA,
+          theoriqueA: calibreProtectionCalc.calibreTheoriqueA,
           choisi: {
             min: state.protectionChoisie.ratedCurrentMinA,
             max: state.protectionChoisie.ratedCurrentMaxA,
@@ -111,6 +116,34 @@ export function useResults(state: ProjectState) {
       chuteDeTension,
       calibreProtection,
     });
+    const tensionConseilleeV = calculerTensionConseillee(configPV.puissanceChamp || dimensionnementPanneaux.puissanceInstalleeW, bilan.energieJourWh);
+    const ratioBatterie = calculerRatioBatterie(configBatterie, besoinBatterie.capaciteAh);
+    const courantChargeA = calculerCourantCharge(configPV.puissanceChamp || dimensionnementPanneaux.puissanceInstalleeW, tensionSysteme);
+    const limiteCharge = limiteChargeBatterie(state.batterieChoisie, configBatterie.capaciteTotaleAh / Math.max(1, configBatterie.enSerie));
+    const verifications: Verification[] = [];
+
+    if (tensionSysteme < tensionConseilleeV) {
+      verifications.push({ id: 'tension-conseillee', niveau: 'conseil', titre: 'Tension système à revoir', probleme: `${tensionSysteme} V est inférieur au repère de conception conseillé de ${tensionConseilleeV} V.`, pourquoi: `Le champ de ${(configPV.puissanceChamp || dimensionnementPanneaux.puissanceInstalleeW).toFixed(0)} Wc et la consommation de ${(bilan.energieJourWh / 1000).toFixed(2)} kWh/j dépassent le domaine conseillé de cette tension.`, solution: `Étudier une architecture ${tensionConseilleeV} V et modifier explicitement la tension à l’étape Projet si vous retenez ce choix.` });
+    }
+    if (ratioBatterie !== null && ratioBatterie < 1) {
+      verifications.push({ id: 'batterie-sous-capacite', niveau: 'conseil', titre: 'Choix de batterie à corriger', probleme: `Le ratio de capacité est ${ratioBatterie.toFixed(2)}, inférieur à 1.`, pourquoi: 'La capacité installée ne couvre pas la capacité nécessaire calculée pour l’autonomie, le DoD et le rendement saisis.', solution: 'Choisir une configuration dont le ratio est compris entre 1 et 1,25, sans dépasser deux branches parallèles.' });
+    } else if (ratioBatterie !== null && ratioBatterie > 1.25) {
+      verifications.push({ id: 'batterie-surcapacite', niveau: 'conseil', titre: 'Choix de batterie à corriger', probleme: `Le ratio de capacité est ${ratioBatterie.toFixed(2)}${ratioBatterie > 1.5 ? ' (au-dessus de 1,5)' : ''}.`, pourquoi: 'La capacité installée est supérieure à la plage de conception conseillée, ce qui augmente le coût et le volume sans bénéfice proportionnel attendu.', solution: 'Comparer une configuration plus proche du ratio 1 à 1,25. Le moteur propose d’abord les batteries de la base qui respectent cette plage.' });
+    }
+    if (courantChargeA > 0) {
+      const chargePct = configBatterie.capaciteTotaleAh > 0 ? (courantChargeA / (configBatterie.capaciteTotaleAh / Math.max(1, configBatterie.enSerie))) * 100 : null;
+      if (limiteCharge && (courantChargeA < limiteCharge.minA || courantChargeA > limiteCharge.maxA)) {
+        verifications.push({ id: 'courant-charge', niveau: 'conseil', titre: 'Courant de charge à vérifier', probleme: `Le courant de charge calculé est ${courantChargeA.toFixed(1)} A${chargePct === null ? '' : `, soit ${chargePct.toFixed(0)} % de la capacité par branche`}.`, pourquoi: `La limite issue de la ${limiteCharge.source} est ${limiteCharge.minA.toFixed(1)} à ${Number.isFinite(limiteCharge.maxA) ? limiteCharge.maxA.toFixed(1) : '∞'} A.`, solution: 'Choisir une autre batterie compatible ou revoir la puissance PV, après validation de la fiche fabricant.' });
+      } else {
+        verifications.push({ id: 'courant-charge-ok', niveau: 'ok', titre: 'Courant de charge vérifié', probleme: `Le courant de charge est ${courantChargeA.toFixed(1)} A${chargePct === null ? '' : ` (${chargePct.toFixed(0)} % par branche)`}.`, pourquoi: limiteCharge ? `Il se situe dans la plage de la ${limiteCharge.source}.` : 'Aucune limite de charge documentée n’est disponible pour la batterie sélectionnée.', solution: 'Conserver ce choix sous réserve de validation par la fiche fabricant.' });
+      }
+    }
+    if (onduleur.puissanceDemarrageConnue && state.onduleurChoisi && state.onduleurChoisi.nominalPowerW < onduleur.puissancePointeW) {
+      verifications.push({ id: 'onduleur-pointe', niveau: 'securite', titre: 'Onduleur insuffisant pour la pointe', probleme: `La pointe calculée est ${onduleur.puissancePointeW.toFixed(0)} W, supérieure à la puissance nominale de l’onduleur choisi (${state.onduleurChoisi.nominalPowerW.toFixed(0)} W).`, pourquoi: 'La pointe additionne la puissance totale et le plus grand surplus de démarrage.', solution: 'Choisir un onduleur capable de supporter cette pointe, puis cliquer sur « Appliquer » pour valider le choix.' });
+    }
+    if (state.cableChoisi && calibreProtectionCalc.calibreRecommandeA > state.cableChoisi.currentCarryingCapacityA) {
+      verifications.push({ id: 'protection-cable', niveau: 'securite', titre: 'Protection et câble incompatibles', probleme: `Le calibre normalisé recommandé (${calibreProtectionCalc.calibreRecommandeA.toFixed(0)} A) dépasse le courant admissible du câble (${state.cableChoisi.currentCarryingCapacityA.toFixed(0)} A).`, pourquoi: `${calibreProtectionTheorique.formule}. Le câble ne doit pas être protégé par un calibre supérieur à son courant admissible.`, solution: 'Choisir une section de câble offrant un courant admissible supérieur ou revoir la configuration PV, puis faire valider le résultat par un électricien qualifié.' });
+    }
     const simulationMensuelle = simulerProductionMensuelle({
       appareils: state.appareils,
       puissancePvW: configPV.puissanceChamp || dimensionnementPanneaux.puissanceInstalleeW,
@@ -137,6 +170,11 @@ export function useResults(state: ProjectState) {
       courantIscChampA,
       chuteDeTension,
       calibreProtectionRecommandeeA: calibreProtectionCalc.calibreRecommandeA,
+      calibreProtectionTheoriqueA: calibreProtectionCalc.calibreTheoriqueA,
+      tensionConseilleeV,
+      ratioBatterie,
+      courantChargeA,
+      verifications,
       avertissements,
       recommandationsAutomatiques,
       simulationMensuelle,

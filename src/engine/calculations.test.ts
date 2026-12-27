@@ -258,8 +258,14 @@ describe('chute de tension du câblage DC', () => {
 });
 
 describe('calibre de protection DC', () => {
-  it('applique 1,25 × Isc du champ', () => {
-    expect(calculerCalibreProtection(20).calibreRecommandeA).toBeCloseTo(25, 5);
+  it('applique 1,1 × chaînes en parallèle × 1,25 × Isc selon UTE C 15-712-2', () => {
+    expect(calculerCalibreProtection(20).calibreTheoriqueA).toBeCloseTo(27.5, 5);
+  });
+
+  it('donne 38,5 A théoriques puis 40 A avec le calibre normalisé supérieur', () => {
+    const result = calculerCalibreProtection(14, 2, 40);
+    expect(result.calibreTheoriqueA).toBeCloseTo(38.5, 5);
+    expect(result.calibreRecommandeA).toBe(40);
   });
 });
 
