@@ -30,6 +30,9 @@ export default function StepBattery() {
   const courantChargeA = calculerCourantCharge(puissancePvWc, Number(state.info.tensionSysteme));
   const ratioBatterie = calculerRatioBatterie(config, besoin.capaciteAh);
   const limiteCharge = limiteChargeBatterie(state.batterieChoisie, config.capaciteTotaleAh / Math.max(1, config.enSerie));
+  const suggestionsBatteries = recommandation.configurations
+    .filter(({ item, ratio }) => item.id !== state.batterieChoisie?.id && ratio <= 1.25)
+    .slice(0, 5);
 
   const valide = state.batterieParams.dod > 0 && state.batterieParams.dod <= 1 && state.batterieParams.rendementBatterie > 0 && state.batterie.tensionNominale > 0 && state.batterie.capaciteAh > 0;
 
@@ -150,7 +153,7 @@ export default function StepBattery() {
         )}
       </div>
 
-      <BatteryVerification ratio={ratioBatterie} requiredAh={besoin.capaciteAh} installedAh={config.capaciteTotaleAh} chargeA={courantChargeA} limit={limiteCharge} />
+      <BatteryVerification ratio={ratioBatterie} requiredAh={besoin.capaciteAh} installedAh={config.capaciteTotaleAh} chargeA={courantChargeA} limit={limiteCharge} suggestions={suggestionsBatteries} />
 
       <div className="mt-8 flex justify-end">
         <button
@@ -184,12 +187,14 @@ function BatteryVerification({
   installedAh,
   chargeA,
   limit,
+  suggestions,
 }: {
   ratio: number | null;
   requiredAh: number;
   installedAh: number;
   chargeA: number;
   limit: { minA: number; maxA: number; source: string } | null;
+  suggestions: Array<{ item: BatteryCatalogItem; configuration: { totalBatteries: number; enSerie: number; enParallele: number; capaciteTotaleAh: number }; ratio: number }>;
 }) {
   const ratioProblem = ratio !== null && (ratio < 1 || ratio > 1.25);
   const chargeProblem = limit !== null && (chargeA < limit.minA || chargeA > limit.maxA);
@@ -215,6 +220,27 @@ function BatteryVerification({
               <p className="mt-1"><strong>Solution :</strong> sélectionner une batterie de capacité supérieure si le ratio est inférieur à 1, ou choisir la recommandation proposée avec le bouton « Appliquer » si le ratio dépasse 1,25.</p>
             </div>
           </details>}
+          {ratio !== null && ratio > 1.5 && <div className="rounded-md border border-forest-300 bg-forest-50/70 px-3 py-3 text-sm">
+            <p className="font-medium text-forest-950">Suggestions du catalogue pour éviter le surdimensionnement</p>
+            <p className="mt-1 text-xs leading-relaxed text-ink/70">
+              Le ratio actuel dépasse 1,50. Voici des batteries documentées qui peuvent couvrir le besoin avec une configuration plus proche de 1 à 1,25. Ces suggestions ne changent pas votre choix automatiquement.
+            </p>
+            {suggestions.length > 0 ? (
+              <ul className="mt-2 space-y-2">
+                {suggestions.map(({ item, configuration, ratio: suggestionRatio }) => (
+                  <li key={item.id} className="rounded-md border border-forest-200 bg-white px-3 py-2">
+                    <p className="font-medium text-forest-950">{item.manufacturer} {item.model}</p>
+                    <p className="text-xs text-ink/70">
+                      {configuration.totalBatteries} unité(s) — {configuration.enSerie}S × {configuration.enParallele}P — {configuration.capaciteTotaleAh.toFixed(0)} Ah — ratio {suggestionRatio.toFixed(2)}
+                    </p>
+                    <p className="mt-1 text-xs text-ink/60">Pour l’utiliser, sélectionnez ce modèle dans le catalogue ou dans la recommandation automatique, puis cliquez sur « Appliquer ».</p>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-xs text-orange-900">Aucune autre batterie suffisamment documentée ne permet de revenir dans la plage conseillée. Consultez le catalogue pour un modèle de capacité adaptée.</p>
+            )}
+          </div>}
           {chargeProblem && <details className="rounded-md border border-orange-300 bg-white/60">
             <summary className="cursor-pointer px-3 py-2 text-sm font-medium text-orange-900">Conseil — Courant de charge à vérifier</summary>
             <div className="border-t border-orange-200 px-3 py-3 text-sm leading-relaxed text-ink/80">
