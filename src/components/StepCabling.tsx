@@ -6,14 +6,13 @@ import EquipmentPicker from './EquipmentPicker';
 import {
   cableCatalog,
   protectionCatalog,
-  selectionnerCableRecommande,
-  selectionnerProtectionRecommandee,
   type CableCatalogItem,
   type ProtectionCatalogItem,
 } from '../data/catalog';
 import { calculerSectionTheorique, RESISTIVITE_CUIVRE_OHM_MM2_PAR_M } from '../engine/calculations';
 import { useResults } from '../engine/useResults';
 import { useI18n } from '../i18n';
+import AutomaticRecommendation from './AutomaticRecommendation';
 
 export default function StepCabling() {
   const { state, updateCablage, setCableChoisi, setProtectionChoisie } = useProject();
@@ -33,8 +32,18 @@ export default function StepCabling() {
       ? calculerSectionTheorique(state.cablage.longueurAllerM, courantIscChampA, chuteVoltsAdmissible)
       : null;
 
-  const cableRecommande = sectionTheorique !== null ? selectionnerCableRecommande(cableCatalog, sectionTheorique) : null;
-  const protectionRecommandee = champDimensionne ? selectionnerProtectionRecommandee(protectionCatalog, calibreProtectionRecommandeeA) : null;
+  const cablesCompatibles = sectionTheorique !== null
+    ? cableCatalog
+      .filter((cable) => cable.crossSectionMm2 >= sectionTheorique && cable.currentCarryingCapacityA >= courantIscChampA && (!configPV.vocChamp || cable.maxVoltageDcV >= configPV.vocChamp))
+      .sort((a, b) => a.crossSectionMm2 - b.crossSectionMm2 || a.currentCarryingCapacityA - b.currentCarryingCapacityA)
+    : [];
+  const cableRecommande = cablesCompatibles[0] ?? null;
+  const protectionsCompatibles = champDimensionne
+    ? protectionCatalog
+      .filter((protection) => protection.ratedCurrentMaxA !== null && protection.ratedCurrentMaxA >= calibreProtectionRecommandeeA && protection.ratedVoltageDcV >= (configPV.vocChamp || 0))
+      .sort((a, b) => (a.ratedCurrentMaxA as number) - (b.ratedCurrentMaxA as number))
+    : [];
+  const protectionRecommandee = protectionsCompatibles[0] ?? null;
 
 
   return (
@@ -52,6 +61,34 @@ export default function StepCabling() {
       <p className="text-xs text-ink/55 -mt-4 mb-8">
         {t('voltageArrayNote', { parallel: configPV.enParallele || '—' })}
       </p>
+
+      <div className="grid gap-4 mb-8">
+        <AutomaticRecommendation
+          title="Câble PV principal recommandé"
+          candidates={cablesCompatibles.length}
+          reason={cableRecommande
+            ? `La section couvre le calcul de chute de tension (${sectionTheorique?.toFixed(2)} mm²), le courant du champ (${courantIscChampA.toFixed(1)} A) et la tension DC du champ. À valider par un électricien qualifié.`
+            : 'Aucun câble du catalogue ne couvre simultanément la section calculée, le courant admissible et la tension DC du champ.'}
+          disabled={!cableRecommande}
+          applied={state.cableChoisi?.id === cableRecommande?.id}
+          onApply={() => { if (cableRecommande) setCableChoisi(cableRecommande); }}
+        >
+          {cableRecommande ? <p><strong>{cableRecommande.manufacturer} {cableRecommande.model}</strong> — {cableRecommande.crossSectionMm2} mm², {cableRecommande.currentCarryingCapacityA} A admissibles, {cableRecommande.maxVoltageDcV} V DC.</p> : <p>{t('noCableCovers')}</p>}
+        </AutomaticRecommendation>
+
+        <AutomaticRecommendation
+          title="Protection PV principale recommandée"
+          candidates={protectionRecommandee ? 1 : 0}
+          reason={protectionRecommandee
+            ? `Le calibre suit la règle UTE C 15-712-2 : 1,1 × chaînes en parallèle × 1,25 × Isc, avec un calibre normalisé supérieur. Ne pas dépasser le courant admissible du câble ; à valider par un électricien qualifié.`
+            : 'Aucune protection du catalogue ne couvre le calibre calculé et la tension du champ.'}
+          disabled={!protectionRecommandee}
+          applied={state.protectionChoisie?.id === protectionRecommandee?.id}
+          onApply={() => { if (protectionRecommandee) setProtectionChoisie(protectionRecommandee); }}
+        >
+          {protectionRecommandee ? <p><strong>{protectionRecommandee.manufacturer} {protectionRecommandee.model}</strong> — {protectionRecommandee.ratedCurrentARaw} A, {protectionRecommandee.ratedVoltageDcV} V DC.</p> : <p>{t('noProtectionCovers')}</p>}
+        </AutomaticRecommendation>
+      </div>
 
       <h3 className="font-display font-medium text-forest-950 mb-3">{t('cable')}</h3>
       <div className="grid sm:grid-cols-2 gap-6 mb-4">
