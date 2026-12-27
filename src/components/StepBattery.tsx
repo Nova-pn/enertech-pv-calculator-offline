@@ -6,7 +6,8 @@ import StepHeader from './StepHeader';
 import EquipmentPicker from './EquipmentPicker';
 import { useI18n } from '../i18n';
 import { batteryCatalog, mapBatteryTechnology, type BatteryCatalogItem } from '../data/catalog';
-import { calculerBilan, calculerBesoinBatterie, trouverConfigurationBatterie } from '../engine/calculations';
+import { calculerBilan, calculerBesoinBatterie, calculerNombrePanneaux, calculerPuissancePV, trouverConfigurationBatterie } from '../engine/calculations';
+import { calculerCourantCharge, calculerRatioBatterie, limiteChargeBatterie } from '../engine/verifications';
 import { selectionnerBatterieAutomatique } from '../engine/automaticSizing';
 import AutomaticRecommendation, { RecommendationOptions } from './AutomaticRecommendation';
 
@@ -23,6 +24,12 @@ export default function StepBattery() {
   const [candidateId, setCandidateId] = useState(recommandation.equipement?.id ?? '');
   const config = trouverConfigurationBatterie(state.batterie, besoin.capaciteAh, Number(state.info.tensionSysteme));
   const candidatSelectionne = recommandation.configurations.find(({ item }) => item.id === candidateId) ?? recommandation.configurations[0];
+  const puissancePvWc = state.configurationPVManuelle
+    ? state.panneau.puissanceW * state.configurationPVManuelle.enSerie * state.configurationPVManuelle.enParallele
+    : calculerNombrePanneaux(calculerPuissancePV(bilan.energieJourWh, state.solaire.hsp, state.solaire.rendementGlobal), state.panneau).puissanceInstalleeW;
+  const courantChargeA = calculerCourantCharge(puissancePvWc, Number(state.info.tensionSysteme));
+  const ratioBatterie = calculerRatioBatterie(config, besoin.capaciteAh);
+  const limiteCharge = limiteChargeBatterie(state.batterieChoisie, config.capaciteTotaleAh / Math.max(1, config.enSerie));
 
   const valide = state.batterieParams.dod > 0 && state.batterieParams.dod <= 1 && state.batterieParams.rendementBatterie > 0 && state.batterie.tensionNominale > 0 && state.batterie.capaciteAh > 0;
 
@@ -143,6 +150,8 @@ export default function StepBattery() {
         )}
       </div>
 
+      <BatteryVerification ratio={ratioBatterie} requiredAh={besoin.capaciteAh} installedAh={config.capaciteTotaleAh} chargeA={courantChargeA} limit={limiteCharge} />
+
       <div className="mt-8 flex justify-end">
         <button
           disabled={!valide}
@@ -167,4 +176,57 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 function hasSizingData(b: BatteryCatalogItem): boolean {
   return b.nominalVoltage !== null && b.nominalCapacityAh !== null && b.nominalVoltage > 0 && b.nominalCapacityAh > 0;
+}
+
+function BatteryVerification({
+  ratio,
+  requiredAh,
+  installedAh,
+  chargeA,
+  limit,
+}: {
+  ratio: number | null;
+  requiredAh: number;
+  installedAh: number;
+  chargeA: number;
+  limit: { minA: number; maxA: number; source: string } | null;
+}) {
+  const ratioProblem = ratio !== null && (ratio < 1 || ratio > 1.25);
+  const chargeProblem = limit !== null && (chargeA < limit.minA || chargeA > limit.maxA);
+  const ok = !ratioProblem && !chargeProblem;
+
+  return (
+    <section className={`mt-4 rounded-md border p-4 ${ok ? 'border-forest-200 bg-forest-50' : 'border-orange-300 bg-orange-50'}`} aria-label="Vérification de la batterie">
+      <p className="font-mono-num text-xs tracking-widest text-forest-700 mb-1">VÉRIFICATION BATTERIE</p>
+      <h3 className="font-display font-medium text-forest-950 mb-2">La batterie actuellement choisie couvre-t-elle le besoin ?</h3>
+      <p className="text-sm text-ink/80">
+        Capacité installée : <strong>{installedAh.toFixed(0)} Ah</strong> · nécessaire : <strong>{requiredAh.toFixed(0)} Ah</strong> · ratio : <strong>{ratio === null ? '—' : ratio.toFixed(2)}</strong>
+      </p>
+      <p className="text-sm text-ink/80 mt-1">
+        Courant de charge estimé : <strong>{chargeA.toFixed(1)} A</strong>{limit ? ` · limite ${limit.minA.toFixed(1)} à ${Number.isFinite(limit.maxA) ? limit.maxA.toFixed(1) : '∞'} A` : ' · aucune limite de fiche disponible'}
+      </p>
+      {(ratioProblem || chargeProblem) ? (
+        <div className="mt-3 space-y-2">
+          {ratioProblem && <details className="rounded-md border border-orange-300 bg-white/60">
+            <summary className="cursor-pointer px-3 py-2 text-sm font-medium text-orange-900">Conseil — Choix de batterie à corriger</summary>
+            <div className="border-t border-orange-200 px-3 py-3 text-sm leading-relaxed text-ink/80">
+              <p><strong>Problème :</strong> le ratio est de {ratio?.toFixed(2)}, alors que la plage conseillée est de 1 à 1,25.</p>
+              <p className="mt-1"><strong>Pourquoi :</strong> la capacité installée ne couvre pas correctement le besoin calculé, ou elle est inutilement élevée.</p>
+              <p className="mt-1"><strong>Solution :</strong> sélectionner une batterie de capacité supérieure si le ratio est inférieur à 1, ou choisir la recommandation proposée avec le bouton « Appliquer » si le ratio dépasse 1,25.</p>
+            </div>
+          </details>}
+          {chargeProblem && <details className="rounded-md border border-orange-300 bg-white/60">
+            <summary className="cursor-pointer px-3 py-2 text-sm font-medium text-orange-900">Conseil — Courant de charge à vérifier</summary>
+            <div className="border-t border-orange-200 px-3 py-3 text-sm leading-relaxed text-ink/80">
+              <p><strong>Problème :</strong> le courant de charge est de {chargeA.toFixed(1)} A, hors de la plage documentée.</p>
+              <p className="mt-1"><strong>Pourquoi :</strong> la fiche indique {limit?.minA.toFixed(1)} à {Number.isFinite(limit?.maxA ?? Infinity) ? limit?.maxA.toFixed(1) : '∞'} A.</p>
+              <p className="mt-1"><strong>Solution :</strong> choisir une autre batterie compatible ou revoir la puissance PV, après validation de la fiche fabricant.</p>
+            </div>
+          </details>}
+        </div>
+      ) : (
+        <p className="mt-2 text-sm text-forest-800">Vérifié : la capacité et le courant de charge sont dans les repères disponibles.</p>
+      )}
+    </section>
+  );
 }
