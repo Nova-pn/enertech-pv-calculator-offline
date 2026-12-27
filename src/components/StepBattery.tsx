@@ -6,30 +6,29 @@ import StepHeader from './StepHeader';
 import EquipmentPicker from './EquipmentPicker';
 import { useI18n } from '../i18n';
 import { batteryCatalog, mapBatteryTechnology, type BatteryCatalogItem } from '../data/catalog';
-import { calculerBilan, calculerBesoinBatterie, calculerNombrePanneaux, calculerPuissancePV, trouverConfigurationBatterie } from '../engine/calculations';
-import { calculerCourantCharge, calculerRatioBatterie, limiteChargeBatterie } from '../engine/verifications';
-import { selectionnerBatterieAutomatique } from '../engine/automaticSizing';
+import { useResults } from '../engine/useResults';
+import { calculerCourantCharge, limiteChargeBatterie } from '../engine/verifications';
 import AutomaticRecommendation, { RecommendationOptions } from './AutomaticRecommendation';
+import BatteryParkAnalysis from './BatteryParkAnalysis';
+import { canApplyBatteryConfiguration } from '../engine/batteryOptimization';
 
 const technologies = ['Lithium', 'AGM', 'GEL', 'Plomb', 'Autre'] as const;
 
 export default function StepBattery() {
-  const { state, updateBatterieParams, updateBatterie, setBatterieChoisie } = useProject();
+  const { state, updateBatterieParams, updateBatterie, setBatterieChoisie, updateOptimisationBatterie } = useProject();
   const navigate = useNavigate();
   const { t } = useI18n();
 
-  const bilan = calculerBilan(state.appareils);
-  const besoin = calculerBesoinBatterie(bilan.energieJourWh, state.batterieParams, Number(state.info.tensionSysteme));
-  const recommandation = selectionnerBatterieAutomatique(batteryCatalog, besoin.capaciteAh, Number(state.info.tensionSysteme));
+  const results = useResults(state);
+  const besoin = results.besoinBatterie;
+  const recommandation = results.recommandationsAutomatiques.batterie;
   const [candidateId, setCandidateId] = useState(recommandation.equipement?.id ?? '');
-  const config = trouverConfigurationBatterie(state.batterie, besoin.capaciteAh, Number(state.info.tensionSysteme));
+  const config = results.configBatterie;
   const candidatSelectionne = recommandation.configurations.find(({ item }) => item.id === candidateId) ?? recommandation.configurations[0];
-  const puissancePvWc = state.configurationPVManuelle
-    ? state.panneau.puissanceW * state.configurationPVManuelle.enSerie * state.configurationPVManuelle.enParallele
-    : calculerNombrePanneaux(calculerPuissancePV(bilan.energieJourWh, state.solaire.hsp, state.solaire.rendementGlobal), state.panneau).puissanceInstalleeW;
+  const puissancePvWc = results.configPV.puissanceChamp || results.dimensionnementPanneaux.puissanceInstalleeW;
   const courantChargeA = calculerCourantCharge(puissancePvWc, Number(state.info.tensionSysteme));
-  const ratioBatterie = calculerRatioBatterie(config, besoin.capaciteAh);
-  const limiteCharge = limiteChargeBatterie(state.batterieChoisie, config.capaciteTotaleAh / Math.max(1, config.enSerie));
+  const ratioBatterie = results.ratioBatterie;
+  const limiteCharge = limiteChargeBatterie(state.batterieChoisie, state.batterie.capaciteAh);
   const suggestionsBatteries = recommandation.configurations
     .filter(({ item, ratio }) => item.id !== state.batterieChoisie?.id && ratio <= 1.25)
     .slice(0, 5);
@@ -153,7 +152,25 @@ export default function StepBattery() {
         )}
       </div>
 
-      <BatteryVerification ratio={ratioBatterie} requiredAh={besoin.capaciteAh} installedAh={config.capaciteTotaleAh} chargeA={courantChargeA} limit={limiteCharge} suggestions={suggestionsBatteries} />
+      <BatteryVerification ratio={ratioBatterie} requiredAh={besoin.capaciteAh} installedAh={config.capaciteTotaleAh} chargeA={courantChargeA} parallelBranches={config.enParallele} limit={limiteCharge} suggestions={suggestionsBatteries} />
+
+      <BatteryParkAnalysis
+        analysis={results.analyseParcBatterie}
+        config={config}
+        settings={results.optimisationBatterie}
+        batteryId={state.batterieChoisie?.id ?? null}
+        batteryTechnology={state.batterie.technologie}
+        onSettingsChange={(patch) => updateOptimisationBatterie(patch)}
+        onThresholdChange={(patch) => updateOptimisationBatterie({ seuils: { ...results.optimisationBatterie.seuils, ...patch } })}
+        onApplyConfiguration={(option, acceptDeficit, mode = 'manuel') => {
+          if (!canApplyBatteryConfiguration(option, acceptDeficit)) return;
+          if (option.articleCatalogue) {
+            setBatterieChoisie(option.articleCatalogue);
+            updateBatterie(option.batterie);
+          }
+          updateOptimisationBatterie({ mode, branchesParallelesManuel: mode === 'strict' ? null : option.configuration.enParallele, deficitAccepte: acceptDeficit });
+        }}
+      />
 
       <div className="mt-8 flex justify-end">
         <button
@@ -186,6 +203,7 @@ function BatteryVerification({
   requiredAh,
   installedAh,
   chargeA,
+  parallelBranches,
   limit,
   suggestions,
 }: {
@@ -193,11 +211,13 @@ function BatteryVerification({
   requiredAh: number;
   installedAh: number;
   chargeA: number;
+  parallelBranches: number;
   limit: { minA: number; maxA: number; source: string } | null;
   suggestions: Array<{ item: BatteryCatalogItem; configuration: { totalBatteries: number; enSerie: number; enParallele: number; capaciteTotaleAh: number }; ratio: number }>;
 }) {
   const ratioProblem = ratio !== null && (ratio < 1 || ratio > 1.25);
-  const chargeProblem = limit !== null && (chargeA < limit.minA || chargeA > limit.maxA);
+  const chargePerBranch = chargeA / Math.max(1, parallelBranches);
+  const chargeProblem = limit !== null && (chargePerBranch < limit.minA || chargePerBranch > limit.maxA);
   const ok = !ratioProblem && !chargeProblem;
 
   return (
@@ -208,7 +228,7 @@ function BatteryVerification({
         Capacité installée : <strong>{installedAh.toFixed(0)} Ah</strong> · nécessaire : <strong>{requiredAh.toFixed(0)} Ah</strong> · ratio : <strong>{ratio === null ? '—' : ratio.toFixed(2)}</strong>
       </p>
       <p className="text-sm text-ink/80 mt-1">
-        Courant de charge estimé : <strong>{chargeA.toFixed(1)} A</strong>{limit ? ` · limite ${limit.minA.toFixed(1)} à ${Number.isFinite(limit.maxA) ? limit.maxA.toFixed(1) : '∞'} A` : ' · aucune limite de fiche disponible'}
+        Courant de charge estimé : <strong>{chargeA.toFixed(1)} A total / {chargePerBranch.toFixed(1)} A par branche</strong>{limit ? ` · limite ${limit.minA.toFixed(1)} à ${Number.isFinite(limit.maxA) ? limit.maxA.toFixed(1) : '∞'} A par branche` : ' · aucune limite de fiche disponible'}
       </p>
       {(ratioProblem || chargeProblem) ? (
         <div className="mt-3 space-y-2">
@@ -244,7 +264,7 @@ function BatteryVerification({
           {chargeProblem && <details className="rounded-md border border-orange-300 bg-white/60">
             <summary className="cursor-pointer px-3 py-2 text-sm font-medium text-orange-900">Conseil — Courant de charge à vérifier</summary>
             <div className="border-t border-orange-200 px-3 py-3 text-sm leading-relaxed text-ink/80">
-              <p><strong>Problème :</strong> le courant de charge est de {chargeA.toFixed(1)} A, hors de la plage documentée.</p>
+              <p><strong>Problème :</strong> le courant de charge est de {chargePerBranch.toFixed(1)} A par branche, hors de la plage documentée.</p>
               <p className="mt-1"><strong>Pourquoi :</strong> la fiche indique {limit?.minA.toFixed(1)} à {Number.isFinite(limit?.maxA ?? Infinity) ? limit?.maxA.toFixed(1) : '∞'} A.</p>
               <p className="mt-1"><strong>Solution :</strong> choisir une autre batterie compatible ou revoir la puissance PV, après validation de la fiche fabricant.</p>
             </div>

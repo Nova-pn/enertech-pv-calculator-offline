@@ -71,6 +71,21 @@ export interface ParametresBatterie {
   rendementBatterie: number;
 }
 
+export interface BatteryDecisionThresholds {
+  deficitFaibleMaxPourcent: number;
+  deficitValidationMaxPourcent: number;
+  surplusModereMaxPourcent: number;
+  surdimensionnementMaxPourcent: number;
+}
+
+export interface BatteryOptimizationSettings {
+  mode: 'strict' | 'optimise' | 'manuel';
+  toleranceDeficitPourcent: number;
+  seuils: BatteryDecisionThresholds;
+  branchesParallelesManuel: number | null;
+  deficitAccepte: boolean;
+}
+
 export interface Batterie {
   tensionNominale: number;
   capaciteAh: number;
@@ -138,6 +153,7 @@ export interface ProjectState {
   batterieParams: ParametresBatterie;
   batterie: Batterie;
   batterieChoisie: BatteryCatalogItem | null;
+  optimisationBatterie: BatteryOptimizationSettings;
   onduleurParams: ParametresOnduleur;
   onduleurChoisi: InverterCatalogItem | null;
   regulateurParams: ParametresRegulateur;

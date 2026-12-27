@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { ProjectState, Appareil } from '../types';
+import { DEFAULT_BATTERY_OPTIMIZATION_SETTINGS } from '../engine/batteryOptimization';
 
 const defaultState: ProjectState = {
   info: {
@@ -23,6 +24,7 @@ const defaultState: ProjectState = {
   batterieParams: { autonomieJours: 1, dod: 0.5, rendementBatterie: 0.95 },
   batterie: { tensionNominale: 12, capaciteAh: 200, technologie: 'AGM', dodRecommande: 0.5, rendement: 0.9 },
   batterieChoisie: null,
+  optimisationBatterie: DEFAULT_BATTERY_OPTIMIZATION_SETTINGS,
   onduleurParams: { margePourcent: 20 },
   onduleurChoisi: null,
   regulateurParams: { type: 'MPPT', margePourcent: 25, calibreChoisi: 60 },
@@ -36,12 +38,32 @@ const defaultState: ProjectState = {
 
 const DRAFT_KEY = 'enertech-project-draft:v2';
 
+function getBatteryOptimizationSettings(state: ProjectState): ProjectState['optimisationBatterie'] {
+  return {
+    ...DEFAULT_BATTERY_OPTIMIZATION_SETTINGS,
+    ...(state.optimisationBatterie || {}),
+    seuils: { ...DEFAULT_BATTERY_OPTIMIZATION_SETTINGS.seuils, ...(state.optimisationBatterie?.seuils || {}) },
+  };
+}
+
 function loadDraft(): ProjectState {
   if (typeof localStorage === 'undefined') return defaultState;
   try {
     const parsed = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null') as Partial<ProjectState> | null;
     if (!parsed || typeof parsed !== 'object') return defaultState;
-    return { ...defaultState, ...parsed, info: { ...defaultState.info, ...(parsed.info || {}) }, solaire: { ...defaultState.solaire, ...(parsed.solaire || {}) }, economie: { ...defaultState.economie, ...(parsed.economie || {}) } };
+    const savedBatteryOptimization = parsed.optimisationBatterie;
+    return {
+      ...defaultState,
+      ...parsed,
+      info: { ...defaultState.info, ...(parsed.info || {}) },
+      solaire: { ...defaultState.solaire, ...(parsed.solaire || {}) },
+      economie: { ...defaultState.economie, ...(parsed.economie || {}) },
+      optimisationBatterie: {
+        ...DEFAULT_BATTERY_OPTIMIZATION_SETTINGS,
+        ...(savedBatteryOptimization || {}),
+        seuils: { ...DEFAULT_BATTERY_OPTIMIZATION_SETTINGS.seuils, ...(savedBatteryOptimization?.seuils || {}) },
+      },
+    };
   } catch {
     return defaultState;
   }
@@ -57,6 +79,7 @@ interface ProjectContextValue {
   updateConfigurationPVManuelle: (patch: Partial<NonNullable<ProjectState['configurationPVManuelle']>> | null) => void;
   updateBatterieParams: (patch: Partial<ProjectState['batterieParams']>) => void;
   updateBatterie: (patch: Partial<ProjectState['batterie']>) => void;
+  updateOptimisationBatterie: (patch: Partial<ProjectState['optimisationBatterie']>) => void;
   updateOnduleurParams: (patch: Partial<ProjectState['onduleurParams']>) => void;
   updateRegulateurParams: (patch: Partial<ProjectState['regulateurParams']>) => void;
   updateCablage: (patch: Partial<ProjectState['cablage']>) => void;
@@ -94,9 +117,14 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
   const updateConfigurationPVManuelle: ProjectContextValue['updateConfigurationPVManuelle'] = (patch) =>
     setState((s) => ({ ...s, configurationPVManuelle: patch === null ? null : { ...(s.configurationPVManuelle ?? { enSerie: 1, enParallele: 1 }), ...patch } }));
   const updateBatterieParams: ProjectContextValue['updateBatterieParams'] = (patch) =>
-    setState((s) => ({ ...s, batterieParams: { ...s.batterieParams, ...patch } }));
+    setState((s) => ({ ...s, batterieParams: { ...s.batterieParams, ...patch }, optimisationBatterie: { ...getBatteryOptimizationSettings(s), deficitAccepte: false } }));
   const updateBatterie: ProjectContextValue['updateBatterie'] = (patch) =>
-    setState((s) => ({ ...s, batterie: { ...s.batterie, ...patch } }));
+    setState((s) => ({ ...s, batterie: { ...s.batterie, ...patch }, optimisationBatterie: { ...getBatteryOptimizationSettings(s), deficitAccepte: false } }));
+  const updateOptimisationBatterie: ProjectContextValue['updateOptimisationBatterie'] = (patch) =>
+    setState((s) => {
+      const current = getBatteryOptimizationSettings(s);
+      return { ...s, optimisationBatterie: { ...current, ...patch, seuils: { ...current.seuils, ...(patch.seuils || {}) } } };
+    });
   const updateOnduleurParams: ProjectContextValue['updateOnduleurParams'] = (patch) =>
     setState((s) => ({ ...s, onduleurParams: { ...s.onduleurParams, ...patch } }));
   const updateRegulateurParams: ProjectContextValue['updateRegulateurParams'] = (patch) =>
@@ -109,7 +137,11 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, economie: { ...s.economie, ...patch } }));
 
   const setPanneauChoisi: ProjectContextValue['setPanneauChoisi'] = (v) => setState((s) => ({ ...s, panneauChoisi: v }));
-  const setBatterieChoisie: ProjectContextValue['setBatterieChoisie'] = (v) => setState((s) => ({ ...s, batterieChoisie: v }));
+  const setBatterieChoisie: ProjectContextValue['setBatterieChoisie'] = (v) => setState((s) => ({
+    ...s,
+    batterieChoisie: v,
+    optimisationBatterie: v?.id === s.batterieChoisie?.id ? getBatteryOptimizationSettings(s) : { ...getBatteryOptimizationSettings(s), branchesParallelesManuel: null, deficitAccepte: false },
+  }));
   const setOnduleurChoisi: ProjectContextValue['setOnduleurChoisi'] = (v) => setState((s) => ({ ...s, onduleurChoisi: v }));
   const setRegulateurChoisi: ProjectContextValue['setRegulateurChoisi'] = (v) => setState((s) => ({ ...s, regulateurChoisi: v }));
   const setCableChoisi: ProjectContextValue['setCableChoisi'] = (v) => setState((s) => ({ ...s, cableChoisi: v }));
@@ -144,6 +176,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
         updateConfigurationPVManuelle,
         updateBatterieParams,
         updateBatterie,
+        updateOptimisationBatterie,
         updateOnduleurParams,
         updateRegulateurParams,
         updateCablage,

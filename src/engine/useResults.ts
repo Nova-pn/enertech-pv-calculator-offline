@@ -8,6 +8,7 @@ import {
   construireConfigurationPVManuelle,
   calculerBesoinBatterie,
   trouverConfigurationBatterie,
+  construireConfigurationBatterie,
   calculerOnduleur,
   calculerRegulateur,
   calculerRegulateurPWM,
@@ -21,6 +22,7 @@ import { selectionnerBatterieAutomatique, selectionnerOnduleurAutomatique, selec
 import { simulerProductionMensuelle } from './monthlySimulation';
 import { analyserEconomie } from './financialAnalysis';
 import { calculerCourantCharge, calculerRatioBatterie, calculerTensionConseillee, calibreNormaliseSuperieur, limiteChargeBatterie, type Verification } from './verifications';
+import { analyserConfigurationsBatterie, DEFAULT_BATTERY_OPTIMIZATION_SETTINGS } from './batteryOptimization';
 
 export function useResults(state: ProjectState) {
   return useMemo(() => {
@@ -43,9 +45,29 @@ export function useResults(state: ProjectState) {
       ? construireConfigurationPVManuelle(state.panneau, state.configurationPVManuelle.enSerie, state.configurationPVManuelle.enParallele, limites)
       : trouverConfigurationSeriParallele(state.panneau, dimensionnementPanneaux.nombrePanneaux, limites);
     const besoinBatterie = calculerBesoinBatterie(bilan.energieJourWh, state.batterieParams, tensionSysteme);
-    const configBatterie = trouverConfigurationBatterie(state.batterie, besoinBatterie.capaciteAh, tensionSysteme);
     const onduleur = calculerOnduleur(state.appareils, state.onduleurParams.margePourcent);
-
+    const courantChargeA = calculerCourantCharge(configPV.puissanceChamp || dimensionnementPanneaux.puissanceInstalleeW, tensionSysteme);
+    const optimisationBatterie = { ...DEFAULT_BATTERY_OPTIMIZATION_SETTINGS, ...(state.optimisationBatterie || {}), seuils: { ...DEFAULT_BATTERY_OPTIMIZATION_SETTINGS.seuils, ...(state.optimisationBatterie?.seuils || {}) } };
+    const analyseParcBatterie = analyserConfigurationsBatterie({
+      batterie: state.batterie,
+      articleCatalogueChoisi: state.batterieChoisie,
+      catalogue: batteryCatalog,
+      capaciteRequiseAh: besoinBatterie.capaciteAh,
+      tensionSystemeV: tensionSysteme,
+      autonomieDemandeeJours: state.batterieParams.autonomieJours,
+      energieJourWh: bilan.energieJourWh,
+      toleranceDeficitPourcent: optimisationBatterie.toleranceDeficitPourcent,
+      seuils: optimisationBatterie.seuils,
+      branchesManuelles: optimisationBatterie.mode === 'strict' ? null : optimisationBatterie.branchesParallelesManuel,
+      puissanceRequiseBatterieW: onduleur.puissanceMinRecommandeeW,
+      courantChargeA,
+    });
+    const branchesParalleles = optimisationBatterie.mode !== 'strict' && optimisationBatterie.branchesParallelesManuel !== null
+      ? optimisationBatterie.branchesParallelesManuel
+      : null;
+    const configBatterie = branchesParalleles !== null
+      ? construireConfigurationBatterie(state.batterie, branchesParalleles, tensionSysteme)
+      : trouverConfigurationBatterie(state.batterie, besoinBatterie.capaciteAh, tensionSysteme);
     const courantIscChampA = configPV.enParallele * state.panneau.isc;
 
     const regulateur =
@@ -118,8 +140,7 @@ export function useResults(state: ProjectState) {
     });
     const tensionConseilleeV = calculerTensionConseillee(configPV.puissanceChamp || dimensionnementPanneaux.puissanceInstalleeW, bilan.energieJourWh);
     const ratioBatterie = calculerRatioBatterie(configBatterie, besoinBatterie.capaciteAh);
-    const courantChargeA = calculerCourantCharge(configPV.puissanceChamp || dimensionnementPanneaux.puissanceInstalleeW, tensionSysteme);
-    const limiteCharge = limiteChargeBatterie(state.batterieChoisie, configBatterie.capaciteTotaleAh / Math.max(1, configBatterie.enSerie));
+    const limiteCharge = limiteChargeBatterie(state.batterieChoisie, state.batterie.capaciteAh);
     const verifications: Verification[] = [];
 
     if (tensionSysteme < tensionConseilleeV) {
@@ -131,11 +152,12 @@ export function useResults(state: ProjectState) {
       verifications.push({ id: 'batterie-surcapacite', niveau: 'conseil', titre: 'Choix de batterie à corriger', probleme: `Le ratio de capacité est ${ratioBatterie.toFixed(2)}${ratioBatterie > 1.5 ? ' (au-dessus de 1,5)' : ''}.`, pourquoi: 'La capacité installée est supérieure à la plage de conception conseillée, ce qui augmente le coût et le volume sans bénéfice proportionnel attendu.', solution: 'Comparer une configuration plus proche du ratio 1 à 1,25. Le moteur propose d’abord les batteries de la base qui respectent cette plage.' });
     }
     if (courantChargeA > 0) {
-      const chargePct = configBatterie.capaciteTotaleAh > 0 ? (courantChargeA / (configBatterie.capaciteTotaleAh / Math.max(1, configBatterie.enSerie))) * 100 : null;
-      if (limiteCharge && (courantChargeA < limiteCharge.minA || courantChargeA > limiteCharge.maxA)) {
-        verifications.push({ id: 'courant-charge', niveau: 'conseil', titre: 'Courant de charge à vérifier', probleme: `Le courant de charge calculé est ${courantChargeA.toFixed(1)} A${chargePct === null ? '' : `, soit ${chargePct.toFixed(0)} % de la capacité par branche`}.`, pourquoi: `La limite issue de la ${limiteCharge.source} est ${limiteCharge.minA.toFixed(1)} à ${Number.isFinite(limiteCharge.maxA) ? limiteCharge.maxA.toFixed(1) : '∞'} A.`, solution: 'Choisir une autre batterie compatible ou revoir la puissance PV, après validation de la fiche fabricant.' });
+      const currentPerBranch = courantChargeA / Math.max(1, configBatterie.enParallele);
+      const chargePct = state.batterie.capaciteAh > 0 ? (currentPerBranch / state.batterie.capaciteAh) * 100 : null;
+      if (limiteCharge && (currentPerBranch < limiteCharge.minA || currentPerBranch > limiteCharge.maxA)) {
+        verifications.push({ id: 'courant-charge', niveau: 'conseil', titre: 'Courant de charge à vérifier', probleme: `Le courant de charge calculé est ${courantChargeA.toFixed(1)} A au total, soit ${currentPerBranch.toFixed(1)} A par branche${chargePct === null ? '' : ` (${chargePct.toFixed(0)} % de la capacité)`}.`, pourquoi: `La limite issue de la ${limiteCharge.source} est ${limiteCharge.minA.toFixed(1)} à ${Number.isFinite(limiteCharge.maxA) ? limiteCharge.maxA.toFixed(1) : '∞'} A par batterie/branche.`, solution: 'Choisir une autre batterie compatible ou revoir la puissance PV, après validation de la fiche fabricant.' });
       } else {
-        verifications.push({ id: 'courant-charge-ok', niveau: 'ok', titre: 'Courant de charge vérifié', probleme: `Le courant de charge est ${courantChargeA.toFixed(1)} A${chargePct === null ? '' : ` (${chargePct.toFixed(0)} % par branche)`}.`, pourquoi: limiteCharge ? `Il se situe dans la plage de la ${limiteCharge.source}.` : 'Aucune limite de charge documentée n’est disponible pour la batterie sélectionnée.', solution: 'Conserver ce choix sous réserve de validation par la fiche fabricant.' });
+        verifications.push({ id: 'courant-charge-ok', niveau: 'ok', titre: 'Courant de charge vérifié', probleme: `Le courant de charge est ${courantChargeA.toFixed(1)} A au total, soit ${currentPerBranch.toFixed(1)} A par branche${chargePct === null ? '' : ` (${chargePct.toFixed(0)} % de la capacité)`}.`, pourquoi: limiteCharge ? `Il se situe dans la plage de la ${limiteCharge.source}.` : 'Aucune limite de charge documentée n’est disponible pour la batterie sélectionnée.', solution: 'Conserver ce choix sous réserve de validation par la fiche fabricant.' });
       }
     }
     if (onduleur.puissanceDemarrageConnue && state.onduleurChoisi && state.onduleurChoisi.nominalPowerW < onduleur.puissancePointeW) {
@@ -165,6 +187,8 @@ export function useResults(state: ProjectState) {
       configPV,
       besoinBatterie,
       configBatterie,
+      analyseParcBatterie,
+      optimisationBatterie,
       onduleur,
       regulateur,
       courantIscChampA,

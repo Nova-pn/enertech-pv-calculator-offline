@@ -248,57 +248,51 @@ export function calculerBesoinBatterie(
   };
 }
 
-/**
- * Détermine une configuration série/parallèle de batteries cohérente avec la tension système
- * et la capacité (Ah) nécessaire — sans jamais arrondir "à l'aveugle".
- */
-export function trouverConfigurationBatterie(
+/** Construit un parc explicite sans changer la capacité Ah en série. */
+export function construireConfigurationBatterie(
   batterie: Batterie,
-  capaciteAhRequise: number,
-  tensionSysteme: number
+  enParallele: number,
+  tensionSysteme: number,
 ): ConfigurationBatterie {
-  const raisons: string[] = [];
-  if (batterie.tensionNominale <= 0 || batterie.capaciteAh <= 0 || tensionSysteme <= 0 || capaciteAhRequise <= 0) {
+  const invalide = !Number.isFinite(batterie.tensionNominale) || batterie.tensionNominale <= 0 ||
+    !Number.isFinite(batterie.capaciteAh) || batterie.capaciteAh <= 0 ||
+    !Number.isFinite(tensionSysteme) || tensionSysteme <= 0 ||
+    !Number.isInteger(enParallele) || enParallele <= 0 ||
+    !Number.isFinite(batterie.dodRecommande) || batterie.dodRecommande <= 0 || batterie.dodRecommande > 1 ||
+    !Number.isFinite(batterie.rendement) || batterie.rendement <= 0 || batterie.rendement > 1;
+  if (invalide) {
+    return { enSerie: 0, enParallele: 0, totalBatteries: 0, capaciteTotaleAh: 0, tensionTotale: 0, energieNominaleWh: 0, energieUtilisableWh: 0, compatible: false, raisons: ['Données de batterie ou nombre de branches invalides ou incomplets.'] };
+  }
+
+  const seriesExact = tensionSysteme / batterie.tensionNominale;
+  const enSerie = Math.round(seriesExact);
+  const tensionTotale = enSerie * batterie.tensionNominale;
+  if (enSerie < 1 || Math.abs(tensionTotale - tensionSysteme) > 0.01) {
     return {
-      enSerie: 0,
-      enParallele: 0,
-      totalBatteries: 0,
-      capaciteTotaleAh: 0,
-      tensionTotale: 0,
-      energieNominaleWh: 0,
-      energieUtilisableWh: 0,
-      compatible: false,
-      raisons: ['Données de batterie invalides ou incomplètes.'],
+      enSerie: 0, enParallele, totalBatteries: 0, capaciteTotaleAh: 0,
+      tensionTotale, energieNominaleWh: 0, energieUtilisableWh: 0, compatible: false,
+      raisons: [`La tension nominale de ${batterie.tensionNominale} V ne permet pas d'obtenir exactement ${tensionSysteme} V avec un nombre entier de batteries en série.`],
     };
   }
 
-  const enSerieExact = tensionSysteme / batterie.tensionNominale;
-  const enSerie = Math.round(enSerieExact);
-  const tensionTotale = enSerie * batterie.tensionNominale;
-
-  if (Math.abs(tensionTotale - tensionSysteme) > 0.01) {
-    raisons.push(
-      `${enSerie} batterie(s) de ${batterie.tensionNominale} V en série donnent ${tensionTotale} V, ce qui ne correspond pas à la tension système de ${tensionSysteme} V.`
-    );
-  }
-
-  const enParallele = Math.ceil(capaciteAhRequise / batterie.capaciteAh);
   const totalBatteries = enSerie * enParallele;
   const capaciteTotaleAh = enParallele * batterie.capaciteAh;
-  const energieNominaleWh = capaciteTotaleAh * tensionTotale;
+  const energieNominaleWh = capaciteTotaleAh * tensionSysteme;
   const energieUtilisableWh = energieNominaleWh * batterie.dodRecommande * batterie.rendement;
+  return { enSerie, enParallele, totalBatteries, capaciteTotaleAh, tensionTotale, energieNominaleWh, energieUtilisableWh, compatible: true, raisons: [] };
+}
 
-  return {
-    enSerie,
-    enParallele,
-    totalBatteries,
-    capaciteTotaleAh,
-    tensionTotale,
-    energieNominaleWh,
-    energieUtilisableWh,
-    compatible: raisons.length === 0,
-    raisons,
-  };
+/** Configuration minimale qui couvre le besoin lorsque la batterie est compatible. */
+export function trouverConfigurationBatterie(
+  batterie: Batterie,
+  capaciteAhRequise: number,
+  tensionSysteme: number,
+): ConfigurationBatterie {
+  if (!Number.isFinite(capaciteAhRequise) || capaciteAhRequise <= 0 || batterie.capaciteAh <= 0) {
+    return construireConfigurationBatterie(batterie, 0, tensionSysteme);
+  }
+  const branches = Math.ceil(capaciteAhRequise / batterie.capaciteAh);
+  return construireConfigurationBatterie(batterie, branches, tensionSysteme);
 }
 
 // ---------------------------------------------------------------------------

@@ -41,6 +41,8 @@ export interface BatteryCatalogItem {
   nominalCapacityAh: number | null;
   nominalEnergyKWh: number | null;
   usableEnergyKWh?: number | null;
+  /** Prix catalogue facultatif, à renseigner uniquement lorsqu'une source commerciale le fournit. */
+  unitPrice?: number | null;
   maxDoD: number | null; // en %, seulement si explicitement qualifié comme maximum
   recommendedDoD?: number | null;
   chargeCurrentA?: number | null;
