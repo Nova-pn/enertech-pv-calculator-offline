@@ -3,6 +3,9 @@ name: Build installable packages
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
+      - master
     tags:
       - 'v*'
 
@@ -10,8 +13,59 @@ permissions:
   contents: write
 
 jobs:
+  prepare:
+    name: Prepare release
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      version: ${{ steps.release.outputs.version }}
+      should_build: ${{ steps.release.outputs.should_build }}
+      should_publish: ${{ steps.release.outputs.should_publish }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Determine release tag
+        id: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            SHOULD_BUILD="true"
+            SHOULD_PUBLISH="true"
+          else
+            PKG_VERSION="$(node -p "require('./package.json').version")"
+            TAG="v${PKG_VERSION#v}"
+            if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+              SHOULD_BUILD="true"
+              SHOULD_PUBLISH="true"
+            elif gh release view "$TAG" >/dev/null 2>&1; then
+              echo "Release $TAG already exists — skipping automatic rebuild."
+              SHOULD_BUILD="false"
+              SHOULD_PUBLISH="false"
+            else
+              SHOULD_BUILD="true"
+              SHOULD_PUBLISH="true"
+            fi
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+          echo "should_build=$SHOULD_BUILD" >> "$GITHUB_OUTPUT"
+          echo "should_publish=$SHOULD_PUBLISH" >> "$GITHUB_OUTPUT"
+      - name: Ensure GitHub Release exists
+        if: steps.release.outputs.should_publish == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.release.outputs.tag }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "EnerTech PV Calculator $TAG" --generate-notes
+
   desktop:
     name: Desktop ${{ matrix.os }}
+    needs: prepare
+    if: needs.prepare.outputs.should_build == 'true'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -33,15 +87,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Install dependencies
-        run: npm ci
-      - name: Sync version from tag
-        if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+      - name: Sync version from release tag
+        shell: bash
+        run: npm version "${{ needs.prepare.outputs.version }}" --no-git-tag-version --allow-same-version
       - name: Build desktop package
         run: npm run desktop:${{ matrix.target }}
       - name: Upload desktop installer artifact
@@ -51,16 +107,16 @@ jobs:
           path: release/*
           if-no-files-found: error
       - name: Publish Windows installer to GitHub Release
-        if: matrix.target == 'windows' && startsWith(github.ref, 'refs/tags/v')
+        if: matrix.target == 'windows' && needs.prepare.outputs.should_publish == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "EnerTech PV Calculator $GITHUB_REF_NAME" --generate-notes || true
-          gh release upload "$GITHUB_REF_NAME" release/*.exe --clobber
+        run: gh release upload "${{ needs.prepare.outputs.tag }}" release/*.exe --clobber
 
   android:
     name: Android APK
+    needs: prepare
+    if: needs.prepare.outputs.should_build == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -69,7 +125,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -80,13 +135,16 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       - name: Install dependencies
-        run: npm ci
-      - name: Sync version from tag
-        if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
-          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+      - name: Sync version from release tag
+        shell: bash
+        run: npm version "${{ needs.prepare.outputs.version }}" --no-git-tag-version --allow-same-version
       - name: Build web assets
         run: npm run build
       - name: Sync Capacitor Android project
@@ -103,10 +161,8 @@ jobs:
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
       - name: Publish Android APK to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: needs.prepare.outputs.should_publish == 'true'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "EnerTech PV Calculator $GITHUB_REF_NAME" --generate-notes || true
-          gh release upload "$GITHUB_REF_NAME" android/app/build/outputs/apk/debug/*.apk --clobber
+        run: gh release upload "${{ needs.prepare.outputs.tag }}" android/app/build/outputs/apk/debug/*.apk --clobber
