@@ -30,6 +30,7 @@ export default defineConfig({
       },
       workbox: {
         cleanupOutdatedCaches: true,
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,woff2}'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api/],
@@ -39,6 +40,7 @@ export default defineConfig({
   ],
   server: {
     host: '0.0.0.0',
+    port: 3000,
     allowedHosts: true,
   },
 })
