@@ -19,12 +19,12 @@ jobs:
     outputs:
       tag: ${{ steps.release.outputs.tag }}
       version: ${{ steps.release.outputs.version }}
-      should_build: ${{ steps.release.outputs.should_build }}
-      should_publish: ${{ steps.release.outputs.should_publish }}
+      need_windows: ${{ steps.release.outputs.need_windows }}
+      need_android: ${{ steps.release.outputs.need_android }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Determine release tag
+      - name: Determine release tag and missing assets
         id: release
         shell: bash
         env:
@@ -32,54 +32,39 @@ jobs:
         run: |
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             TAG="${GITHUB_REF_NAME}"
-            SHOULD_BUILD="true"
-            SHOULD_PUBLISH="true"
+            NEED_WINDOWS="true"
+            NEED_ANDROID="true"
           else
             PKG_VERSION="$(node -p "require('./package.json').version")"
             TAG="v${PKG_VERSION#v}"
             if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-              SHOULD_BUILD="true"
-              SHOULD_PUBLISH="true"
-            elif gh release view "$TAG" >/dev/null 2>&1; then
-              echo "Release $TAG already exists — skipping automatic rebuild."
-              SHOULD_BUILD="false"
-              SHOULD_PUBLISH="false"
+              NEED_WINDOWS="true"
+              NEED_ANDROID="true"
             else
-              SHOULD_BUILD="true"
-              SHOULD_PUBLISH="true"
+              ASSETS="$(gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null || true)"
+              if echo "$ASSETS" | grep -qi '\.exe$'; then
+                NEED_WINDOWS="false"
+              else
+                NEED_WINDOWS="true"
+              fi
+              if echo "$ASSETS" | grep -qi '\.apk$'; then
+                NEED_ANDROID="false"
+              else
+                NEED_ANDROID="true"
+              fi
             fi
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
-          echo "should_build=$SHOULD_BUILD" >> "$GITHUB_OUTPUT"
-          echo "should_publish=$SHOULD_PUBLISH" >> "$GITHUB_OUTPUT"
-      - name: Ensure GitHub Release exists
-        if: steps.release.outputs.should_publish == 'true'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG="${{ steps.release.outputs.tag }}"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "EnerTech PV Calculator $TAG" --generate-notes
+          echo "need_windows=$NEED_WINDOWS" >> "$GITHUB_OUTPUT"
+          echo "need_android=$NEED_ANDROID" >> "$GITHUB_OUTPUT"
+          echo "TAG=$TAG NEED_WINDOWS=$NEED_WINDOWS NEED_ANDROID=$NEED_ANDROID"
 
-  desktop:
-    name: Desktop ${{ matrix.os }}
+  windows:
+    name: Windows EXE
     needs: prepare
-    if: needs.prepare.outputs.should_build == 'true'
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            target: linux
-            artifact: linux-installers
-          - os: windows-latest
-            target: windows
-            artifact: windows-installer
-          - os: macos-latest
-            target: mac
-            artifact: macos-installers
+    if: needs.prepare.outputs.need_windows == 'true'
+    runs-on: windows-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -93,30 +78,24 @@ jobs:
           if [ -f package-lock.json ]; then
             npm ci
           else
-            npm install
+            npm install --no-audit --no-fund
           fi
       - name: Sync version from release tag
         shell: bash
         run: npm version "${{ needs.prepare.outputs.version }}" --no-git-tag-version --allow-same-version
-      - name: Build desktop package
-        run: npm run desktop:${{ matrix.target }}
-      - name: Upload desktop installer artifact
+      - name: Build Windows installer
+        run: npm run desktop:windows
+      - name: Upload Windows installer artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact }}
-          path: release/*
+          name: windows-installer
+          path: release/*.exe
           if-no-files-found: error
-      - name: Publish Windows installer to GitHub Release
-        if: matrix.target == 'windows' && needs.prepare.outputs.should_publish == 'true'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ needs.prepare.outputs.tag }}" release/*.exe --clobber
 
   android:
     name: Android APK
     needs: prepare
-    if: needs.prepare.outputs.should_build == 'true'
+    if: needs.prepare.outputs.need_android == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -130,17 +109,24 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - name: Install Android SDK 36 components
+        shell: bash
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$SDK_ROOT" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          fi
+          echo "Using sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
       - name: Install dependencies
         shell: bash
         run: |
           if [ -f package-lock.json ]; then
             npm ci
           else
-            npm install
+            npm install --no-audit --no-fund
           fi
       - name: Sync version from release tag
         shell: bash
@@ -153,16 +139,42 @@ jobs:
         run: chmod +x android/gradlew
       - name: Build debug APK
         working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: android-apk-debug
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-      - name: Publish Android APK to GitHub Release
-        if: needs.prepare.outputs.should_publish == 'true'
+
+  publish:
+    name: Publish GitHub Release assets
+    needs: [prepare, windows, android]
+    if: always() && (needs.windows.result == 'success' || needs.android.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Windows installer
+        if: needs.windows.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-installer
+          path: release-assets/windows
+      - name: Download Android APK
+        if: needs.android.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apk-debug
+          path: release-assets/android
+      - name: Create or update GitHub Release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ needs.prepare.outputs.tag }}" android/app/build/outputs/apk/debug/*.apk --clobber
+        run: |
+          TAG="${{ needs.prepare.outputs.tag }}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "EnerTech PV Calculator $TAG" --generate-notes
+          shopt -s nullglob
+          FILES=(release-assets/windows/*.exe release-assets/android/*.apk)
+          echo "Uploading assets: ${FILES[*]}"
+          if [ ${#FILES[@]} -gt 0 ]; then
+            gh release upload "$TAG" "${FILES[@]}" --clobber
+          fi

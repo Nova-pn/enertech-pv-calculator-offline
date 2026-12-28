@@ -1,0 +1,16 @@
+{
+  "version": "1.0.3",
+  "build": 3,
+  "releaseDate": "2026-12-28T00:00:00Z",
+  "releaseNotes": [
+    "Propositions de batteries proches du besoin réel (déficit ou surplus sans surdimensionnement).",
+    "Génération Android APK et mise à jour automatique Windows via GitHub Releases.",
+    "Sauvegarde automatique toutes les 5 minutes avec notification.",
+    "Bouton Nouveau dimensionnement et navigation entre Session 01 et Session 02."
+  ],
+  "windows": {
+    "url": "https://github.com/Nova-pn/enertech-pv-calculator-offline/releases/download/v1.0.3/EnerTech.PV.Calculator-1.0.3-windows-installer-x64.exe",
+    "sha256": "",
+    "size": 0
+  }
+}
