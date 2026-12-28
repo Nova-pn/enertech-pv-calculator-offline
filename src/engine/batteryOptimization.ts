@@ -181,7 +181,7 @@ export function analyserConfigurationsBatterie(input: BatteryOptimizationInput):
 
     const lower = Math.floor(capaciteRequiseAh / candidate.batterie.capaciteAh);
     const upper = Math.ceil(capaciteRequiseAh / candidate.batterie.capaciteAh);
-    const branches = [...new Set([1, Math.max(1, lower), Math.max(1, upper), Math.max(1, upper + 1), ...(candidate.id === (chosenItem?.id ?? 'custom') && input.branchesManuelles ? [input.branchesManuelles] : [])])]
+    const branches = [...new Set([Math.max(1, lower), Math.max(1, upper), Math.max(1, upper + 1), ...(candidate.id === (chosenItem?.id ?? 'custom') && input.branchesManuelles ? [input.branchesManuelles] : [])])]
       .filter((count) => count <= MAX_PARALLEL_BRANCHES_TO_COMPARE)
       .sort((a, b) => a - b);
 
@@ -277,5 +277,215 @@ export function analyserConfigurationsBatterie(input: BatteryOptimizationInput):
     recommandee: covered[0] ?? null,
     contraintesBloquantes: blocking,
     prixDisponible: hasPrices,
+  };
+}
+
+export const STANDARD_BATTERY_CAPACITIES_AH = [
+  50, 65, 75, 80, 90, 100, 110, 120, 130, 140, 150,
+  165, 180, 200, 220, 230, 240, 250, 260, 280, 300,
+  314, 330, 350, 400, 450, 500,
+];
+
+export interface BatteryProposal {
+  id: string;
+  label: string;
+  isCatalog: boolean;
+  articleCatalogue: BatteryCatalogItem | null;
+  batterie: Batterie;
+  configuration: ConfigurationBatterie;
+  capaciteRequiseAh: number;
+  ecartAh: number;
+  ecartPourcent: number;
+  deficitAh: number;
+  surplusAh: number;
+}
+
+export interface CloseBatteryProposals {
+  tensionCompatible: boolean;
+  configurationsChoisies: BatteryProposal[];
+  alternativesProches: BatteryProposal[];
+}
+
+export function proposerOptionsBatterieProches(input: {
+  batterie: Batterie;
+  articleCatalogueChoisi: BatteryCatalogItem | null;
+  catalogue: BatteryCatalogItem[];
+  capaciteRequiseAh: number;
+  tensionSystemeV: number;
+  maxAlternatives?: number;
+}): CloseBatteryProposals {
+  const { batterie, articleCatalogueChoisi, catalogue, capaciteRequiseAh, tensionSystemeV, maxAlternatives = 6 } = input;
+  if (!(capaciteRequiseAh > 0) || !Number.isFinite(capaciteRequiseAh) || !(tensionSystemeV > 0) || !Number.isFinite(tensionSystemeV)) {
+    return { tensionCompatible: false, configurationsChoisies: [], alternativesProches: [] };
+  }
+
+  const buildProposal = (
+    id: string,
+    label: string,
+    candidate: Batterie,
+    parallel: number,
+    item: BatteryCatalogItem | null,
+  ): BatteryProposal | null => {
+    const configuration = construireConfigurationBatterie(candidate, parallel, tensionSystemeV);
+    if (!configuration.compatible) return null;
+    const ecartAh = configuration.capaciteTotaleAh - capaciteRequiseAh;
+    const ecartPourcent = (ecartAh / capaciteRequiseAh) * 100;
+    return {
+      id,
+      label,
+      isCatalog: item !== null,
+      articleCatalogue: item,
+      batterie: candidate,
+      configuration,
+      capaciteRequiseAh,
+      ecartAh,
+      ecartPourcent,
+      deficitAh: Math.max(0, -ecartAh),
+      surplusAh: Math.max(0, ecartAh),
+    };
+  };
+
+  // 1. Closest configurations (lower / upper parallel branches) for the battery chosen by the user.
+  const chosenValid = Number.isFinite(batterie.tensionNominale) && batterie.tensionNominale > 0 &&
+    Number.isFinite(batterie.capaciteAh) && batterie.capaciteAh > 0;
+  const chosenSeries = chosenValid ? Math.round(tensionSystemeV / batterie.tensionNominale) : 0;
+  const tensionCompatible = chosenSeries >= 1 && Math.abs(chosenSeries * batterie.tensionNominale - tensionSystemeV) <= 0.01;
+
+  const configurationsChoisies: BatteryProposal[] = [];
+  const chosenId = articleCatalogueChoisi?.id ?? 'custom';
+  const chosenLabel = articleCatalogueChoisi
+    ? `${articleCatalogueChoisi.manufacturer} ${articleCatalogueChoisi.model}`
+    : `${batterie.technologie} ${batterie.tensionNominale} V / ${batterie.capaciteAh} Ah`;
+
+  if (tensionCompatible) {
+    const lower = Math.max(1, Math.floor(capaciteRequiseAh / batterie.capaciteAh));
+    const upper = Math.max(1, Math.ceil(capaciteRequiseAh / batterie.capaciteAh));
+    const branches = [...new Set([lower, upper])].filter((n) => n <= MAX_PARALLEL_BRANCHES_TO_COMPARE).sort((a, b) => a - b);
+    for (const parallel of branches) {
+      const proposal = buildProposal(`${chosenId}:${parallel}`, chosenLabel, batterie, parallel, articleCatalogueChoisi);
+      if (proposal) configurationsChoisies.push(proposal);
+    }
+  }
+
+  // 2. Alternative batteries close to the required capacity (catalog models + standard market capacities).
+  const rawAlternatives: BatteryProposal[] = [];
+  const seenKeys = new Set<string>();
+  const keyOf = (p: BatteryProposal) =>
+    `${p.batterie.tensionNominale}|${p.batterie.capaciteAh}|${p.configuration.enSerie}|${p.configuration.enParallele}`;
+
+  for (const cfg of configurationsChoisies) {
+    seenKeys.add(keyOf(cfg));
+  }
+
+  // Real catalog items matching the selected technology (prioritized over generic standards).
+  for (const item of catalogue) {
+    if (articleCatalogueChoisi && item.id === articleCatalogueChoisi.id) continue;
+    if (mapBatteryTechnology(item.technology) !== batterie.technologie) continue;
+    if (!(item.nominalVoltage && item.nominalVoltage > 0 && item.nominalCapacityAh && item.nominalCapacityAh > 0)) continue;
+    const series = Math.round(tensionSystemeV / item.nominalVoltage);
+    if (series < 1 || Math.abs(series * item.nominalVoltage - tensionSystemeV) > 0.01) continue;
+
+    const candidate: Batterie = {
+      tensionNominale: item.nominalVoltage,
+      capaciteAh: item.nominalCapacityAh,
+      technologie: mapBatteryTechnology(item.technology),
+      dodRecommande: item.recommendedDoD !== null && item.recommendedDoD !== undefined
+        ? item.recommendedDoD / 100
+        : batterie.dodRecommande,
+      rendement: batterie.rendement,
+    };
+    const lower = Math.max(1, Math.floor(capaciteRequiseAh / item.nominalCapacityAh));
+    const upper = Math.max(1, Math.ceil(capaciteRequiseAh / item.nominalCapacityAh));
+    const branches = [...new Set([lower, upper])].filter((n) => n <= MAX_PARALLEL_BRANCHES_TO_COMPARE);
+    for (const parallel of branches) {
+      const proposal = buildProposal(
+        `${item.id}:${parallel}`,
+        `${item.manufacturer} ${item.model}`,
+        candidate,
+        parallel,
+        item,
+      );
+      if (proposal) rawAlternatives.push(proposal);
+    }
+  }
+
+  // Standard capacities for the user's chosen voltage (or compatible standard voltages if chosen voltage is incompatible).
+  const candidateVoltages = tensionCompatible
+    ? [batterie.tensionNominale]
+    : [12, 24, 48].filter((v) => {
+        const s = Math.round(tensionSystemeV / v);
+        return s >= 1 && Math.abs(s * v - tensionSystemeV) <= 0.01;
+      });
+
+  for (const voltage of candidateVoltages) {
+    for (const capacityAh of STANDARD_BATTERY_CAPACITIES_AH) {
+      const candidate: Batterie = {
+        ...batterie,
+        tensionNominale: voltage,
+        capaciteAh: capacityAh,
+      };
+      const lower = Math.max(1, Math.floor(capaciteRequiseAh / capacityAh));
+      const upper = Math.max(1, Math.ceil(capaciteRequiseAh / capacityAh));
+      const branches = [...new Set([lower, upper])].filter((n) => n <= MAX_PARALLEL_BRANCHES_TO_COMPARE);
+      for (const parallel of branches) {
+        const proposal = buildProposal(
+          `std-${voltage}-${capacityAh}:${parallel}`,
+          `${batterie.technologie} ${voltage} V / ${capacityAh} Ah`,
+          candidate,
+          parallel,
+          null,
+        );
+        if (proposal) rawAlternatives.push(proposal);
+      }
+    }
+  }
+
+  // Keep only genuinely close options (no extreme deficits like -85% and no huge oversizing).
+  const close = rawAlternatives.filter((p) => {
+    const pct = p.ecartPourcent;
+    return pct >= -20 && pct <= 40;
+  });
+
+  // Sort by proximity to the real need, preferring catalog items, fewer parallel branches, and fewer units on ties.
+  close.sort((a, b) =>
+    Math.abs(a.ecartAh) - Math.abs(b.ecartAh) ||
+    Number(b.isCatalog) - Number(a.isCatalog) ||
+    a.configuration.enParallele - b.configuration.enParallele ||
+    a.configuration.totalBatteries - b.configuration.totalBatteries,
+  );
+
+  // Deduplicate by electrical configuration (same voltage, capacity, series, parallel).
+  const deduped: BatteryProposal[] = [];
+  for (const option of close) {
+    const key = keyOf(option);
+    if (seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    deduped.push(option);
+  }
+
+  // Return a balanced shortlist: closest deficit options + closest surplus/exact options.
+  const deficits = deduped.filter((p) => p.deficitAh > 0).slice(0, 2);
+  const surplus = deduped.filter((p) => p.deficitAh === 0).slice(0, Math.max(0, maxAlternatives - deficits.length));
+  const combined = [...deficits, ...surplus];
+  if (combined.length < maxAlternatives) {
+    const usedIds = new Set(combined.map((p) => p.id));
+    for (const option of deduped) {
+      if (combined.length >= maxAlternatives) break;
+      if (!usedIds.has(option.id)) {
+        combined.push(option);
+        usedIds.add(option.id);
+      }
+    }
+  }
+
+  combined.sort((a, b) =>
+    Math.abs(a.ecartAh) - Math.abs(b.ecartAh) ||
+    a.configuration.totalBatteries - b.configuration.totalBatteries,
+  );
+
+  return {
+    tensionCompatible,
+    configurationsChoisies,
+    alternativesProches: combined,
   };
 }

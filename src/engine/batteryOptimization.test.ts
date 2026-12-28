@@ -8,6 +8,7 @@ import {
   canApplyBatteryConfiguration,
   classifyBatterySizing,
   DEFAULT_BATTERY_DECISION_THRESHOLDS,
+  proposerOptionsBatterieProches,
   type BatteryOptimizationInput,
 } from './batteryOptimization';
 
@@ -170,5 +171,64 @@ describe('analyse du parc batteries', () => {
     expect(buildBatteryReportWarning(deficit, true, [], false)).toContain('Déficit non accepté par l’utilisateur');
     expect(buildBatteryReportWarning(deficit, true, [], true)).toContain('accepté explicitement');
     expect(buildBatteryReportWarning(undefined, false, ['Tension incompatible'], false)).toContain('Tension incompatible');
+  });
+
+  it('propose 2S×1P (déficit 11 Ah) vs 2S×2P (surplus 189 Ah) et des alternatives 220/230 Ah pour 211 Ah sous 24 V', () => {
+    const result = proposerOptionsBatterieProches({
+      batterie: battery,
+      articleCatalogueChoisi: null,
+      catalogue: [
+        catalogBattery({ id: 'agm-230', model: 'AGM 230', nominalVoltage: 12, nominalCapacityAh: 230 }),
+        catalogBattery({ id: 'agm-50', model: 'AGM 50', nominalVoltage: 12, nominalCapacityAh: 50 }),
+      ],
+      capaciteRequiseAh: 211,
+      tensionSystemeV: 24,
+    });
+    expect(result.tensionCompatible).toBe(true);
+    expect(result.configurationsChoisies).toHaveLength(2);
+    expect(result.configurationsChoisies[0].configuration.enSerie).toBe(2);
+    expect(result.configurationsChoisies[0].configuration.enParallele).toBe(1);
+    expect(result.configurationsChoisies[0].deficitAh).toBeCloseTo(11, 5);
+    expect(result.configurationsChoisies[1].configuration.enParallele).toBe(2);
+    expect(result.configurationsChoisies[1].surplusAh).toBeCloseTo(189, 5);
+
+    const caps = result.alternativesProches.map((a) => a.configuration.capaciteTotaleAh);
+    expect(caps).toContain(220);
+    expect(caps).toContain(230);
+    expect(result.alternativesProches.every((a) => a.ecartPourcent >= -20 && a.ecartPourcent <= 40)).toBe(true);
+    const agm230 = result.alternativesProches.find((a) => a.batterie.capaciteAh === 230 && a.configuration.enParallele === 1);
+    expect(agm230?.isCatalog).toBe(true);
+    expect(agm230?.surplusAh).toBeCloseTo(19, 5);
+  });
+
+  it('écarte les déficits excessifs de type 1 batterie sur un besoin de 671,5 Ah en 48 V', () => {
+    const lithium48: Batterie = { tensionNominale: 48, capaciteAh: 100, technologie: 'Lithium', dodRecommande: 0.8, rendement: 0.95 };
+    const result = proposerOptionsBatterieProches({
+      batterie: lithium48,
+      articleCatalogueChoisi: null,
+      catalogue: [
+        catalogBattery({ id: 'li-50', model: 'US2000C', technology: 'LiFePO4', nominalVoltage: 48, nominalCapacityAh: 50 }),
+        catalogBattery({ id: 'li-74', model: 'US3000C', technology: 'LiFePO4', nominalVoltage: 48, nominalCapacityAh: 74 }),
+        catalogBattery({ id: 'li-130', model: 'Li 130', technology: 'LiFePO4', nominalVoltage: 48, nominalCapacityAh: 130 }),
+        catalogBattery({ id: 'li-222', model: 'Li 222', technology: 'LiFePO4', nominalVoltage: 48, nominalCapacityAh: 222 }),
+      ],
+      capaciteRequiseAh: 671.5,
+      tensionSystemeV: 48,
+    });
+    expect(result.configurationsChoisies.map((c) => c.configuration.enParallele)).toEqual([6, 7]);
+    expect(result.alternativesProches.every((a) => a.ecartPourcent >= -20 && a.ecartPourcent <= 40)).toBe(true);
+    expect(result.alternativesProches.some((a) => a.configuration.capaciteTotaleAh === 666)).toBe(true);
+  });
+
+  it('signale une tension incompatible sans bloquer les alternatives compatibles', () => {
+    const result = proposerOptionsBatterieProches({
+      batterie: battery,
+      articleCatalogueChoisi: null,
+      catalogue: [],
+      capaciteRequiseAh: 211,
+      tensionSystemeV: 25,
+    });
+    expect(result.tensionCompatible).toBe(false);
+    expect(result.configurationsChoisies).toHaveLength(0);
   });
 });
