@@ -85,12 +85,16 @@ jobs:
         run: npm version "${{ needs.prepare.outputs.version }}" --no-git-tag-version --allow-same-version
       - name: Build Windows installer
         run: npm run desktop:windows
-      - name: Upload Windows installer artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: windows-installer
-          path: release/*.exe
-          if-no-files-found: error
+      - name: Publish Windows installer to GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ needs.prepare.outputs.tag }}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "EnerTech PV Calculator $TAG" --generate-notes || true
+          fi
+          gh release upload "$TAG" release/*.exe --clobber
 
   android:
     name: Android APK
@@ -140,41 +144,13 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon --stacktrace
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: android-apk-debug
-          path: android/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-
-  publish:
-    name: Publish GitHub Release assets
-    needs: [prepare, windows, android]
-    if: always() && (needs.windows.result == 'success' || needs.android.result == 'success')
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download Windows installer
-        if: needs.windows.result == 'success'
-        uses: actions/download-artifact@v4
-        with:
-          name: windows-installer
-          path: release-assets/windows
-      - name: Download Android APK
-        if: needs.android.result == 'success'
-        uses: actions/download-artifact@v4
-        with:
-          name: android-apk-debug
-          path: release-assets/android
-      - name: Create or update GitHub Release
+      - name: Publish Android APK to GitHub Release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ needs.prepare.outputs.tag }}"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "EnerTech PV Calculator $TAG" --generate-notes
-          shopt -s nullglob
-          FILES=(release-assets/windows/*.exe release-assets/android/*.apk)
-          echo "Uploading assets: ${FILES[*]}"
-          if [ ${#FILES[@]} -gt 0 ]; then
-            gh release upload "$TAG" "${FILES[@]}" --clobber
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "EnerTech PV Calculator $TAG" --generate-notes || true
           fi
+          gh release upload "$TAG" android/app/build/outputs/apk/debug/*.apk --clobber
