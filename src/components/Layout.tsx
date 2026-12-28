@@ -8,10 +8,11 @@ import PwaStatus from './PwaStatus';
 export default function Layout() {
   const location = useLocation();
   const { language, setLanguage, t } = useI18n();
-  const { state } = useProject();
+  const { state, autosaveNotice, dismissAutosaveNotice } = useProject();
   const [menuOpen, setMenuOpen] = useState(false);
   const [expertMode, setExpertMode] = useState(() => localStorage.getItem('enertech-ui-mode') === 'expert');
   const menuRef = useRef<HTMLDetailsElement>(null);
+  const dansSessionPompe = location.pathname.startsWith('/dimensionnement/pompes');
   const dansLeWizard = location.pathname.startsWith('/dimensionnement') || location.pathname === '/resultats';
   useEffect(() => {
     if (!menuOpen) return;
@@ -76,27 +77,58 @@ export default function Layout() {
       </header>
 
       {dansLeWizard ? (
-        <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 grid grid-cols-1 md:grid-cols-[210px_1fr] gap-6 md:gap-10">
-          <aside className="md:sticky md:top-8 md:self-start">
-            <ol className="flex md:flex-col gap-1 overflow-x-auto md:overflow-visible pb-2 md:pb-0">
-              {translatedSteps.map((s) => (
-                <li key={s.to} className="shrink-0">
-                  <NavLink
-                    to={s.to}
-                    className={({ isActive }) =>
-                      `flex items-start min-w-0 gap-2.5 px-3 py-2 rounded-md text-sm font-body whitespace-normal break-words border-l-2 md:border-l-4 transition-colors ${
-                        isActive
-                          ? 'border-sun bg-forest-100 text-forest-950 font-medium'
-                          : 'border-transparent text-ink/70 hover:bg-forest-100/60'
-                      }`
-                    }
-                  >
-                    <span className="font-mono-num text-xs text-forest-700">{s.num}</span>
-                    <span className="min-w-0">{s.label}</span>
-                  </NavLink>
-                </li>
-              ))}
-            </ol>
+        <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 grid grid-cols-1 md:grid-cols-[225px_1fr] gap-6 md:gap-10">
+          <aside className="md:sticky md:top-8 md:self-start space-y-4">
+            <div className="rounded-lg border border-forest-200 bg-white p-1.5 grid grid-cols-2 md:grid-cols-1 gap-1" role="navigation" aria-label="Changer de session">
+              <NavLink
+                to="/dimensionnement/projet"
+                className={`rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                  !dansSessionPompe ? 'bg-forest-900 text-white' : 'text-forest-900 hover:bg-forest-100'
+                }`}
+              >
+                <span className="block font-mono-num text-[10px] opacity-80">SESSION 01</span>
+                <span>Champ PV</span>
+              </NavLink>
+              <NavLink
+                to="/dimensionnement/pompes"
+                className={`rounded-md px-3 py-2 text-xs font-medium transition-colors ${
+                  dansSessionPompe ? 'bg-forest-900 text-white' : 'text-forest-900 hover:bg-forest-100'
+                }`}
+              >
+                <span className="block font-mono-num text-[10px] opacity-80">SESSION 02</span>
+                <span>Pompes solaires</span>
+              </NavLink>
+            </div>
+
+            {!dansSessionPompe ? (
+              <ol className="flex md:flex-col gap-1 overflow-x-auto md:overflow-visible pb-2 md:pb-0">
+                {translatedSteps.map((s) => (
+                  <li key={s.to} className="shrink-0">
+                    <NavLink
+                      to={s.to}
+                      className={({ isActive }) =>
+                        `flex items-start min-w-0 gap-2.5 px-3 py-2 rounded-md text-sm font-body whitespace-normal break-words border-l-2 md:border-l-4 transition-colors ${
+                          isActive
+                            ? 'border-sun bg-forest-100 text-forest-950 font-medium'
+                            : 'border-transparent text-ink/70 hover:bg-forest-100/60'
+                        }`
+                      }
+                    >
+                      <span className="font-mono-num text-xs text-forest-700">{s.num}</span>
+                      <span className="min-w-0">{s.label}</span>
+                    </NavLink>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <div className="hidden md:block rounded-lg border border-forest-200 bg-forest-100/40 p-3 text-xs text-ink/70 space-y-2">
+                <p className="font-semibold text-forest-950">Pompes solaires</p>
+                <p>Vos données de la Session 01 (PV) restent conservées lorsque vous changez de session.</p>
+                <NavLink to="/dimensionnement/projet" className="inline-block font-medium text-forest-800 underline hover:text-forest-950">
+                  Revenir à la Session 01
+                </NavLink>
+              </div>
+            )}
           </aside>
 
           <main className="min-w-0">
@@ -112,6 +144,20 @@ export default function Layout() {
       <footer className="border-t border-forest-200 py-6 text-center text-xs text-ink/50 font-body">
         {t('footer')}
       </footer>
+      {autosaveNotice && (
+        <div role="status" aria-live="polite" className="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-lg border border-forest-300 bg-forest-950 px-4 py-3 text-sm text-white shadow-lg">
+          <span className="inline-block h-2 w-2 rounded-full bg-sun" aria-hidden="true" />
+          <span>{autosaveNotice}</span>
+          <button
+            type="button"
+            onClick={dismissAutosaveNotice}
+            aria-label="Fermer la notification"
+            className="ml-1 text-forest-200 hover:text-white"
+          >
+            ×
+          </button>
+        </div>
+      )}
       <PwaStatus />
     </div>
   );

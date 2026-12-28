@@ -16,7 +16,7 @@ const defaults: ParametresPompeSolaire = {
 };
 
 export default function StepPump() {
-  const { state, updatePompe } = useProject();
+  const { state, updatePompe, resetPompe, markSaved, activeProjectId } = useProject();
   const params = state.pompe ?? defaults;
   const [projectName, setProjectName] = useState(state.info.nomProjet || 'Dimensionnement pompe');
   const [message, setMessage] = useState('');
@@ -24,9 +24,16 @@ export default function StepPump() {
   const update = (patch: Partial<ParametresPompeSolaire>) => updatePompe(patch);
 
   const save = async () => {
-    const saved = await saveProject(projectName || 'Dimensionnement pompe', { ...state, pompe: params });
+    const saved = await saveProject(projectName || 'Dimensionnement pompe', { ...state, pompe: params }, undefined, activeProjectId);
+    markSaved(saved.id);
     setProjectName(saved.name);
     setMessage(`Projet « ${saved.name} » sauvegardé dans Mes projets.`);
+  };
+
+  const handleNewPumpSizing = () => {
+    resetPompe();
+    setProjectName('Dimensionnement pompe');
+    setMessage('Nouveau dimensionnement de pompe prêt.');
   };
 
   return (
@@ -72,8 +79,9 @@ export default function StepPump() {
 
       <div className="flex flex-wrap gap-3 items-center">
         <button type="button" onClick={() => void save()} className="bg-sun hover:bg-sun-dark text-forest-950 font-semibold text-sm px-5 py-3 rounded-md">Sauvegarder ce projet</button>
+        <button type="button" onClick={handleNewPumpSizing} className="border border-forest-300 hover:border-forest-600 text-forest-950 text-sm font-medium px-4 py-2.5 rounded-md">Nouveau dimensionnement</button>
         <Link to="/projets" className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md">Mes projets</Link>
-        <Link to="/dimensionnement/projet" className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md">Session PV</Link>
+        <Link to="/dimensionnement/projet" className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md">Revenir à la Session 01 (PV)</Link>
       </div>
       {message && <p className="mt-3 text-sm text-forest-800" role="status">{message}</p>}
     </div>

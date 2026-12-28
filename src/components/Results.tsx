@@ -13,7 +13,7 @@ import QuoteBuilder from './QuoteBuilder';
 import AdvancedAnalysis from './AdvancedAnalysis';
 
 export default function Results() {
-  const { state, reset } = useProject();
+  const { state, reset, markSaved, activeProjectId } = useProject();
   const { language, t } = useI18n();
   const results = useResults(state);
   const navigate = useNavigate();
@@ -22,6 +22,7 @@ export default function Results() {
   const [saveMessage, setSaveMessage] = useState('');
   const [pdfBusy, setPdfBusy] = useState(false);
   const [pdfError, setPdfError] = useState('');
+  const [confirmNewOpen, setConfirmNewOpen] = useState(false);
 
   const handleGeneratePdf = async () => {
     setPdfBusy(true);
@@ -36,7 +37,17 @@ export default function Results() {
     }
   };
 
-  const handleReset = () => {
+  const handleSaveCurrent = async () => {
+    const saved = await saveProject(state.info.nomProjet || 'Dimensionnement sans nom', state, undefined, activeProjectId);
+    markSaved(saved.id);
+    setSaveMessage(t('projectSaved'));
+  };
+
+  const startFreshSizing = async (saveFirst: boolean) => {
+    if (saveFirst) {
+      await saveProject(state.info.nomProjet || 'Dimensionnement sans nom', state, undefined, activeProjectId);
+    }
+    setConfirmNewOpen(false);
     reset();
     navigate('/dimensionnement/projet');
   };
@@ -53,7 +64,7 @@ export default function Results() {
             {state.info.localisation || t('unknownLocation')} — {state.info.typeInstallation} — {state.info.tensionSysteme} V
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             onClick={() => void handleGeneratePdf()}
             disabled={pdfBusy}
@@ -62,7 +73,7 @@ export default function Results() {
             {pdfBusy ? 'Génération…' : t('generatePdf')}
           </button>
           <button
-            onClick={async () => { await saveProject(state.info.nomProjet, state); setSaveMessage(t('projectSaved')); }}
+            onClick={() => void handleSaveCurrent()}
             className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md transition-colors"
           >
             {t('saveProject')}
@@ -74,10 +85,10 @@ export default function Results() {
             {t('findSuppliers')}
           </button>
           <button
-            onClick={handleReset}
-            className="border border-forest-200 hover:border-forest-500 text-sm font-medium px-4 py-2.5 rounded-md transition-colors"
+            onClick={() => setConfirmNewOpen(true)}
+            className="bg-sun hover:bg-sun-dark text-forest-950 text-sm font-semibold px-4 py-2.5 rounded-md transition-colors"
           >
-            {t('restart')}
+            Nouveau dimensionnement
           </button>
         </div>
       </div>
@@ -185,9 +196,60 @@ export default function Results() {
       </section>
       <QuoteBuilder />
 
-      <div className="mt-10 border border-sun-dark/40 bg-sun/10 rounded-md px-4 py-3 text-sm text-ink/80">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={() => navigate('/dimensionnement/pompes')}
+          className="border border-forest-300 hover:border-forest-600 text-forest-900 text-sm font-medium px-4 py-2.5 rounded-md transition-colors"
+        >
+          Aller à la Session 02 (Pompes)
+        </button>
+        <button
+          type="button"
+          onClick={() => setConfirmNewOpen(true)}
+          className="bg-sun hover:bg-sun-dark text-forest-950 text-sm font-semibold px-5 py-2.5 rounded-md transition-colors"
+        >
+          Nouveau dimensionnement
+        </button>
+      </div>
+
+      <div className="mt-8 border border-sun-dark/40 bg-sun/10 rounded-md px-4 py-3 text-sm text-ink/80">
         {t('resultsDisclaimer')}
       </div>
+
+      {confirmNewOpen && (
+        <div role="alertdialog" aria-modal="true" aria-label="Créer un nouveau dimensionnement" className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="max-w-md rounded-xl border border-forest-200 bg-white p-5 shadow-xl">
+            <p className="font-display text-lg font-semibold text-forest-950">Nouveau dimensionnement</p>
+            <p className="mt-2 text-sm text-ink/75">
+              Voulez-vous sauvegarder le dimensionnement actuel dans Mes projets avant d’en démarrer un nouveau ?
+            </p>
+            <div className="mt-5 flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmNewOpen(false)}
+                className="rounded-md border border-forest-200 px-3.5 py-2 text-sm font-medium text-ink/80 hover:border-forest-400"
+              >
+                Annuler
+              </button>
+              <button
+                type="button"
+                onClick={() => void startFreshSizing(false)}
+                className="rounded-md border border-forest-300 px-3.5 py-2 text-sm font-medium text-forest-950 hover:bg-forest-50"
+              >
+                Sans sauvegarder
+              </button>
+              <button
+                type="button"
+                onClick={() => void startFreshSizing(true)}
+                className="rounded-md bg-forest-900 px-4 py-2 text-sm font-semibold text-white hover:bg-forest-700"
+              >
+                Sauvegarder et nouveau
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

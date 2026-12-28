@@ -25,8 +25,7 @@ export default function Home() {
             <p className="font-mono-num text-xs tracking-widest text-sun mb-3">ENERTECH PV CALCULATOR OFFLINE</p>
             <h1 className="font-display text-4xl sm:text-6xl font-semibold leading-[1.05] mb-5">{t('completeTool')}</h1>
             <p className="text-lg text-forest-100/85 mb-2">{t('homeIntro')}</p>
-            <p className="text-forest-200/70 mb-3 max-w-2xl leading-relaxed">{t('heroDescription')}</p>
-            <p className="text-sm text-sun mb-8">{t('trainingAudience')}</p>
+            <p className="text-forest-200/70 mb-8 max-w-2xl leading-relaxed">{t('heroDescription')}</p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-5 max-w-5xl" aria-label="Choisir une session de dimensionnement">

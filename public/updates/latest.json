@@ -3,12 +3,11 @@
   "build": 2,
   "releaseDate": "2026-12-26T00:00:00Z",
   "releaseNotes": [
-    "Ajout de la détection des mises à jour Windows.",
-    "Le contrôle reste facultatif et l’application continue de fonctionner hors ligne."
+    "Les mises à jour Windows et Android sont désormais publiées automatiquement via GitHub Releases."
   ],
   "windows": {
-    "url": "https://private-us-east-1.manuscdn.com/user_upload_by_module/session_file/310519663951427458/WUhcJRqiMdOWwSxM.exe?Expires=1798894833&Signature=UOnWhoYoGPpTngo9I10jKYLBS5K3k6bnWC4icg6JlgoSLpoqQ6Ksndgc0srqoSmu2TC4HZZVoAV~s-ovGPeL6MrltZ5f~GQxdAJGmgrv8bcGs7a4WPuHBHbjpftzBtQUOvG9Ah1PLkC33wbmAmjyvt7KQyr~S-zaHyl-xA6Xci~b95WUz6oyVtRKfsXJSGMq1uzSbLhiZfyMgw5yc2DMOXzmIye0KHXqgDu4J4qT0QpB9cIG5BJdWl4BZrRw1Jcnh~JSdQa~yaR2w-0iKNhgu~72y5lQyhDQbAQDBz21-FK2BjnXkwIHjR7IG~hWtyQzJ-PbXt-lFDyCJyNzdNb8gg__&Key-Pair-Id=K10M74EMLURLMC",
-    "sha256": "f92cf0c9ec54e76aa1f96e335083a609121129d52a68b3cfa8140bd45f5d92ba",
-    "size": 127976430
+    "url": "https://github.com/Nova-pn/enertech-pv-calculator-offline/releases/latest",
+    "sha256": "",
+    "size": 0
   }
 }
