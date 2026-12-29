@@ -10,7 +10,7 @@ import type { Language } from '../i18n';
 import type { ReportBranding } from '../lib/branding';
 import type { ReportEdits } from '../lib/reportEdits';
 import { ENERTECH_FULL_LOGO_BASE64 } from '../assets/logo/logoBase64';
-import { buildBatteryReportWarning } from '../engine/batteryOptimization';
+
 
 const FOREST = '#1F4D2E';
 const PALE = '#F2F4F3';
@@ -37,8 +37,7 @@ export async function generateReport(state: ProjectState, results: Results, _lan
     email: branding?.email || 'Gryrjbdv@gmail.com',
   };
 
-  drawHeader(doc, state, branding, edits, brand, date);
-  let y = 108;
+  let y = drawHeader(doc, state, branding, edits, brand, date);
   y = drawSummary(doc, state, results, y);
   y = drawSection(doc, '1. Informations du projet', y + 18);
   y = drawKeyValueTable(doc, y, [
@@ -88,7 +87,6 @@ export async function generateReport(state: ProjectState, results: Results, _lan
   const selectedBatteryOption = results.analyseParcBatterie.configurations.find((option) =>
     option.id === `${state.batterieChoisie?.id ?? 'custom'}:${results.configBatterie.enParallele}`,
   );
-  const selectedBatteryWarning = buildBatteryReportWarning(selectedBatteryOption, results.configBatterie.compatible, results.configBatterie.raisons, results.optimisationBatterie.deficitAccepte);
   y = drawKeyValueTable(doc, y, [
     ['Mode de décision', results.optimisationBatterie.mode === 'strict' ? 'Strict' : results.optimisationBatterie.mode === 'manuel' ? 'Manuel' : 'Optimisé'],
     ['Autonomie souhaitée (jours)', `${state.batterieParams.autonomieJours} jour${state.batterieParams.autonomieJours > 1 ? 's' : ''}`],
@@ -107,44 +105,8 @@ export async function generateReport(state: ProjectState, results: Results, _lan
     ['Décision déficit', selectedBatteryOption?.deficitAh ? (results.optimisationBatterie.deficitAccepte ? 'Accepté explicitement par l’utilisateur' : 'Non accepté — validation requise') : 'Sans objet'],
     ['Recommandation', selectedBatteryOption?.recommandation ?? 'Données insuffisantes pour produire une recommandation.'],
   ]);
-  y += 8;
-  if (selectedBatteryWarning.startsWith('AVERTISSEMENT')) {
-    const warningLines = doc.splitTextToSize(selectedBatteryWarning, CONTENT_W - 20);
-    const warningHeight = 16 + warningLines.length * 11;
-    y = ensureSectionSpace(doc, y, warningHeight);
-    doc.setFillColor('#FFF0E8'); doc.rect(LEFT, y, CONTENT_W, warningHeight, 'F');
-    doc.setDrawColor('#B54708'); doc.setLineWidth(2); doc.line(LEFT, y, LEFT, y + warningHeight);
-    doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor('#8A2C0D'); doc.text(warningLines, LEFT + 10, y + 13);
-    y += warningHeight + 8;
-  }
-  y = ensureSectionSpace(doc, y, 90);
-  y = drawSection(doc, 'Comparaison des configurations batteries', y);
-  autoTable(doc, {
-    startY: y, margin: { left: LEFT, right: PAGE_W - RIGHT }, tableWidth: CONTENT_W, theme: 'plain',
-    head: [['Référence', 'Parc', 'V', 'Ah', 'Couverture', 'Écart', 'Autonomie', 'Coût', 'Diagnostic']],
-    body: results.analyseParcBatterie.configurations.map((option) => [
-      option.reference,
-      `${option.configuration.totalBatteries} (${option.configuration.enSerie}S×${option.configuration.enParallele}P)`,
-      `${option.configuration.tensionTotale}`,
-      `${option.configuration.capaciteTotaleAh.toFixed(1)}`,
-      `${option.couverturePourcent.toFixed(1)} %`,
-      `${option.ecartPourcent > 0 ? '+' : ''}${option.ecartPourcent.toFixed(1)} %`,
-      formatDurationDays(option.autonomieEstimeeJours),
-      option.coutTotal === null ? 'N/D' : option.coutTotal.toFixed(0),
-      option.contraintes.length > 0 ? `Bloquée : ${option.contraintes.join(' ')}` : option.diagnostic,
-    ]),
-    styles: { font: 'helvetica', fontSize: 6.4, textColor: TEXT, cellPadding: 3, lineColor: BORDER, lineWidth: 0.3, valign: 'middle' },
-    headStyles: { fillColor: FOREST, textColor: '#FFFFFF', fontStyle: 'bold', halign: 'center' },
-    alternateRowStyles: { fillColor: PALE },
-    columnStyles: { 0: { cellWidth: 107 }, 1: { cellWidth: 55 }, 2: { cellWidth: 23 }, 3: { cellWidth: 36 }, 4: { cellWidth: 49 }, 5: { cellWidth: 38 }, 6: { cellWidth: 56 }, 7: { cellWidth: 35 }, 8: { cellWidth: 78 } },
-    didParseCell: (data) => { if (data.section === 'body' && data.column.index === 8 && String(data.cell.raw).toLowerCase().includes('déficit')) { data.cell.styles.textColor = '#B42318'; data.cell.styles.fontStyle = 'bold'; } },
-  });
-  y = (doc as any).lastAutoTable.finalY + 12;
-  y = ensureSectionSpace(doc, y, 185);
-  y = drawSection(doc, 'Comparaison des autonomies estimées', y);
-  y = drawBatteryAutonomyChart(doc, results.analyseParcBatterie.configurations, selectedBatteryOption, results.analyseParcBatterie.recommandee, y);
-
-  y = drawSection(doc, "5. Dimensionnement de l'onduleur et du contrôleur", y + 13);
+  y = ensureSectionSpace(doc, y + 13, 140);
+  y = drawSection(doc, "5. Dimensionnement de l'onduleur et du contrôleur", y);
   y = drawKeyValueTable(doc, y, [
     ['Puissance totale nominale', `${(results.onduleur.puissanceContinueW / 1000).toFixed(2)} kW`],
     ['Puissance totale de démarrage', results.onduleur.puissanceDemarrageConnue ? `${(results.onduleur.puissanceDemarrageTotaleW / 1000).toFixed(2)} kW` : 'Non renseignée'],
@@ -159,7 +121,8 @@ export async function generateReport(state: ProjectState, results: Results, _lan
     ['Calibre choisi', `${state.regulateurParams.calibreChoisi} A`],
   ]);
 
-  y = drawSection(doc, '6. Câblage et protection DC', y + 13);
+  y = ensureSectionSpace(doc, y + 13, 95);
+  y = drawSection(doc, '6. Câblage et protection DC', y);
   y = drawKeyValueTable(doc, y, [
     ['Longueur aller (m)', `${state.cablage.longueurAllerM} m`],
     ['Câble PV', state.cableChoisi ? `${state.cableChoisi.manufacturer} ${state.cableChoisi.model} (${state.cableChoisi.crossSectionMm2} mm²)` : 'À compléter'],
@@ -167,19 +130,6 @@ export async function generateReport(state: ProjectState, results: Results, _lan
     ['Calibre protection recommandé', `${results.calibreProtectionRecommandeeA.toFixed(1)} A`],
     ['Protection DC', state.protectionChoisie ? `${state.protectionChoisie.manufacturer} ${state.protectionChoisie.model}` : 'À compléter'],
   ]);
-  y += 12;
-  doc.setFillColor(PALE); doc.rect(LEFT, y, CONTENT_W, 34, 'F'); doc.setFillColor(FOREST); doc.rect(LEFT, y, 3, 34, 'F');
-  doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(FOREST); doc.text('Avertissement.', LEFT + 9, y + 14);
-  doc.setFont('helvetica', 'normal'); doc.setTextColor(TEXT); doc.text(doc.splitTextToSize('Ce rapport présente le dimensionnement de l’installation selon les données saisies. Une vérification par un professionnel qualifié reste recommandée avant toute installation.', CONTENT_W - 82), LEFT + 72, y + 14);
-
-  y = ensureSectionSpace(doc, y + 48, 150);
-  y = drawSection(doc, '7. Simulation mensuelle et hypothèses', y);
-  autoTable(doc, { startY: y, margin: { left: LEFT, right: PAGE_W - RIGHT }, tableWidth: CONTENT_W, theme: 'plain', head: [['Mois', 'HSP', 'Consommation (kWh)', 'Production PV (kWh)', 'Surplus', 'Déficit']], body: results.simulationMensuelle.rows.map((row) => [row.label, row.hsp.toFixed(2), (row.consumptionWh / 1000).toFixed(1), (row.pvProductionWh / 1000).toFixed(1), (row.surplusWh / 1000).toFixed(1), (row.deficitWh / 1000).toFixed(1)]), styles: { font: 'helvetica', fontSize: 7.5, textColor: TEXT, cellPadding: 3, lineColor: BORDER, lineWidth: 0.3 }, headStyles: { fillColor: FOREST, textColor: '#FFFFFF' }, alternateRowStyles: { fillColor: PALE } });
-  y = (doc as any).lastAutoTable.finalY + 10;
-  y = drawKeyValueTable(doc, y, [['Couverture solaire', `${(results.simulationMensuelle.solarCoverageRate * 100).toFixed(0)} %`], ['Autoconsommation PV', `${(results.simulationMensuelle.selfConsumptionRate * 100).toFixed(0)} %`], ['Surplus annuel', `${(results.simulationMensuelle.annualSurplusWh / 1000).toFixed(1)} kWh`], ['Déficit annuel', `${(results.simulationMensuelle.annualDeficitWh / 1000).toFixed(1)} kWh`], ['Hypothèse', 'Profil HSP relatif modifiable ; ne constitue pas une prévision météo locale']]);
-  y = ensureSectionSpace(doc, y + 14, 100);
-  y = drawSection(doc, '8. Analyse économique indicative', y);
-  y = drawKeyValueTable(doc, y, [['Investissement initial', `${state.economie.investissementInitial}`], ['Économie annuelle estimée', `${results.analyseEconomique.annualSavings.toFixed(0)}`], ['Retour simple', results.analyseEconomique.simplePaybackYears === null ? 'Non disponible' : `${results.analyseEconomique.simplePaybackYears.toFixed(1)} ans`], ['VAN', results.analyseEconomique.npv === null ? 'Non disponible' : results.analyseEconomique.npv.toFixed(0)], ['CO₂ évité / an', `${results.analyseEconomique.co2AvoidedKgPerYear.toFixed(0)} kg`]]);
 
   if (edits?.technicalNotes || edits?.conclusion) doc.setProperties({ subject: [edits.technicalNotes, edits.conclusion].filter(Boolean).join(' ') });
   for (let page = 1; page <= doc.getNumberOfPages(); page += 1) { doc.setPage(page); drawFooter(doc, page, brand.companyName); }
@@ -220,13 +170,62 @@ export async function generateReport(state: ProjectState, results: Results, _lan
 }
 
 function drawHeader(doc: jsPDF, state: ProjectState, branding: ReportBranding | undefined, edits: ReportEdits | undefined, brand: { companyName: string; address: string; phone: string; email: string }, date: string) {
-  doc.setFillColor(FOREST); doc.rect(0, 0, PAGE_W, 86, 'F');
-  drawLogoSlot(doc, LEFT, 18, 51, 51, branding?.logoDataUrl, 'LOGO'); drawLogoSlot(doc, RIGHT - 51, 18, 51, 51, ENERTECH_FULL_LOGO_BASE64, 'ENERTECH');
-  doc.setTextColor('#FFFFFF'); doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.text(brand.companyName, LEFT + 65, 35);
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.text(`${brand.address} | ${brand.phone} | ${brand.email}`, LEFT + 65, 50);
-  const rightX = RIGHT - 65; doc.setFont('helvetica', 'bold'); doc.setFontSize(10.5); doc.text(edits?.title || 'RAPPORT DE DIMENSIONNEMENT', rightX, 27, { align: 'right' });
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.text('Installation photovoltaïque autonome', rightX, 42, { align: 'right' }); doc.text(`Généré le ${date} | Architecture : ${state.info.architectureSysteme}`, rightX, 57, { align: 'right' });
-  doc.setFillColor('#D9DEDB'); doc.rect(0, 86, PAGE_W, 4, 'F');
+  const leftX = LEFT + 63;
+  const rightX = RIGHT - 63;
+  const leftMaxW = 198;
+  const rightMaxW = 175;
+
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(13);
+  const companyLines = doc.splitTextToSize(brand.companyName, leftMaxW);
+
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+  const contactLine = [brand.address, brand.phone].filter(Boolean).join(' | ');
+  const contactLines = contactLine ? doc.splitTextToSize(contactLine, leftMaxW) : [];
+  const emailLines = brand.email ? doc.splitTextToSize(brand.email, leftMaxW) : [];
+
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+  const titleLines = doc.splitTextToSize(edits?.title || 'RAPPORT DE DIMENSIONNEMENT', rightMaxW);
+
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+  const subtitleLines = doc.splitTextToSize('Installation photovoltaïque autonome', rightMaxW);
+  const metaLines = doc.splitTextToSize(`Généré le ${date} | Architecture : ${state.info.architectureSysteme}`, rightMaxW);
+
+  const leftBlockH = companyLines.length * 15 + (contactLines.length > 0 ? 3 + contactLines.length * 11 : 0) + (emailLines.length > 0 ? 1 + emailLines.length * 11 : 0);
+  const rightBlockH = titleLines.length * 12 + 3 + subtitleLines.length * 11 + 2 + metaLines.length * 11;
+  const headerH = Math.max(88, Math.max(leftBlockH, rightBlockH) + 28);
+  const logoY = (headerH - 51) / 2;
+
+  doc.setFillColor(FOREST); doc.rect(0, 0, PAGE_W, headerH, 'F');
+  drawLogoSlot(doc, LEFT, logoY, 51, 51, branding?.logoDataUrl, 'LOGO');
+  drawLogoSlot(doc, RIGHT - 51, logoY, 51, 51, ENERTECH_FULL_LOGO_BASE64, 'ENERTECH');
+
+  doc.setTextColor('#FFFFFF');
+  let ly = (headerH - leftBlockH) / 2 + 11;
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(13);
+  doc.text(companyLines, leftX, ly);
+  ly += companyLines.length * 15;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+  if (contactLines.length > 0) {
+    ly += 1;
+    doc.text(contactLines, leftX, ly);
+    ly += contactLines.length * 11;
+  }
+  if (emailLines.length > 0) {
+    ly += 1;
+    doc.text(emailLines, leftX, ly);
+  }
+
+  let ry = (headerH - rightBlockH) / 2 + 9;
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+  doc.text(titleLines, rightX, ry, { align: 'right' });
+  ry += titleLines.length * 12 + 2;
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
+  doc.text(subtitleLines, rightX, ry, { align: 'right' });
+  ry += subtitleLines.length * 11 + 1;
+  doc.text(metaLines, rightX, ry, { align: 'right' });
+
+  doc.setFillColor('#D9DEDB'); doc.rect(0, headerH, PAGE_W, 4, 'F');
+  return headerH + 22;
 }
 
 function drawLogoSlot(doc: jsPDF, x: number, y: number, w: number, h: number, dataUrl: string | undefined, label: string) {
@@ -267,52 +266,3 @@ function formatDurationDays(days: number | null) {
   return `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, '0')} min`;
 }
 
-function drawBatteryAutonomyChart(
-  doc: jsPDF,
-  configurations: Results['analyseParcBatterie']['configurations'],
-  selected: Results['analyseParcBatterie']['configurations'][number] | undefined,
-  recommended: Results['analyseParcBatterie']['configurations'][number] | null,
-  y: number,
-) {
-  const compared: Results['analyseParcBatterie']['configurations'] = [];
-  const add = (option: Results['analyseParcBatterie']['configurations'][number] | null | undefined) => {
-    if (option && option.autonomieEstimeeJours !== null && !compared.some((entry) => entry.id === option.id) && compared.length < 5) compared.push(option);
-  };
-  add(selected);
-  add(recommended);
-  configurations
-    .filter((option) => option.autonomieEstimeeJours !== null && option.contraintes.length === 0)
-    .sort((a, b) => Math.abs(a.ecartAh) - Math.abs(b.ecartAh) || a.configuration.totalBatteries - b.configuration.totalBatteries)
-    .forEach(add);
-
-  if (compared.length === 0) {
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(TEXT);
-    doc.text('Graphique indisponible : données suffisantes pour estimer l’autonomie non disponibles.', LEFT, y + 10);
-    return y + 22;
-  }
-  const requestedHours = compared[0].autonomieDemandeeJours * 24;
-  const rows = [
-    { label: 'Demandée', hours: requestedHours, color: FOREST },
-    ...compared.map((option) => ({
-      label: `${option.id === selected?.id ? 'Sélection' : option.id === recommended?.id ? 'Recommandée' : 'Option'} · ${option.configuration.enSerie}S×${option.configuration.enParallele}P`,
-      hours: (option.autonomieEstimeeJours ?? 0) * 24,
-      color: option.id === selected?.id ? '#1F4D2E' : option.id === recommended?.id ? '#B07A20' : '#6B8E73',
-    })),
-  ];
-  const maxHours = Math.max(...rows.map((row) => row.hours), 1);
-  const barX = LEFT + 99;
-  const barW = CONTENT_W - 178;
-  rows.forEach((row, index) => {
-    const rowY = y + 10 + index * 21;
-    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(TEXT); doc.text(row.label, LEFT, rowY + 9);
-    doc.setFillColor('#E8F0EA'); doc.roundedRect(barX, rowY, barW, 12, 3, 3, 'F');
-    doc.setFillColor(row.color); doc.roundedRect(barX, rowY, Math.max(1, barW * Math.min(1, row.hours / maxHours)), 12, 3, 3, 'F');
-    doc.setFont('helvetica', 'bold'); doc.setTextColor(INK); doc.text(formatDurationDays(row.hours / 24), RIGHT, rowY + 9, { align: 'right' });
-  });
-  doc.setFont('helvetica', 'italic'); doc.setFontSize(7.5); doc.setTextColor(TEXT);
-  const hasManufacturerData = compared.some((option) => option.autonomieEstimation === 'fiche-fabricant');
-  const noteLines = doc.splitTextToSize(`${hasManufacturerData ? 'Autonomie catalogue quand documentée; sinon estimation proportionnelle.' : 'Estimations proportionnelles basées sur les hypothèses saisies.'} Non garanties; shortlist de 5 configurations maximum.`, CONTENT_W);
-  const noteY = y + 16 + rows.length * 21;
-  doc.text(noteLines, LEFT, noteY);
-  return noteY + 5 + noteLines.length * 7;
-}
