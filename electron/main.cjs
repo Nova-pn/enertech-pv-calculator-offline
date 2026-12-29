@@ -65,7 +65,7 @@ async function fetchLatestReleaseInfo() {
   return {
     version,
     downloadUrl: url,
-    fileName: `EnerTech-PV-Calculator-${version}-setup.exe`,
+    fileName: `EnerTech PV calculator version ${version}.exe`,
     notes: Array.isArray(metadata.releaseNotes)
       ? metadata.releaseNotes.join('\n')
       : 'Une nouvelle version est prête à être installée.',
@@ -73,7 +73,7 @@ async function fetchLatestReleaseInfo() {
 }
 
 async function downloadAndRunInstaller(window, info) {
-  const safeName = path.basename(info.fileName || `EnerTech-PV-Calculator-${info.version}-setup.exe`).replace(/[^a-zA-Z0-9._-]/g, '-');
+  const safeName = path.basename(info.fileName || `EnerTech PV calculator version ${info.version}.exe`).replace(/[^a-zA-Z0-9 ._-]/g, '-');
   const tempFilePath = path.join(app.getPath('temp'), safeName);
 
   try {
@@ -156,6 +156,7 @@ function createWindow() {
     minWidth: 960,
     minHeight: 700,
     backgroundColor: '#f6f5ef',
+    icon: path.join(app.getAppPath(), 'dist', 'icons', 'icon-512.png'),
     show: false,
     webPreferences: {
       contextIsolation: true,

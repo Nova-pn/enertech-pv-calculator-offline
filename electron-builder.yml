@@ -1,6 +1,6 @@
 appId: com.enertech.pvcalculator
 productName: EnerTech PV Calculator
-artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+artifactName: EnerTech PV calculator version ${version}.${ext}
 icon: public/icons/icon-512.png
 directories:
   output: release
@@ -15,11 +15,13 @@ mac:
     - dmg
     - zip
   category: public.app-category.utilities
+  artifactName: EnerTech PV calculator version ${version}.${ext}
 
 win:
+  icon: public/icons/icon.ico
   target:
     - nsis
-  artifactName: ${productName}-${version}-windows-installer-${arch}.${ext}
+  artifactName: EnerTech PV calculator version ${version}.${ext}
   requestedExecutionLevel: asInvoker
 
 nsis:
@@ -30,7 +32,10 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: EnerTech PV Calculator
   uninstallDisplayName: EnerTech PV Calculator
-  artifactName: ${productName}-${version}-windows-installer-${arch}.${ext}
+  installerIcon: public/icons/icon.ico
+  uninstallerIcon: public/icons/icon.ico
+  installerHeaderIcon: public/icons/icon.ico
+  artifactName: EnerTech PV calculator version ${version}.${ext}
   runAfterFinish: true
 
 linux:
@@ -38,4 +43,4 @@ linux:
     - AppImage
     - deb
   category: Utility
-  artifactName: ${productName}-${version}-linux-${arch}.${ext}
+  artifactName: EnerTech PV calculator version ${version}.${ext}

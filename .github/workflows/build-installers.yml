@@ -150,7 +150,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ needs.prepare.outputs.tag }}"
+          VERSION="${{ needs.prepare.outputs.version }}"
+          APK_NAME="EnerTech PV calculator version ${VERSION}.apk"
+          cp android/app/build/outputs/apk/debug/*.apk "$APK_NAME"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --title "EnerTech PV Calculator $TAG" --generate-notes || true
           fi
-          gh release upload "$TAG" android/app/build/outputs/apk/debug/*.apk --clobber
+          gh release upload "$TAG" "$APK_NAME" --clobber
