@@ -5,7 +5,7 @@ import { Directory, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import type { ProjectState } from '../types';
 import type { Results } from '../engine/useResults';
-import { energieQuotidienneAppareil } from '../engine/calculations';
+import { energieQuotidienneAppareil, puissanceDemarrageAppareil } from '../engine/calculations';
 import type { Language } from '../i18n';
 import type { ReportBranding } from '../lib/branding';
 import type { ReportEdits } from '../lib/reportEdits';
@@ -53,7 +53,10 @@ export async function generateReport(state: ProjectState, results: Results, _lan
   autoTable(doc, {
     startY: y, margin: { left: LEFT, right: PAGE_W - RIGHT }, tableWidth: CONTENT_W, theme: 'plain',
     head: [['Appareil', 'P. nominale\n(W)', 'P. démarrage (W)', 'Qté', 'h/jour', 'Coef.', 'Énergie (Wh/j)']],
-    body: state.appareils.map((a) => [a.nom, `${a.puissanceW}`, a.puissanceDemarrageW !== null && Number.isFinite(a.puissanceDemarrageW) ? `${a.puissanceDemarrageW}` : 'Non renseignée', `${a.quantite}`, `${a.heuresParJour}`, `${a.coefficient}`, energieQuotidienneAppareil(a).toFixed(0)]),
+    body: state.appareils.map((a) => {
+      const startup = puissanceDemarrageAppareil(a);
+      return [a.nom, `${a.puissanceW}`, startup !== null ? `${startup}` : 'Non renseignée', `${a.quantite}`, `${a.heuresParJour}`, `${a.coefficient}`, energieQuotidienneAppareil(a).toFixed(0)];
+    }),
     styles: { font: 'helvetica', fontSize: 8.5, textColor: TEXT, cellPadding: { top: 4, right: 5, bottom: 4, left: 6 }, lineColor: BORDER, lineWidth: 0.35, valign: 'middle' },
     headStyles: { fillColor: FOREST, textColor: '#FFFFFF', fontStyle: 'bold', halign: 'center', cellPadding: { top: 5, right: 4, bottom: 5, left: 4 } },
     columnStyles: { 0: { cellWidth: 104, halign: 'left' }, 1: { cellWidth: 65, halign: 'center' }, 2: { cellWidth: 108, halign: 'center' }, 3: { cellWidth: 38, halign: 'center' }, 4: { cellWidth: 48, halign: 'center' }, 5: { cellWidth: 45, halign: 'center' }, 6: { cellWidth: 107, halign: 'right', fontStyle: 'bold', textColor: FOREST } },

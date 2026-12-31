@@ -32,8 +32,8 @@ const batterie = (id: string, capacite: number): BatteryCatalogItem => ({
 describe('vérifications du scénario 2400 Wh/j', () => {
   it('calcule la pointe comme puissance totale plus le plus grand surplus de démarrage', () => {
     const result = calculerOnduleur([
-      appareil({ coefficientDemarrage: 3 }),
-      appareil({ id: '2', coefficientDemarrage: null }),
+      appareil({ puissanceDemarrageW: 450 }),
+      appareil({ id: '2', puissanceDemarrageW: null }),
     ], 0);
     expect(result.puissanceContinueW).toBe(300);
     expect(result.puissanceDemarrageTotaleW).toBe(450);

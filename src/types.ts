@@ -28,10 +28,10 @@ export interface Appareil {
   quantite: number;
   heuresParJour: number;
   coefficient: number;
-  /** Coefficient de démarrage : la puissance de démarrage vaut puissanceW × coefficientDemarrage. */
+  /** Champ historique conservé pour la compatibilité d'anciens projets (interprété comme puissance de démarrage unitaire en W). */
   coefficientDemarrage?: number | null;
   demarrageImportant: boolean;
-  /** Puissance de démarrage en W, connue explicitement — jamais déduite du nom de l'appareil. undefined/null = non renseignée. */
+  /** Puissance de démarrage unitaire en W, connue explicitement — jamais multipliée par la puissance nominale. */
   puissanceDemarrageW: number | null;
 }
 

@@ -54,12 +54,15 @@ export function puissanceSimultanee(appareils: Appareil[]): number {
   return appareils.reduce((s, a) => s + (Number.isFinite(a.puissanceW) ? a.puissanceW : 0) * (Number.isFinite(a.quantite) ? a.quantite : 0), 0);
 }
 
-/** Puissance de démarrage dérivée du coefficient, avec repli pour les anciens projets. */
+/** Puissance de démarrage unitaire (W), jamais multipliée par la puissance nominale. */
 export function puissanceDemarrageAppareil(a: Appareil): number | null {
-  if (Number.isFinite(a.coefficientDemarrage) && (a.coefficientDemarrage as number) > 0 && Number.isFinite(a.puissanceW) && a.puissanceW > 0) {
-    return a.puissanceW * (a.coefficientDemarrage as number);
+  if (a.puissanceDemarrageW !== null && Number.isFinite(a.puissanceDemarrageW) && a.puissanceDemarrageW > 0) {
+    return a.puissanceDemarrageW;
   }
-  return a.puissanceDemarrageW !== null && Number.isFinite(a.puissanceDemarrageW) && a.puissanceDemarrageW > 0 ? a.puissanceDemarrageW : null;
+  if (Number.isFinite(a.coefficientDemarrage) && (a.coefficientDemarrage as number) > 0) {
+    return a.coefficientDemarrage as number;
+  }
+  return null;
 }
 
 // ---------------------------------------------------------------------------

@@ -32,7 +32,7 @@ export default function StepConsumption() {
             <tr className="text-left text-xs uppercase tracking-wide text-forest-700 bg-forest-100/70 border-b border-forest-200">
               <th className="py-3 pl-4 pr-2 font-medium">{t('device')}</th>
               <th className="py-3 px-2 font-medium">{t('nominalPower')}</th>
-              <th className="py-3 px-2 font-medium">Coefficient de démarrage</th>
+              <th className="py-3 px-2 font-medium">Puissance de démarrage (W)</th>
               <th className="py-3 px-2 font-medium">{t('quantity')}</th>
               <th className="py-3 px-2 font-medium">{t('hoursDay')}</th>
               <th className="py-3 px-2 font-medium">Coefficient d'utilisation</th>
@@ -65,10 +65,10 @@ export default function StepConsumption() {
                     type="number"
                     className="w-24 rounded border border-forest-200 px-2 py-1.5 font-mono-num focus:border-forest-500"
                     placeholder="—"
-                    value={(Number.isFinite(a.coefficientDemarrage) ? a.coefficientDemarrage : (a.puissanceDemarrageW !== null && Number.isFinite(a.puissanceDemarrageW) && a.puissanceW > 0 ? a.puissanceDemarrageW / a.puissanceW : '')) ?? ''}
+                    value={puissanceDemarrageAppareil(a) ?? ''}
                     min={0}
-                    step={0.1}
-                    onChange={(e) => updateAppareil(a.id, { coefficientDemarrage: e.target.value === '' ? null : parseFloat(e.target.value), puissanceDemarrageW: null })}
+                    step={1}
+                    onChange={(e) => updateAppareil(a.id, { puissanceDemarrageW: e.target.value === '' ? null : parseFloat(e.target.value), coefficientDemarrage: null })}
                   />
                 </td>
                 <td className="py-2 px-2">
@@ -132,9 +132,10 @@ export default function StepConsumption() {
       </button>
 
       <p className="text-xs text-ink/55 mt-3 max-w-xl leading-relaxed">
-        Le coefficient d'utilisation représente le fonctionnement moyen réel de l'appareil. Le coefficient de démarrage
-        permet de calculer la puissance de démarrage : coefficient × puissance nominale. La pointe d'onduleur ajoute
-        ensuite le plus grand surplus de démarrage à la puissance totale.
+        Le coefficient d'utilisation représente le fonctionnement moyen réel de l'appareil. La puissance de démarrage
+        indique la puissance de démarrage unitaire en W : la puissance totale de démarrage vaut la somme de
+        (puissance de démarrage unitaire × quantité). La pointe d'onduleur ajoute ensuite le plus grand surplus de
+        démarrage à la puissance nominale totale.
       </p>
 
       <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">

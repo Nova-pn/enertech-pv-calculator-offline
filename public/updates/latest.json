@@ -1,15 +1,15 @@
 {
-  "version": "1.0.3",
-  "build": 3,
-  "releaseDate": "2026-12-28T00:00:00Z",
+  "version": "1.0.4",
+  "build": 4,
+  "releaseDate": "2026-12-29T00:00:00Z",
   "releaseNotes": [
-    "Propositions de batteries proches du besoin réel (déficit ou surplus sans surdimensionnement).",
-    "Génération Android APK et mise à jour automatique Windows via GitHub Releases.",
-    "Sauvegarde automatique toutes les 5 minutes avec notification.",
-    "Bouton Nouveau dimensionnement et navigation entre Session 01 et Session 02."
+    "Rapport PDF simplifié (sans avertissements, simulation mensuelle, analyse économique ni tableau/graphique batterie).",
+    "En-tête PDF corrigé avec l'adresse e-mail ramenée à la ligne sans chevauchement.",
+    "Nouveau logo EnerTech sur Windows et Android et noms de fichiers propres.",
+    "Sauvegarde automatique toutes les 5 minutes et navigation entre Session 01 et Session 02."
   ],
   "windows": {
-    "url": "https://github.com/Nova-pn/enertech-pv-calculator-offline/releases/download/v1.0.3/EnerTech.PV.calculator.version.1.0.3.exe",
+    "url": "https://github.com/Nova-pn/enertech-pv-calculator-offline/releases/download/v1.0.4/EnerTech.PV.calculator.version.1.0.4.exe",
     "sha256": "",
     "size": 0
   }

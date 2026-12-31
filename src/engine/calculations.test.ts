@@ -207,6 +207,22 @@ describe('onduleur', () => {
     expect(res.puissanceDemarrageTotaleW).toBe(450 + 200 * 3);
   });
 
+  it('calcule la puissance de démarrage comme puissance unitaire × quantité sans multiplier par la puissance nominale', () => {
+    const res = calculerOnduleur(
+      [
+        appareil({ nom: 'Réfrigérateur', puissanceW: 150, quantite: 1, coefficientDemarrage: 900, puissanceDemarrageW: null }),
+        appareil({ id: '2', nom: 'Ampoule LED', puissanceW: 10, quantite: 8, puissanceDemarrageW: null }),
+        appareil({ id: '3', nom: 'Ventilateur', puissanceW: 60, quantite: 3, coefficientDemarrage: 120, puissanceDemarrageW: null }),
+        appareil({ id: '4', nom: 'Télévision', puissanceW: 100, quantite: 1, puissanceDemarrageW: null }),
+        appareil({ id: '5', nom: 'Box wifi', puissanceW: 12, quantite: 1, puissanceDemarrageW: null }),
+      ],
+      20
+    );
+    expect(res.puissanceContinueW).toBe(522);
+    expect(res.puissanceDemarrageTotaleW).toBe(1260);
+    expect(res.puissanceMinRecommandeeW).toBe(1272);
+  });
+
   it('ne compte pas les appareils dont la puissance de démarrage est non renseignée', () => {
     const res = calculerOnduleur(
       [appareil({ puissanceW: 150, puissanceDemarrageW: null }), appareil({ id: '2', puissanceW: 100, puissanceDemarrageW: 300 })],
