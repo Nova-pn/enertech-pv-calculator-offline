@@ -144,6 +144,7 @@ export function trouverConfigurationSeriParallele(
     const np = Math.ceil(totalPanneauxRequis / ns);
     const totalPanneaux = ns * np;
     const courantChamp = np * panneau.imp;
+    const courantIscChamp = np * (panneau.isc > 0 ? panneau.isc : panneau.imp);
     const puissanceChamp = totalPanneaux * panneau.puissanceW;
 
     const raisons: string[] = [];
@@ -162,9 +163,9 @@ export function trouverConfigurationSeriParallele(
         `Vmp du champ PV = ${vmpChamp.toFixed(1)} V, supérieur à la tension MPPT maximale de ${limites.tensionMpptMax} V.`
       );
     }
-    if (limites.courantPvMax > 0 && courantChamp > limites.courantPvMax) {
+    if (limites.courantPvMax > 0 && courantIscChamp > limites.courantPvMax) {
       raisons.push(
-        `Courant du champ PV = ${courantChamp.toFixed(1)} A, supérieur au courant maximal admissible de ${limites.courantPvMax} A.`
+        `Courant de court-circuit du champ PV (Isc) = ${courantIscChamp.toFixed(1)} A, supérieur au courant maximal admissible de ${limites.courantPvMax} A.`
       );
     }
 
@@ -215,12 +216,13 @@ export function construireConfigurationPVManuelle(
   const vocChamp = ns * panneau.voc;
   const vmpChamp = ns * panneau.vmp;
   const courantChamp = np * panneau.imp;
+  const courantIscChamp = np * (panneau.isc > 0 ? panneau.isc : panneau.imp);
   const totalPanneaux = ns * np;
   const raisons: string[] = [];
-  if (limites.tensionPvMax > 0 && vocChamp > limites.tensionPvMax) raisons.push(`Voc du champ PV = ${vocChamp.toFixed(1)} V alors que la tension PV maximale admissible est de ${limites.tensionPvMax} V.`);
+  if (limites.tensionPvMax > 0 && vocChamp >= limites.tensionPvMax) raisons.push(`Voc du champ PV = ${vocChamp.toFixed(1)} V alors que la tension PV maximale admissible est de ${limites.tensionPvMax} V.`);
   if (limites.tensionMpptMin > 0 && vmpChamp < limites.tensionMpptMin) raisons.push(`Vmp du champ PV = ${vmpChamp.toFixed(1)} V, inférieur à la tension MPPT minimale de ${limites.tensionMpptMin} V.`);
   if (limites.tensionMpptMax > 0 && vmpChamp > limites.tensionMpptMax) raisons.push(`Vmp du champ PV = ${vmpChamp.toFixed(1)} V, supérieur à la tension MPPT maximale de ${limites.tensionMpptMax} V.`);
-  if (limites.courantPvMax > 0 && courantChamp > limites.courantPvMax) raisons.push(`Courant du champ PV = ${courantChamp.toFixed(1)} A, supérieur au courant maximal admissible de ${limites.courantPvMax} A.`);
+  if (limites.courantPvMax > 0 && courantIscChamp > limites.courantPvMax) raisons.push(`Courant de court-circuit du champ PV (Isc) = ${courantIscChamp.toFixed(1)} A, supérieur au courant maximal admissible de ${limites.courantPvMax} A.`);
   return { enSerie: ns, enParallele: np, totalPanneaux, vmpChamp, vocChamp, courantChamp, puissanceChamp: totalPanneaux * panneau.puissanceW, compatible: raisons.length === 0, raisons, modeManuel: true };
 }
 

@@ -133,7 +133,16 @@ export default function StepBattery() {
             <NumberInput value={state.batterie.capaciteAh} min={1} onChange={(v) => modifierBatterieManuelle({ capaciteAh: v })} />
           </Field>
           <Field label={t('recommendedDod')}>
-            <NumberInput value={state.batterie.dodRecommande} min={0.01} max={1} step={0.05} onChange={(v) => updateBatterie({ dodRecommande: v })} />
+            <NumberInput
+              value={state.batterie.dodRecommande}
+              min={0.01}
+              max={1}
+              step={0.05}
+              onChange={(v) => {
+                updateBatterie({ dodRecommande: v });
+                updateBatterieParams({ dod: v });
+              }}
+            />
           </Field>
           <Field label={t('technology')}>
             <SelectInput value={state.batterie.technologie} onChange={(v) => modifierBatterieManuelle({ technologie: v })} options={technologies} />

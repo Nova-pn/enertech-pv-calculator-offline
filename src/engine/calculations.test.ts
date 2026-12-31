@@ -4,6 +4,7 @@ import {
   calculerPuissancePV,
   calculerNombrePanneaux,
   trouverConfigurationSeriParallele,
+  construireConfigurationPVManuelle,
   calculerBesoinBatterie,
   trouverConfigurationBatterie,
   calculerOnduleur,
@@ -126,6 +127,34 @@ describe('configuration série/parallèle du champ PV', () => {
     const config = trouverConfigurationSeriParallele(panneau, 8, limitesImpossibles);
     expect(config.compatible).toBe(false);
     expect(config.raisons.length).toBeGreaterThan(0);
+  });
+
+  it('compare courantPvMax à Isc (et non Imp) et applique le seuil strict Voc < tensionPvMax en mode auto et manuel', () => {
+    // Imp = 13.3 A < 13.6 A < Isc = 14.0 A : doit être incompatible
+    const limitesCourant: LimitesOnduleurRegulateur = {
+      tensionPvMax: 500,
+      tensionMpptMin: 0,
+      tensionMpptMax: 450,
+      courantPvMax: 13.6,
+    };
+    const autoIsc = trouverConfigurationSeriParallele(panneau, 2, limitesCourant);
+    expect(autoIsc.compatible).toBe(false);
+    expect(autoIsc.raisons.some((r) => r.includes('Isc'))).toBe(true);
+
+    const manuelIsc = construireConfigurationPVManuelle(panneau, 2, 1, limitesCourant);
+    expect(manuelIsc.compatible).toBe(false);
+    expect(manuelIsc.raisons.some((r) => r.includes('Isc'))).toBe(true);
+
+    // Voc === tensionPvMax (2 × 49.5 = 99 V) : doit être rejeté de manière identique en auto et manuel
+    // courantPvMax = 20 A écarte 1S×2P (Isc = 28 A) pour tester uniquement 2S×1P (Isc = 14 A, Voc = 99 V)
+    const limitesVoc: LimitesOnduleurRegulateur = {
+      tensionPvMax: 99,
+      tensionMpptMin: 0,
+      tensionMpptMax: 450,
+      courantPvMax: 20,
+    };
+    expect(trouverConfigurationSeriParallele(panneau, 2, limitesVoc).compatible).toBe(false);
+    expect(construireConfigurationPVManuelle(panneau, 2, 1, limitesVoc).compatible).toBe(false);
   });
 });
 

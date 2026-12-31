@@ -46,10 +46,16 @@ export function useResults(state: ProjectState) {
       : trouverConfigurationSeriParallele(state.panneau, dimensionnementPanneaux.nombrePanneaux, limites);
     const besoinBatterie = calculerBesoinBatterie(bilan.energieJourWh, state.batterieParams, tensionSysteme);
     const onduleur = calculerOnduleur(state.appareils, state.onduleurParams.margePourcent);
-    const courantChargeA = calculerCourantCharge(configPV.puissanceChamp || dimensionnementPanneaux.puissanceInstalleeW, tensionSysteme);
+    const puissanceChampPvW = configPV.puissanceChamp || dimensionnementPanneaux.puissanceInstalleeW;
+    const courantChargeA = calculerCourantCharge(puissanceChampPvW, tensionSysteme);
+    const batterieSynchronisee = {
+      ...state.batterie,
+      dodRecommande: state.batterieParams.dod > 0 && state.batterieParams.dod <= 1 ? state.batterieParams.dod : state.batterie.dodRecommande,
+      rendement: state.batterieParams.rendementBatterie > 0 && state.batterieParams.rendementBatterie <= 1 ? state.batterieParams.rendementBatterie : state.batterie.rendement,
+    };
     const optimisationBatterie = { ...DEFAULT_BATTERY_OPTIMIZATION_SETTINGS, ...(state.optimisationBatterie || {}), seuils: { ...DEFAULT_BATTERY_OPTIMIZATION_SETTINGS.seuils, ...(state.optimisationBatterie?.seuils || {}) } };
     const analyseParcBatterie = analyserConfigurationsBatterie({
-      batterie: state.batterie,
+      batterie: batterieSynchronisee,
       articleCatalogueChoisi: state.batterieChoisie,
       catalogue: batteryCatalog,
       capaciteRequiseAh: besoinBatterie.capaciteAh,
@@ -66,15 +72,15 @@ export function useResults(state: ProjectState) {
       ? optimisationBatterie.branchesParallelesManuel
       : null;
     const configBatterie = branchesParalleles !== null
-      ? construireConfigurationBatterie(state.batterie, branchesParalleles, tensionSysteme)
-      : trouverConfigurationBatterie(state.batterie, besoinBatterie.capaciteAh, tensionSysteme);
+      ? construireConfigurationBatterie(batterieSynchronisee, branchesParalleles, tensionSysteme)
+      : trouverConfigurationBatterie(batterieSynchronisee, besoinBatterie.capaciteAh, tensionSysteme);
     const courantIscChampA = configPV.enParallele * state.panneau.isc;
 
     const regulateur =
       state.regulateurParams.type === 'PWM'
         ? calculerRegulateurPWM(courantIscChampA, state.regulateurParams.margePourcent, state.regulateurParams.calibreChoisi)
         : calculerRegulateur(
-            dimensionnementPanneaux.puissanceInstalleeW,
+            puissanceChampPvW,
             tensionSysteme,
             state.regulateurParams.margePourcent,
             state.regulateurParams.calibreChoisi
@@ -116,7 +122,7 @@ export function useResults(state: ProjectState) {
       ),
       onduleur: selectionnerOnduleurAutomatique(inverterCatalog, {
         puissanceMinW: onduleur.puissanceMinRecommandeeW,
-        puissancePvW: dimensionnementPanneaux.puissanceInstalleeW,
+        puissancePvW: puissanceChampPvW,
         tensionBatterieV: tensionSysteme,
         architectureHybride: state.info.architectureSysteme === 'Hybride',
       }),
@@ -125,7 +131,7 @@ export function useResults(state: ProjectState) {
         tensionBatterieV: tensionSysteme,
         courantRecommandeA: regulateur.courantAvecMargeA,
         tensionPvVocV: configPV.vocChamp,
-        puissancePvW: dimensionnementPanneaux.puissanceInstalleeW,
+        puissancePvW: puissanceChampPvW,
       }),
     };
 

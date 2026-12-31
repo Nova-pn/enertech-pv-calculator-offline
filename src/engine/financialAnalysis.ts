@@ -68,7 +68,9 @@ export function analyserEconomie(input: {
   const paybackIndex = cumulativeCashflow.findIndex((value, index) => index > 0 && value >= 0);
   const simplePaybackYears = investment > 0 && paybackIndex > 0 ? paybackIndex - 1 + Math.abs(cumulativeCashflow[paybackIndex - 1]) / Math.max(1, cashflows[paybackIndex]) : null;
   const discountedEnergyKWh = Array.from({ length: years }, (_, index) => annualProductionKWh / Math.pow(1 + discount, index + 1)).reduce((a, b) => a + b, 0);
-  const lcoe = discountedEnergyKWh > 0 ? (investment + maintenance * years + replacement) / discountedEnergyKWh : null;
+  const discountedMaintenance = Array.from({ length: years }, (_, index) => maintenance / Math.pow(1 + discount, index + 1)).reduce((a, b) => a + b, 0);
+  const discountedReplacement = replacementYear >= 1 && replacementYear <= years ? replacement / Math.pow(1 + discount, replacementYear) : 0;
+  const lcoe = discountedEnergyKWh > 0 ? (investment + discountedMaintenance + discountedReplacement) / discountedEnergyKWh : null;
   return {
     available: investment > 0 && (tariff > 0 || injection > 0),
     annualConsumptionKWh,

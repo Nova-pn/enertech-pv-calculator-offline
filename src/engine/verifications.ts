@@ -29,6 +29,7 @@ export function calculerTensionConseillee(
   return 48;
 }
 
+/** Courant de charge effectif estimé côté batterie : (P_PV × 0,8 rendement) / (1,2 × V_nom tension d'absorption). Distinct du calibre MPPT (P_PV / V_nom × (1 + marge)). */
 export function calculerCourantCharge(puissancePvWc: number, tensionSystemeV: number): number {
   if (puissancePvWc <= 0 || tensionSystemeV <= 0) return 0;
   return (puissancePvWc * 0.8) / (1.2 * tensionSystemeV);
