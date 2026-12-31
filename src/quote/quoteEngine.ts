@@ -67,7 +67,10 @@ export function getCurrencyLabel(code: CurrencyCode): string {
 
 export interface QuoteLine {
   id: string;
+  /** Type du composant (ex. Panneau solaire, Batterie, Onduleur, Convertisseur hybride, Régulateur MPPT, Câble solaire, Protection DC). */
   description: string;
+  /** Référence exacte du modèle choisi ou de ses caractéristiques. */
+  reference?: string;
   quantity: number;
   unitPrice: number;
   source?: 'equipment' | 'manual';
@@ -103,15 +106,50 @@ export function calculateQuoteTotals(quote: QuoteDraft): QuoteTotals {
 
 export function createQuoteFromProject(state: ProjectState, results: Results): QuoteDraft {
   const lines: QuoteLine[] = [];
-  const add = (id: string, description: string, quantity: number) => {
-    if (quantity > 0) lines.push({ id, description, quantity, unitPrice: 0, source: 'equipment' });
+  const add = (id: string, description: string, reference: string, quantity: number) => {
+    if (quantity > 0) lines.push({ id, description, reference, quantity, unitPrice: 0, source: 'equipment' });
   };
-  if (state.panneauChoisi) add('panel', `${state.panneauChoisi.manufacturer} ${state.panneauChoisi.model}`, results.dimensionnementPanneaux.nombrePanneaux);
-  if (state.batterieChoisie) add('battery', `${state.batterieChoisie.manufacturer} ${state.batterieChoisie.model}`, Math.max(1, results.configBatterie.totalBatteries));
-  if (state.onduleurChoisi) add('inverter', `${state.onduleurChoisi.manufacturer} ${state.onduleurChoisi.model}`, 1);
-  if (state.regulateurChoisi) add('regulator', `${state.regulateurChoisi.manufacturer} ${state.regulateurChoisi.model}`, 1);
-  if (state.cableChoisi) add('cable', `${state.cableChoisi.manufacturer} ${state.cableChoisi.model} (${state.cableChoisi.crossSectionMm2} mm²)`, 1);
-  if (state.protectionChoisie) add('protection', `${state.protectionChoisie.manufacturer} ${state.protectionChoisie.model}`, 1);
+
+  const hybride = state.info.architectureSysteme === 'Hybride';
+  const totalPanneaux = results.configPV.totalPanneaux > 0 ? results.configPV.totalPanneaux : results.dimensionnementPanneaux.nombrePanneaux;
+  if (totalPanneaux > 0) {
+    const refPanneau = state.panneauChoisi
+      ? `${state.panneauChoisi.manufacturer} ${state.panneauChoisi.model} (${state.panneauChoisi.powerWp} Wc)`
+      : `${state.panneau.puissanceW} Wc (Voc ${state.panneau.voc} V)`;
+    add('panel', 'Panneau solaire', refPanneau, totalPanneaux);
+  }
+
+  if (results.configBatterie.totalBatteries > 0) {
+    const refBatterie = state.batterieChoisie
+      ? `${state.batterieChoisie.manufacturer} ${state.batterieChoisie.model}`
+      : `${state.batterie.technologie} ${state.batterie.tensionNominale} V / ${state.batterie.capaciteAh} Ah`;
+    add('battery', 'Batterie', refBatterie, Math.max(1, results.configBatterie.totalBatteries));
+  }
+
+  if (state.onduleurChoisi) {
+    const designationOnduleur = hybride ? 'Convertisseur hybride' : 'Onduleur';
+    const refOnduleur = state.onduleurChoisi.id === 'manual-hybrid-inverter'
+      ? `${(state.onduleurChoisi.nominalPowerW / 1000).toFixed(2)} kW${state.onduleurChoisi.mpptVoltageRange ? ` · MPPT ${state.onduleurChoisi.mpptVoltageRange}` : ''}`
+      : `${state.onduleurChoisi.manufacturer} ${state.onduleurChoisi.model}`;
+    add('inverter', designationOnduleur, refOnduleur, 1);
+  }
+
+  if (state.regulateurChoisi) {
+    add('regulator', `Régulateur ${state.regulateurParams.type}`, `${state.regulateurChoisi.manufacturer} ${state.regulateurChoisi.model}`, 1);
+  } else if (!hybride && state.regulateurParams.calibreChoisi > 0) {
+    add('regulator', `Régulateur ${state.regulateurParams.type}`, `Calibre ${state.regulateurParams.calibreChoisi} A (${state.info.tensionSysteme} V)`, 1);
+  }
+
+  if (state.cableChoisi) {
+    const longueurAR = state.cablage.longueurAllerM > 0 ? Math.max(1, Math.ceil(state.cablage.longueurAllerM * 2)) : 1;
+    add('cable', 'Câble solaire', `${state.cableChoisi.manufacturer} ${state.cableChoisi.model} (${state.cableChoisi.crossSectionMm2} mm²)`, longueurAR);
+  }
+
+  if (state.protectionChoisie) {
+    const refProt = `${state.protectionChoisie.manufacturer} ${state.protectionChoisie.model}${state.protectionChoisie.ratedCurrentARaw ? ` (${state.protectionChoisie.ratedCurrentARaw} A)` : ''}`;
+    add('protection', 'Protection DC', refProt, 1);
+  }
+
   return {
     quoteNumber: `DEV-${new Date().toISOString().slice(0, 10).replaceAll('-', '')}`,
     date: new Date().toISOString().slice(0, 10),
@@ -127,12 +165,17 @@ export function createQuoteFromProject(state: ProjectState, results: Results): Q
   };
 }
 
-/** Remplace les équipements du dimensionnement sans perdre les lignes manuelles ni leurs prix. */
+/** Remplace les équipements du dimensionnement sans perdre les lignes manuelles ni leurs prix unitaires. */
 export function syncQuoteEquipmentLines(quote: QuoteDraft, state: ProjectState, results: Results): QuoteDraft {
   const ids = ['panel', 'battery', 'inverter', 'regulator', 'cable', 'protection'];
   const previous = new Map(quote.lines.filter((line) => line.source === 'equipment' || ids.includes(line.id)).map((line) => [line.id, line]));
-  const equipment = createQuoteFromProject(state, results).lines.map((line) => ({ ...line, unitPrice: previous.get(line.id)?.unitPrice ?? line.unitPrice }));
-  const manual = quote.lines.filter((line) => line.source === 'manual' || line.id.startsWith('manual-'));
+  const equipment = createQuoteFromProject(state, results).lines.map((line) => ({
+    ...line,
+    unitPrice: previous.get(line.id)?.unitPrice ?? line.unitPrice,
+  }));
+  const manual = quote.lines
+    .filter((line) => line.source === 'manual' || line.id.startsWith('manual-'))
+    .map((line) => ({ ...line, reference: line.reference ?? '' }));
   return { ...quote, clientName: quote.clientName || state.info.nomClient, lines: [...equipment, ...manual] };
 }
 
@@ -142,7 +185,10 @@ export function loadQuoteDraft(): QuoteDraft | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as QuoteDraft;
     const currency = CURRENCY_OPTIONS.some((item) => item.code === parsed.currency) ? parsed.currency : 'XOF';
-    return { ...parsed, currency };
+    const lines = Array.isArray(parsed.lines)
+      ? parsed.lines.map((line) => ({ ...line, reference: line.reference ?? '' }))
+      : [];
+    return { ...parsed, currency, lines };
   } catch { return null; }
 }
 
@@ -160,6 +206,29 @@ export function formatCurrency(value: number, currency: CurrencyCode): string {
   } catch {
     return `${formatXof(value)} ${getCurrencyLabel(currency)}`;
   }
+}
+
+const PDF_SAFE_CURRENCY_SYMBOLS: Partial<Record<CurrencyCode, string>> = {
+  XOF: 'FCFA',
+  XAF: 'FCFA',
+  EUR: '€',
+  USD: '$',
+  GBP: '£',
+  CAD: 'CA$',
+  AUD: 'A$',
+  CHF: 'CHF',
+  BRL: 'R$',
+  ZAR: 'R',
+};
+
+/** Formate un montant avec espaces ASCII standards et symbole compatible Helvetica (sans débordement ni caractère cassé dans jsPDF). */
+export function formatCurrencyPdf(value: number, currency: CurrencyCode): string {
+  const safeVal = Number.isFinite(value) ? Math.round(value) : 0;
+  const formattedNumber = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 })
+    .format(safeVal)
+    .replace(/[\u00a0\u202f]/g, ' ');
+  const label = PDF_SAFE_CURRENCY_SYMBOLS[currency] ?? currency;
+  return `${formattedNumber} ${label}`;
 }
 
 function positive(value: number): number { return Number.isFinite(value) && value > 0 ? value : 0; }
