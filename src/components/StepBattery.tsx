@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
+import { useUiMode } from '../context/UiModeContext';
 import { Field, NumberInput, SelectInput, Spec } from './Fields';
 import StepHeader from './StepHeader';
 import EquipmentPicker from './EquipmentPicker';
@@ -14,6 +15,7 @@ const technologies = ['Lithium', 'AGM', 'GEL', 'Plomb', 'Autre'] as const;
 
 export default function StepBattery() {
   const { state, updateBatterieParams, updateBatterie, setBatterieChoisie, updateOptimisationBatterie } = useProject();
+  const { isExpert, setMode } = useUiMode();
   const navigate = useNavigate();
   const { t } = useI18n();
 
@@ -64,34 +66,38 @@ export default function StepBattery() {
     <div className="max-w-3xl">
       <StepHeader num="4" titre={t('batterySizing')} description={t('batteryDescription', { voltage: state.info.tensionSysteme })} />
 
-      <div className="grid sm:grid-cols-3 gap-6 mb-8">
-        <Field label={t('autonomy')}>
+      <div className={`grid gap-6 mb-8 ${isExpert ? 'sm:grid-cols-3' : 'max-w-xs'}`}>
+        <Field label={t('autonomy')} hint={!isExpert ? `DoD utilisé : ${Math.round(state.batterieParams.dod * 100)} % · rendement : ${Math.round(state.batterieParams.rendementBatterie * 100)} %` : undefined}>
           <NumberInput value={state.batterieParams.autonomieJours} min={0.1} onChange={(v) => updateBatterieParams({ autonomieJours: v })} />
         </Field>
-        <Field label={t('depthDischarge')} hint="Entre 0 et 1.">
-          <NumberInput
-            value={state.batterieParams.dod}
-            min={0.01}
-            max={1}
-            step={0.05}
-            onChange={(v) => {
-              updateBatterieParams({ dod: v });
-              updateBatterie({ dodRecommande: v });
-            }}
-          />
-        </Field>
-        <Field label={t('batteryEfficiency')}>
-          <NumberInput
-            value={state.batterieParams.rendementBatterie}
-            min={0.01}
-            max={1}
-            step={0.01}
-            onChange={(v) => {
-              updateBatterieParams({ rendementBatterie: v });
-              updateBatterie({ rendement: v });
-            }}
-          />
-        </Field>
+        {isExpert && (
+          <>
+            <Field label={t('depthDischarge')} hint="Entre 0 et 1.">
+              <NumberInput
+                value={state.batterieParams.dod}
+                min={0.01}
+                max={1}
+                step={0.05}
+                onChange={(v) => {
+                  updateBatterieParams({ dod: v });
+                  updateBatterie({ dodRecommande: v });
+                }}
+              />
+            </Field>
+            <Field label={t('batteryEfficiency')}>
+              <NumberInput
+                value={state.batterieParams.rendementBatterie}
+                min={0.01}
+                max={1}
+                step={0.01}
+                onChange={(v) => {
+                  updateBatterieParams({ rendementBatterie: v });
+                  updateBatterie({ rendement: v });
+                }}
+              />
+            </Field>
+          </>
+        )}
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-10">
@@ -125,73 +131,91 @@ export default function StepBattery() {
           </div>
         </Field>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <Field label={t('batteryVoltage')}>
-            <NumberInput value={state.batterie.tensionNominale} min={1} onChange={(v) => modifierBatterieManuelle({ tensionNominale: v })} />
-          </Field>
-          <Field label={t('batteryCapacity')}>
-            <NumberInput value={state.batterie.capaciteAh} min={1} onChange={(v) => modifierBatterieManuelle({ capaciteAh: v })} />
-          </Field>
-          <Field label={t('recommendedDod')}>
-            <NumberInput
-              value={state.batterie.dodRecommande}
-              min={0.01}
-              max={1}
-              step={0.05}
-              onChange={(v) => {
-                updateBatterie({ dodRecommande: v });
-                updateBatterieParams({ dod: v });
-              }}
-            />
-          </Field>
-          <Field label={t('technology')}>
-            <SelectInput value={state.batterie.technologie} onChange={(v) => modifierBatterieManuelle({ technologie: v })} options={technologies} />
-          </Field>
-        </div>
+        {isExpert ? (
+          <>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <Field label={t('batteryVoltage')}>
+                <NumberInput value={state.batterie.tensionNominale} min={1} onChange={(v) => modifierBatterieManuelle({ tensionNominale: v })} />
+              </Field>
+              <Field label={t('batteryCapacity')}>
+                <NumberInput value={state.batterie.capaciteAh} min={1} onChange={(v) => modifierBatterieManuelle({ capaciteAh: v })} />
+              </Field>
+              <Field label={t('recommendedDod')}>
+                <NumberInput
+                  value={state.batterie.dodRecommande}
+                  min={0.01}
+                  max={1}
+                  step={0.05}
+                  onChange={(v) => {
+                    updateBatterie({ dodRecommande: v });
+                    updateBatterieParams({ dod: v });
+                  }}
+                />
+              </Field>
+              <Field label={t('technology')}>
+                <SelectInput value={state.batterie.technologie} onChange={(v) => modifierBatterieManuelle({ technologie: v })} options={technologies} />
+              </Field>
+            </div>
 
-        {state.batterieChoisie && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-forest-200 bg-forest-50 px-3 py-2 text-xs">
-            <span className="font-medium text-forest-950">
-              Modèle sélectionné : {state.batterieChoisie.manufacturer} {state.batterieChoisie.model}
-            </span>
-            <button
-              type="button"
-              onClick={() => setBatterieChoisie(null)}
-              className="text-forest-800 underline hover:text-forest-950"
-            >
-              Retirer
-            </button>
+            {state.batterieChoisie && (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-forest-200 bg-forest-50 px-3 py-2 text-xs">
+                <span className="font-medium text-forest-950">
+                  Modèle sélectionné : {state.batterieChoisie.manufacturer} {state.batterieChoisie.model}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setBatterieChoisie(null)}
+                  className="text-forest-800 underline hover:text-forest-950"
+                >
+                  Retirer
+                </button>
+              </div>
+            )}
+
+            <details className="rounded-md border border-forest-100 bg-forest-50/40 p-3">
+              <summary className="cursor-pointer text-sm font-medium text-forest-900">
+                {t('chooseBattery', { technology: state.batterie.technologie })} (optionnel)
+              </summary>
+              <div className="mt-3">
+                <EquipmentPicker
+                  key={state.batterie.technologie}
+                  items={catalogueFiltre}
+                  getId={(b) => b.id}
+                  getLabel={(b) => `${b.manufacturer} ${b.model} — ${b.nominalVoltage ?? '—'} V / ${b.nominalCapacityAh ?? '—'} Ah`}
+                  getSearchText={(b) => `${b.manufacturer} ${b.model} ${b.technology}`}
+                  onSelect={choisirBatterie}
+                  onClear={() => setBatterieChoisie(null)}
+                  isSelectable={() => true}
+                  placeholder={`${t('search')} ${state.batterie.technologie}…`}
+                  renderDetails={(b) => (
+                    <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5 text-xs font-mono-num">
+                      <Spec label={t('technology')} value={b.technology} mono={false} />
+                      <Spec label="DoD max" value={b.maxDoD === null ? 'Non documenté' : `${b.maxDoD} %`} />
+                      <Spec label={t('nominalEnergy')} value={b.nominalEnergyKWh ? `${b.nominalEnergyKWh} kWh` : '—'} />
+                      <Spec label="Cycles" value={b.cycleLife ? `${b.cycleLife}` : '—'} />
+                      <Spec label="Poids" value={b.weightKg ? `${b.weightKg} kg` : '—'} />
+                    </dl>
+                  )}
+                />
+                {catalogueFiltre.length === 0 && <p className="text-xs text-ink/50 mt-2">{t('noResults')}</p>}
+              </div>
+            </details>
+          </>
+        ) : (
+          <div className="space-y-2">
+            {state.batterieChoisie && (
+              <p className="rounded-md border border-forest-200 bg-forest-50 px-3 py-2 text-xs font-medium text-forest-950">
+                Modèle sélectionné : {state.batterieChoisie.manufacturer} {state.batterieChoisie.model} ({state.batterie.tensionNominale} V / {state.batterie.capaciteAh} Ah)
+              </p>
+            )}
+            <p className="text-xs text-ink/60">
+              Choisissez directement une proposition recommandée ci-dessous.{' '}
+              <button type="button" onClick={() => setMode('expert')} className="text-forest-800 underline hover:text-forest-950">
+                Mode Expert : ajuster le DoD, le rendement ou saisir un modèle manuellement
+              </button>
+            </p>
           </div>
         )}
-
-        <details className="rounded-md border border-forest-100 bg-forest-50/40 p-3">
-          <summary className="cursor-pointer text-sm font-medium text-forest-900">
-            {t('chooseBattery', { technology: state.batterie.technologie })} (optionnel)
-          </summary>
-          <div className="mt-3">
-            <EquipmentPicker
-              key={state.batterie.technologie}
-              items={catalogueFiltre}
-              getId={(b) => b.id}
-              getLabel={(b) => `${b.manufacturer} ${b.model} — ${b.nominalVoltage ?? '—'} V / ${b.nominalCapacityAh ?? '—'} Ah`}
-              getSearchText={(b) => `${b.manufacturer} ${b.model} ${b.technology}`}
-              onSelect={choisirBatterie}
-              onClear={() => setBatterieChoisie(null)}
-              isSelectable={() => true}
-              placeholder={`${t('search')} ${state.batterie.technologie}…`}
-              renderDetails={(b) => (
-                <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5 text-xs font-mono-num">
-                  <Spec label={t('technology')} value={b.technology} mono={false} />
-                  <Spec label="DoD max" value={b.maxDoD === null ? 'Non documenté' : `${b.maxDoD} %`} />
-                  <Spec label={t('nominalEnergy')} value={b.nominalEnergyKWh ? `${b.nominalEnergyKWh} kWh` : '—'} />
-                  <Spec label="Cycles" value={b.cycleLife ? `${b.cycleLife}` : '—'} />
-                  <Spec label="Poids" value={b.weightKg ? `${b.weightKg} kg` : '—'} />
-                </dl>
-              )}
-            />
-            {catalogueFiltre.length === 0 && <p className="text-xs text-ink/50 mt-2">{t('noResults')}</p>}
-          </div>
-        </details>
       </div>
 
       <BatteryParkAnalysis

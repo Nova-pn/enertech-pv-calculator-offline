@@ -1,5 +1,6 @@
 import { HashRouter, Routes, Route } from 'react-router-dom';
 import { ProjectProvider } from './context/ProjectContext';
+import { UiModeProvider } from './context/UiModeContext';
 import Layout from './components/Layout';
 import Home from './components/Home';
 import StepProject from './components/StepProject';
@@ -16,7 +17,7 @@ import About from './components/About';
 import Projects from './components/Projects';
 
 export default function App() {
-  return <ProjectProvider><HashRouter><Routes><Route element={<Layout />}>
+  return <UiModeProvider><ProjectProvider><HashRouter><Routes><Route element={<Layout />}>
     <Route index element={<Home />} />
     <Route path="dimensionnement/projet" element={<StepProject />} />
     <Route path="dimensionnement/consommation" element={<StepConsumption />} />
@@ -30,5 +31,5 @@ export default function App() {
     <Route path="fournisseurs" element={<Suppliers />} />
     <Route path="a-propos" element={<About />} />
     <Route path="projets" element={<Projects />} />
-  </Route></Routes></HashRouter></ProjectProvider>;
+  </Route></Routes></HashRouter></ProjectProvider></UiModeProvider>;
 }

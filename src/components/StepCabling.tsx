@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
+import { useUiMode } from '../context/UiModeContext';
 import { Field, NumberInput, Spec } from './Fields';
 import StepHeader from './StepHeader';
 import EquipmentPicker from './EquipmentPicker';
@@ -16,6 +17,7 @@ import AutomaticRecommendation from './AutomaticRecommendation';
 
 export default function StepCabling() {
   const { state, updateCablage, setCableChoisi, setProtectionChoisie } = useProject();
+  const { isExpert, setMode } = useUiMode();
   const { t } = useI18n();
   // Mêmes données de champ PV que les étapes MPPT/PWM et la page Résultats — aucun second calcul du champ ici.
   const results = useResults(state);
@@ -91,52 +93,58 @@ export default function StepCabling() {
       </div>
 
       <h3 className="font-display font-medium text-forest-950 mb-3">{t('cable')}</h3>
-      <div className="grid sm:grid-cols-2 gap-6 mb-4">
-        <Field label={t('cableLength')} hint={t('cableLength')}>
+      <div className={`grid gap-6 mb-4 ${isExpert ? 'sm:grid-cols-2' : 'max-w-xs'}`}>
+        <Field label={t('cableLength')} hint={!isExpert ? `Chute max autorisée : ${state.cablage.chuteTensionMaxPourcent} %` : t('cableLength')}>
           <NumberInput value={state.cablage.longueurAllerM} min={0} onChange={(v) => updateCablage({ longueurAllerM: v })} />
         </Field>
-        <Field label={t('maxVoltageDrop')}>
-          <NumberInput value={state.cablage.chuteTensionMaxPourcent} min={0.1} step={0.1} onChange={(v) => updateCablage({ chuteTensionMaxPourcent: v })} />
-        </Field>
-      </div>
-
-      <div className="rounded-md px-4 py-3 text-sm border border-forest-200 bg-forest-100/40 mb-4">
-        {sectionTheorique === null ? (
-          <p>{t('insufficientData')}</p>
-        ) : (
-          <>
-            <p>
-              {t('theoreticalSectionText', { resistivity: RESISTIVITE_CUIVRE_OHM_MM2_PAR_M })}{' '}
-              <span className="font-mono-num font-medium">{sectionTheorique.toFixed(2)} mm²</span>
-            </p>
-            {!state.cableChoisi && <p className="mt-1">
-              {t('catalogRecommended')}{' '}
-              <span className="font-mono-num font-medium">
-                {cableRecommande ? `${cableRecommande.crossSectionMm2} mm² (${cableRecommande.manufacturer} ${cableRecommande.model})` : t('noCableCovers')}
-              </span>
-            </p>}
-          </>
+        {isExpert && (
+          <Field label={t('maxVoltageDrop')}>
+            <NumberInput value={state.cablage.chuteTensionMaxPourcent} min={0.1} step={0.1} onChange={(v) => updateCablage({ chuteTensionMaxPourcent: v })} />
+          </Field>
         )}
       </div>
 
-      <EquipmentPicker
-        items={cableCatalog}
-        getId={(c) => c.id}
-        getLabel={(c: CableCatalogItem) => `${c.model} (${c.manufacturer})`}
-        getSearchText={(c) => `${c.manufacturer} ${c.model} ${c.crossSectionMm2}mm2`}
-        onSelect={(c) => setCableChoisi(c)}
-        onClear={() => setCableChoisi(null)}
-        placeholder={t('chooseCable')}
-        renderDetails={(c) => (
-          <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5 text-xs font-mono-num">
-            <Spec label={t('section')} value={`${c.crossSectionMm2} mm²`} />
-            <Spec label={t('resistance')} value={`${c.resistanceOhmPerKm} Ω/km`} />
-            <Spec label={t('allowableCurrent')} value={`${c.currentCarryingCapacityA} A`} />
-            <Spec label={t('maxDcVoltage')} value={`${c.maxVoltageDcV} V`} />
-            <Spec label={t('standard')} value={c.standard || '—'} mono={false} />
-          </dl>
-        )}
-      />
+      {isExpert && (
+        <>
+          <div className="rounded-md px-4 py-3 text-sm border border-forest-200 bg-forest-100/40 mb-4">
+            {sectionTheorique === null ? (
+              <p>{t('insufficientData')}</p>
+            ) : (
+              <>
+                <p>
+                  {t('theoreticalSectionText', { resistivity: RESISTIVITE_CUIVRE_OHM_MM2_PAR_M })}{' '}
+                  <span className="font-mono-num font-medium">{sectionTheorique.toFixed(2)} mm²</span>
+                </p>
+                {!state.cableChoisi && <p className="mt-1">
+                  {t('catalogRecommended')}{' '}
+                  <span className="font-mono-num font-medium">
+                    {cableRecommande ? `${cableRecommande.crossSectionMm2} mm² (${cableRecommande.manufacturer} ${cableRecommande.model})` : t('noCableCovers')}
+                  </span>
+                </p>}
+              </>
+            )}
+          </div>
+
+          <EquipmentPicker
+            items={cableCatalog}
+            getId={(c) => c.id}
+            getLabel={(c: CableCatalogItem) => `${c.model} (${c.manufacturer})`}
+            getSearchText={(c) => `${c.manufacturer} ${c.model} ${c.crossSectionMm2}mm2`}
+            onSelect={(c) => setCableChoisi(c)}
+            onClear={() => setCableChoisi(null)}
+            placeholder={t('chooseCable')}
+            renderDetails={(c) => (
+              <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5 text-xs font-mono-num">
+                <Spec label={t('section')} value={`${c.crossSectionMm2} mm²`} />
+                <Spec label={t('resistance')} value={`${c.resistanceOhmPerKm} Ω/km`} />
+                <Spec label={t('allowableCurrent')} value={`${c.currentCarryingCapacityA} A`} />
+                <Spec label={t('maxDcVoltage')} value={`${c.maxVoltageDcV} V`} />
+                <Spec label={t('standard')} value={c.standard || '—'} mono={false} />
+              </dl>
+            )}
+          />
+        </>
+      )}
 
       {chute && (
         <div className={`mt-4 rounded-md px-4 py-3 text-sm border ${chute.acceptable ? 'border-forest-500 bg-forest-100' : 'border-sun-dark/50 bg-sun/10'}`}>
@@ -150,38 +158,57 @@ export default function StepCabling() {
         </div>
       )}
 
-      <h3 className="font-display font-medium text-forest-950 mb-3 mt-10">{t('protection')}</h3>
-      <div className="rounded-md px-4 py-3 text-sm border border-forest-200 bg-forest-100/40 mb-4">
-        {!champDimensionne ? (
-          <p>{t('insufficientData')}</p>
-        ) : (
-          <p>
-            {!state.protectionChoisie && <>{t('protectionCatalog')}{' '}
-              <span className="font-mono-num font-medium">
-                {protectionRecommandee ? `${protectionRecommandee.manufacturer} ${protectionRecommandee.model} (${protectionRecommandee.ratedCurrentARaw} A)` : t('noProtectionCovers')}
-              </span></>}
-          </p>
-        )}
-      </div>
+      {isExpert ? (
+        <>
+          <h3 className="font-display font-medium text-forest-950 mb-3 mt-10">{t('protection')}</h3>
+          <div className="rounded-md px-4 py-3 text-sm border border-forest-200 bg-forest-100/40 mb-4">
+            {!champDimensionne ? (
+              <p>{t('insufficientData')}</p>
+            ) : (
+              <p>
+                {!state.protectionChoisie && <>{t('protectionCatalog')}{' '}
+                  <span className="font-mono-num font-medium">
+                    {protectionRecommandee ? `${protectionRecommandee.manufacturer} ${protectionRecommandee.model} (${protectionRecommandee.ratedCurrentARaw} A)` : t('noProtectionCovers')}
+                  </span></>}
+              </p>
+            )}
+          </div>
 
-      <EquipmentPicker
-        items={protectionCatalog}
-        getId={(p) => p.id}
-        getLabel={(p: ProtectionCatalogItem) => `${p.model} (${p.manufacturer})`}
-        getSearchText={(p) => `${p.manufacturer} ${p.model}`}
-        onSelect={(p) => setProtectionChoisie(p)}
-        onClear={() => setProtectionChoisie(null)}
-        placeholder={t('chooseProtection')}
-        renderDetails={(p) => (
-          <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5 text-xs font-mono-num">
-            <Spec label={t('ratingRange')} value={p.ratedCurrentARaw ? `${p.ratedCurrentARaw} A` : '—'} />
-            <Spec label={t('maxDcVoltage')} value={`${p.ratedVoltageDcV} V`} />
-            <Spec label={t('breakingCapacity')} value={p.breakingCapacitykA ? `${p.breakingCapacitykA} kA` : '—'} />
-            <Spec label={t('poles')} value={p.poles ? `${p.poles}` : '—'} />
-            <Spec label={t('standard')} value={p.standard || '—'} mono={false} />
-          </dl>
-        )}
-      />
+          <EquipmentPicker
+            items={protectionCatalog}
+            getId={(p) => p.id}
+            getLabel={(p: ProtectionCatalogItem) => `${p.model} (${p.manufacturer})`}
+            getSearchText={(p) => `${p.manufacturer} ${p.model}`}
+            onSelect={(p) => setProtectionChoisie(p)}
+            onClear={() => setProtectionChoisie(null)}
+            placeholder={t('chooseProtection')}
+            renderDetails={(p) => (
+              <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5 text-xs font-mono-num">
+                <Spec label={t('ratingRange')} value={p.ratedCurrentARaw ? `${p.ratedCurrentARaw} A` : '—'} />
+                <Spec label={t('maxDcVoltage')} value={`${p.ratedVoltageDcV} V`} />
+                <Spec label={t('breakingCapacity')} value={p.breakingCapacitykA ? `${p.breakingCapacitykA} kA` : '—'} />
+                <Spec label={t('poles')} value={p.poles ? `${p.poles}` : '—'} />
+                <Spec label={t('standard')} value={p.standard || '—'} mono={false} />
+              </dl>
+            )}
+          />
+        </>
+      ) : (
+        <div className="mt-5 space-y-2">
+          {(state.cableChoisi || state.protectionChoisie) && (
+            <p className="rounded-md border border-forest-200 bg-forest-50 px-3 py-2 text-xs text-forest-950">
+              {state.cableChoisi && <>Câble : <strong>{state.cableChoisi.model}</strong> ({state.cableChoisi.crossSectionMm2} mm²)</>}
+              {state.cableChoisi && state.protectionChoisie && ' · '}
+              {state.protectionChoisie && <>Protection : <strong>{state.protectionChoisie.model}</strong> ({state.protectionChoisie.ratedCurrentARaw} A)</>}
+            </p>
+          )}
+          <p className="text-xs text-ink/60">
+            <button type="button" onClick={() => setMode('expert')} className="text-forest-800 underline hover:text-forest-950">
+              Mode Expert : régler la chute de tension max et choisir câble/protection manuellement
+            </button>
+          </p>
+        </div>
+      )}
 
 
       <div className="mt-8 flex justify-end">

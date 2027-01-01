@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useProject } from '../context/ProjectContext';
+import { useUiMode } from '../context/UiModeContext';
 import { Field, NumberInput } from './Fields';
 import { Spec } from './Fields';
 import StepHeader from './StepHeader';
@@ -19,9 +20,9 @@ import {
 
 export default function StepSolar() {
   const { state, updateSolaire, updatePanneau, updateLimites, updateConfigurationPVManuelle, setPanneauChoisi } = useProject();
+  const { isExpert, setMode } = useUiMode();
   const navigate = useNavigate();
   const { t } = useI18n();
-  const [expert, setExpert] = useState(() => localStorage.getItem('enertech-ui-mode') === 'expert');
 
   const bilan = calculerBilan(state.appareils);
   const puissancePvW = calculerPuissancePV(bilan.energieJourWh, state.solaire.hsp, state.solaire.rendementGlobal);
@@ -53,26 +54,27 @@ export default function StepSolar() {
         </Field>
       </div>
 
-      <div className="border border-forest-200 rounded-lg bg-white p-5 mb-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-          <div>
-            <h3 className="font-display font-medium text-forest-950">Orientation, inclinaison et ombrage</h3>
-            <p className="text-xs text-ink/60">Correction pédagogique ; elle ne remplace pas une étude météo locale.</p>
+      {isExpert && (
+        <div className="border border-forest-200 rounded-lg bg-white p-5 mb-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+            <div>
+              <h3 className="font-display font-medium text-forest-950">Orientation, inclinaison et ombrage</h3>
+              <p className="text-xs text-ink/60">Correction pédagogique ; elle ne remplace pas une étude météo locale.</p>
+            </div>
           </div>
-          <button type="button" className="text-xs text-forest-700 hover:underline" onClick={() => setExpert((value) => !value)}>{expert ? 'Masquer les réglages experts' : 'Afficher les réglages experts'}</button>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-          <Field label="Azimut (°)" hint="0° = sud ; ±90° = est/ouest"><NumberInput value={state.solaire.azimutDeg} min={-180} max={180} step={1} onChange={(v) => updateSolaire({ azimutDeg: v })} /></Field>
-          <Field label="Inclinaison (°)" hint="Inclinaison du plan"><NumberInput value={state.solaire.inclinaisonDeg} min={0} max={90} step={1} onChange={(v) => updateSolaire({ inclinaisonDeg: v })} /></Field>
-          <Field label="Ombrage (%)" hint="Pertes moyennes estimées"><NumberInput value={state.solaire.ombragePourcent} min={0} max={95} step={1} onChange={(v) => updateSolaire({ ombragePourcent: v })} /></Field>
-        </div>
-        {expert && <div className="mt-5">
-          <p className="text-xs text-ink/60 mb-2">Profil mensuel HSP relatif (1,00 = moyenne saisie)</p>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-            {state.solaire.profilMensuelHsp.map((value, index) => <label key={index} className="text-[11px] text-ink/60">{['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Aoû','Sep','Oct','Nov','Déc'][index]}<NumberInput value={value} min={0} max={3} step={0.01} onChange={(v) => { const profile = [...state.solaire.profilMensuelHsp]; profile[index] = v; updateSolaire({ profilMensuelHsp: profile }); }} /></label>)}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <Field label="Azimut (°)" hint="0° = sud ; ±90° = est/ouest"><NumberInput value={state.solaire.azimutDeg} min={-180} max={180} step={1} onChange={(v) => updateSolaire({ azimutDeg: v })} /></Field>
+            <Field label="Inclinaison (°)" hint="Inclinaison du plan"><NumberInput value={state.solaire.inclinaisonDeg} min={0} max={90} step={1} onChange={(v) => updateSolaire({ inclinaisonDeg: v })} /></Field>
+            <Field label="Ombrage (%)" hint="Pertes moyennes estimées"><NumberInput value={state.solaire.ombragePourcent} min={0} max={95} step={1} onChange={(v) => updateSolaire({ ombragePourcent: v })} /></Field>
           </div>
-        </div>}
-      </div>
+          <div className="mt-5">
+            <p className="text-xs text-ink/60 mb-2">Profil mensuel HSP relatif (1,00 = moyenne saisie)</p>
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              {state.solaire.profilMensuelHsp.map((value, index) => <label key={index} className="text-[11px] text-ink/60">{['Jan','Fév','Mar','Avr','Mai','Juin','Juil','Aoû','Sep','Oct','Nov','Déc'][index]}<NumberInput value={value} min={0} max={3} step={0.01} onChange={(v) => { const profile = [...state.solaire.profilMensuelHsp]; profile[index] = v; updateSolaire({ profilMensuelHsp: profile }); }} /></label>)}
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="bg-forest-100 rounded-md px-4 py-3 mb-8 text-sm">
         {t('theoreticalPv')} : <span className="font-mono-num font-semibold">{isFinite(puissancePvW) ? puissancePvW.toFixed(0) : '—'} W</span>
@@ -104,72 +106,88 @@ export default function StepSolar() {
           </dl>
         )}
       />
-      <p className="text-xs text-ink/50 mt-2 mb-8">
-        {t('editableFields')}
-      </p>
+      {isExpert && (
+        <>
+          <p className="text-xs text-ink/50 mt-2 mb-8">
+            {t('editableFields')}
+          </p>
 
-      <h3 className="font-display font-medium text-forest-950 mb-3">{t('panelFeatures')}</h3>
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-8">
-        <Field label={t('editablePanelPower')}>
-          <NumberInput value={state.panneau.puissanceW} min={1} onChange={(v) => updatePanneau({ puissanceW: v })} />
-        </Field>
-        <Field label="Voc (V)">
-          <NumberInput value={state.panneau.voc} min={0} onChange={(v) => updatePanneau({ voc: v })} />
-        </Field>
-        <Field label="Vmp (V)">
-          <NumberInput value={state.panneau.vmp} min={0} onChange={(v) => updatePanneau({ vmp: v })} />
-        </Field>
-        <Field label="Isc (A)">
-          <NumberInput value={state.panneau.isc} min={0} onChange={(v) => updatePanneau({ isc: v })} />
-        </Field>
-        <Field label="Imp (A)">
-          <NumberInput value={state.panneau.imp} min={0} onChange={(v) => updatePanneau({ imp: v })} />
-        </Field>
-      </div>
+          <h3 className="font-display font-medium text-forest-950 mb-3">{t('panelFeatures')}</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-8">
+            <Field label={t('editablePanelPower')}>
+              <NumberInput value={state.panneau.puissanceW} min={1} onChange={(v) => updatePanneau({ puissanceW: v })} />
+            </Field>
+            <Field label="Voc (V)">
+              <NumberInput value={state.panneau.voc} min={0} onChange={(v) => updatePanneau({ voc: v })} />
+            </Field>
+            <Field label="Vmp (V)">
+              <NumberInput value={state.panneau.vmp} min={0} onChange={(v) => updatePanneau({ vmp: v })} />
+            </Field>
+            <Field label="Isc (A)">
+              <NumberInput value={state.panneau.isc} min={0} onChange={(v) => updatePanneau({ isc: v })} />
+            </Field>
+            <Field label="Imp (A)">
+              <NumberInput value={state.panneau.imp} min={0} onChange={(v) => updatePanneau({ imp: v })} />
+            </Field>
+          </div>
+        </>
+      )}
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
+      <div className={`grid grid-cols-2 sm:grid-cols-3 gap-4 ${isExpert ? 'mb-8' : 'my-8'}`}>
         <Stat label={t('panelCount')} value={dimensionnement.nombrePanneaux.toString()} />
         <Stat label={t('installedPower')} value={`${(dimensionnement.puissanceInstalleeW / 1000).toFixed(2)} kWc`} />
         <Stat label={t('gapNeed')} value={`${dimensionnement.ecartPourcent >= 0 ? '+' : ''}${dimensionnement.ecartPourcent.toFixed(1)} %`} />
       </div>
 
-      <div className="border border-forest-200 rounded-lg bg-white p-5 mb-8">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-          <h3 className="font-display font-medium text-forest-950">{t('manualPvConfiguration')}</h3>
-          {state.configurationPVManuelle && <button type="button" onClick={() => updateConfigurationPVManuelle(null)} className="text-xs text-alert hover:underline">{t('useAutomaticConfiguration')}</button>}
-        </div>
-        <p className="text-xs text-ink/60 mb-4">{t('manualPvConfigurationHint')}</p>
-        <div className="grid grid-cols-2 gap-4">
-          <Field label={t('panelsInSeries')}>
-            <NumberInput value={state.configurationPVManuelle?.enSerie ?? (autoConfig.enSerie || 1)} min={1} step={1} onChange={(v) => updateConfigurationPVManuelle({ enSerie: Math.max(1, Math.round(v)), enParallele: state.configurationPVManuelle?.enParallele ?? (autoConfig.enParallele || 1) })} />
-          </Field>
-          <Field label={t('branchesInParallel')}>
-            <NumberInput value={state.configurationPVManuelle?.enParallele ?? (autoConfig.enParallele || 1)} min={1} step={1} onChange={(v) => updateConfigurationPVManuelle({ enSerie: state.configurationPVManuelle?.enSerie ?? (autoConfig.enSerie || 1), enParallele: Math.max(1, Math.round(v)) })} />
-          </Field>
-        </div>
-      </div>
+      {isExpert && (
+        <>
+          <div className="border border-forest-200 rounded-lg bg-white p-5 mb-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+              <h3 className="font-display font-medium text-forest-950">{t('manualPvConfiguration')}</h3>
+              {state.configurationPVManuelle && <button type="button" onClick={() => updateConfigurationPVManuelle(null)} className="text-xs text-alert hover:underline">{t('useAutomaticConfiguration')}</button>}
+            </div>
+            <p className="text-xs text-ink/60 mb-4">{t('manualPvConfigurationHint')}</p>
+            <div className="grid grid-cols-2 gap-4">
+              <Field label={t('panelsInSeries')}>
+                <NumberInput value={state.configurationPVManuelle?.enSerie ?? (autoConfig.enSerie || 1)} min={1} step={1} onChange={(v) => updateConfigurationPVManuelle({ enSerie: Math.max(1, Math.round(v)), enParallele: state.configurationPVManuelle?.enParallele ?? (autoConfig.enParallele || 1) })} />
+              </Field>
+              <Field label={t('branchesInParallel')}>
+                <NumberInput value={state.configurationPVManuelle?.enParallele ?? (autoConfig.enParallele || 1)} min={1} step={1} onChange={(v) => updateConfigurationPVManuelle({ enSerie: state.configurationPVManuelle?.enSerie ?? (autoConfig.enSerie || 1), enParallele: Math.max(1, Math.round(v)) })} />
+              </Field>
+            </div>
+          </div>
 
-      <h3 className="font-display font-medium text-forest-950 mb-3">{t('inverterLimits')}</h3>
-      <p className="text-xs text-ink/55 mb-4 max-w-lg">{t('inverterLimitsNote')}</p>
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-        <Field label={t('pvMaxVoltage')}>
-          <NumberInput value={state.limites.tensionPvMax} min={0} onChange={(v) => updateLimites({ tensionPvMax: v })} />
-        </Field>
-        <Field label="MPPT min (V)">
-          <NumberInput value={state.limites.tensionMpptMin} min={0} onChange={(v) => updateLimites({ tensionMpptMin: v })} />
-        </Field>
-        <Field label="MPPT max (V)">
-          <NumberInput value={state.limites.tensionMpptMax} min={0} onChange={(v) => updateLimites({ tensionMpptMax: v })} />
-        </Field>
-        <Field label={t('pvMaxCurrent')}>
-          <NumberInput value={state.limites.courantPvMax} min={0} onChange={(v) => updateLimites({ courantPvMax: v })} />
-        </Field>
-      </div>
+          <h3 className="font-display font-medium text-forest-950 mb-3">{t('inverterLimits')}</h3>
+          <p className="text-xs text-ink/55 mb-4 max-w-lg">{t('inverterLimitsNote')}</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+            <Field label={t('pvMaxVoltage')}>
+              <NumberInput value={state.limites.tensionPvMax} min={0} onChange={(v) => updateLimites({ tensionPvMax: v })} />
+            </Field>
+            <Field label="MPPT min (V)">
+              <NumberInput value={state.limites.tensionMpptMin} min={0} onChange={(v) => updateLimites({ tensionMpptMin: v })} />
+            </Field>
+            <Field label="MPPT max (V)">
+              <NumberInput value={state.limites.tensionMpptMax} min={0} onChange={(v) => updateLimites({ tensionMpptMax: v })} />
+            </Field>
+            <Field label={t('pvMaxCurrent')}>
+              <NumberInput value={state.limites.courantPvMax} min={0} onChange={(v) => updateLimites({ courantPvMax: v })} />
+            </Field>
+          </div>
+        </>
+      )}
 
-      <div className="rounded-md px-4 py-3 text-sm border border-forest-200 bg-forest-100/40">
+      <div className="rounded-md px-4 py-3 text-sm border border-forest-200 bg-forest-100/40 space-y-1.5">
         {config.totalPanneaux > 0 && (
           <p className="font-mono-num text-xs">
             {config.enSerie}S × {config.enParallele}P — Vmp {config.vmpChamp.toFixed(1)} V, Voc {config.vocChamp.toFixed(1)} V, {config.courantChamp.toFixed(1)} A, {(config.puissanceChamp / 1000).toFixed(2)} kWc
+          </p>
+        )}
+        {!isExpert && (
+          <p className="text-xs text-ink/60">
+            Configuration calculée automatiquement.{' '}
+            <button type="button" onClick={() => setMode('expert')} className="text-forest-800 underline hover:text-forest-950">
+              Mode Expert : orientation, profil mensuel, série/parallèle et limites MPPT
+            </button>
           </p>
         )}
       </div>

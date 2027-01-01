@@ -1,11 +1,13 @@
 import { useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
+import { useUiMode } from '../context/UiModeContext';
 import { calculerBilan, energieQuotidienneAppareil, puissanceDemarrageAppareil } from '../engine/calculations';
 import StepHeader from './StepHeader';
 import { useI18n } from '../i18n';
 
 export default function StepConsumption() {
   const { state, addAppareil, updateAppareil, removeAppareil } = useProject();
+  const { isExpert, setMode } = useUiMode();
   const { t } = useI18n();
   const navigate = useNavigate();
   const bilan = calculerBilan(state.appareils);
@@ -27,7 +29,7 @@ export default function StepConsumption() {
       />
 
       <div className="overflow-x-auto -mx-4 sm:mx-0 rounded-lg border border-forest-200 bg-white">
-        <table className="w-full text-sm min-w-[820px]">
+        <table className={`w-full text-sm ${isExpert ? 'min-w-[820px]' : 'min-w-[680px]'}`}>
           <thead>
             <tr className="text-left text-xs uppercase tracking-wide text-forest-700 bg-forest-100/70 border-b border-forest-200">
               <th className="py-3 pl-4 pr-2 font-medium">{t('device')}</th>
@@ -35,7 +37,7 @@ export default function StepConsumption() {
               <th className="py-3 px-2 font-medium">Puissance de démarrage (W)</th>
               <th className="py-3 px-2 font-medium">{t('quantity')}</th>
               <th className="py-3 px-2 font-medium">{t('hoursDay')}</th>
-              <th className="py-3 px-2 font-medium">Coefficient d'utilisation</th>
+              {isExpert && <th className="py-3 px-2 font-medium">Coefficient d'utilisation</th>}
               <th className="py-3 px-2 font-medium">{t('importantStartup')}</th>
               <th className="py-3 px-2 font-medium text-right">{t('dailyEnergy')}</th>
               <th className="py-3 pr-4 pl-2" />
@@ -93,17 +95,19 @@ export default function StepConsumption() {
                     onChange={(e) => updateAppareil(a.id, { heuresParJour: parseFloat(e.target.value) || 0 })}
                   />
                 </td>
-                <td className="py-2 px-2">
-                  <input
-                    type="number"
-                    className="w-16 rounded border border-forest-200 px-2 py-1.5 font-mono-num focus:border-forest-500"
-                    value={a.coefficient}
-                    min={0}
-                    max={1}
-                    step={0.1}
-                    onChange={(e) => updateAppareil(a.id, { coefficient: parseFloat(e.target.value) || 0 })}
-                  />
-                </td>
+                {isExpert && (
+                  <td className="py-2 px-2">
+                    <input
+                      type="number"
+                      className="w-16 rounded border border-forest-200 px-2 py-1.5 font-mono-num focus:border-forest-500"
+                      value={a.coefficient}
+                      min={0}
+                      max={1}
+                      step={0.1}
+                      onChange={(e) => updateAppareil(a.id, { coefficient: parseFloat(e.target.value) || 0 })}
+                    />
+                  </td>
+                )}
                 <td className="py-2 px-2 text-center">
                   <input
                     type="checkbox"
@@ -132,10 +136,16 @@ export default function StepConsumption() {
       </button>
 
       <p className="text-xs text-ink/55 mt-3 max-w-xl leading-relaxed">
-        Le coefficient d'utilisation représente le fonctionnement moyen réel de l'appareil. La puissance de démarrage
-        indique la puissance de démarrage unitaire en W : la puissance totale de démarrage vaut la somme de
-        (puissance de démarrage unitaire × quantité). La pointe d'onduleur ajoute ensuite le plus grand surplus de
-        démarrage à la puissance nominale totale.
+        {isExpert ? (
+          <>Le coefficient d'utilisation représente le fonctionnement moyen réel de l'appareil. La puissance de démarrage indique la puissance de démarrage unitaire en W : la puissance totale de démarrage vaut la somme de (puissance de démarrage unitaire × quantité). La pointe d'onduleur ajoute ensuite le plus grand surplus de démarrage à la puissance nominale totale.</>
+        ) : (
+          <>
+            Renseignez la puissance de démarrage unitaire en W pour les appareils concernés (frigo, pompe, ventilateur, climatiseur) : elle sert au choix de l’onduleur.{' '}
+            <button type="button" onClick={() => setMode('expert')} className="text-forest-800 underline hover:text-forest-950">
+              Mode Expert : régler le coefficient d’utilisation
+            </button>
+          </>
+        )}
       </p>
 
       <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">

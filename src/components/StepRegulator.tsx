@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
+import { useUiMode } from '../context/UiModeContext';
 import { Field, NumberInput, Spec } from './Fields';
 import StepHeader from './StepHeader';
 import EquipmentPicker from './EquipmentPicker';
@@ -14,6 +15,7 @@ const calibresCourants = [40, 50, 60, 80, 100, 120, 150];
 
 export default function StepRegulator() {
   const { state, updateRegulateurParams, setRegulateurChoisi } = useProject();
+  const { isExpert, setMode } = useUiMode();
   const [candidateId, setCandidateId] = useState('');
   // Résultats calculés une seule fois, à partir des mêmes données de champ PV que la page Résultats et le PDF.
   const results = useResults(state);
@@ -63,11 +65,17 @@ export default function StepRegulator() {
           : t('pwmExplanation')}
       </p>
 
-      <Field label={t('sizingMargin')}>
-        <div className="max-w-[160px]">
-          <NumberInput value={state.regulateurParams.margePourcent} min={0} max={200} onChange={(v) => updateRegulateurParams({ margePourcent: v })} />
-        </div>
-      </Field>
+      {isExpert ? (
+        <Field label={t('sizingMargin')}>
+          <div className="max-w-[160px]">
+            <NumberInput value={state.regulateurParams.margePourcent} min={0} max={200} onChange={(v) => updateRegulateurParams({ margePourcent: v })} />
+          </div>
+        </Field>
+      ) : (
+        <p className="text-xs text-ink/60">
+          Marge de sécurité appliquée : <span className="font-mono-num font-medium">{state.regulateurParams.margePourcent} %</span>.
+        </p>
+      )}
 
       <div className="grid grid-cols-2 gap-4 my-8">
         {!champDimensionne ? (
@@ -92,43 +100,60 @@ export default function StepRegulator() {
         {recommandation.equipement ? <><p><strong>{recommandation.candidats.find((item) => item.id === activeCandidateId)?.manufacturer} {recommandation.candidats.find((item) => item.id === activeCandidateId)?.model}</strong> — calibre {recommandation.candidats.find((item) => item.id === activeCandidateId)?.maxChargeCurrentA} A, type {recommandation.candidats.find((item) => item.id === activeCandidateId)?.type}.</p><RecommendationOptions options={recommandation.candidats.map((item) => ({ id: item.id, label: `${item.manufacturer} ${item.model} — ${item.maxChargeCurrentA} A` }))} value={activeCandidateId} onChange={setCandidateId} /></> : <p>Aucun régulateur suffisamment documenté ne couvre le courant, la tension et les limites PV demandés.</p>}
       </AutomaticRecommendation>
 
-      <h3 className="font-display font-medium text-forest-950 mb-3">{t('chooseController', { type })}</h3>
-      <EquipmentPicker
-        key={type}
-        items={catalogueFiltre}
-        getId={(r) => r.id}
-        getLabel={(r) => `${r.manufacturer} ${r.model} — ${r.maxChargeCurrentA} A`}
-        getSearchText={(r) => `${r.manufacturer} ${r.model}`}
-        onSelect={choisirRegulateur}
-        onClear={() => setRegulateurChoisi(null)}
-        placeholder={`${t('search')} ${type}…`}
-        renderDetails={(r) => (
-          <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5 text-xs font-mono-num">
-            <Spec label={t('maxCurrent')} value={`${r.maxChargeCurrentA} A`} />
-            <Spec label={t('pvMaxVoltage')} value={r.maxPvVoltageV != null ? `${r.maxPvVoltageV} V` : r.maxPvVoltageVRaw || '—'} />
-            <Spec label={t('batteryVoltage')} value={r.batteryVoltage || '—'} mono={false} />
-            <Spec label={t('maxEfficiency')} value={r.maxEfficiencyPct ? `${r.maxEfficiencyPct} %` : '—'} />
-            <Spec label={t('weight')} value={r.weightKg ? `${r.weightKg} kg` : '—'} />
-            <Spec label={t('verification')} value={r.verificationLevel || '—'} mono={false} />
-          </dl>
-        )}
-      />
+      {isExpert ? (
+        <>
+          <h3 className="font-display font-medium text-forest-950 mb-3">{t('chooseController', { type })}</h3>
+          <EquipmentPicker
+            key={type}
+            items={catalogueFiltre}
+            getId={(r) => r.id}
+            getLabel={(r) => `${r.manufacturer} ${r.model} — ${r.maxChargeCurrentA} A`}
+            getSearchText={(r) => `${r.manufacturer} ${r.model}`}
+            onSelect={choisirRegulateur}
+            onClear={() => setRegulateurChoisi(null)}
+            placeholder={`${t('search')} ${type}…`}
+            renderDetails={(r) => (
+              <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5 text-xs font-mono-num">
+                <Spec label={t('maxCurrent')} value={`${r.maxChargeCurrentA} A`} />
+                <Spec label={t('pvMaxVoltage')} value={r.maxPvVoltageV != null ? `${r.maxPvVoltageV} V` : r.maxPvVoltageVRaw || '—'} />
+                <Spec label={t('batteryVoltage')} value={r.batteryVoltage || '—'} mono={false} />
+                <Spec label={t('maxEfficiency')} value={r.maxEfficiencyPct ? `${r.maxEfficiencyPct} %` : '—'} />
+                <Spec label={t('weight')} value={r.weightKg ? `${r.weightKg} kg` : '—'} />
+                <Spec label={t('verification')} value={r.verificationLevel || '—'} mono={false} />
+              </dl>
+            )}
+          />
 
-      <Field label={t('controllerRating')} hint={t('controllerRating')}>
-        <div className="flex flex-wrap gap-2 mt-1">
-          {calibresCourants.map((c) => (
-            <button
-              key={c}
-              onClick={() => updateRegulateurParams({ calibreChoisi: c })}
-              className={`px-4 py-2 rounded-md text-sm font-mono-num border transition-colors ${
-                state.regulateurParams.calibreChoisi === c ? 'bg-forest-900 text-white border-forest-900' : 'border-forest-200 hover:border-forest-500'
-              }`}
-            >
-              {c} A
+          <Field label={t('controllerRating')} hint={t('controllerRating')}>
+            <div className="flex flex-wrap gap-2 mt-1">
+              {calibresCourants.map((c) => (
+                <button
+                  key={c}
+                  onClick={() => updateRegulateurParams({ calibreChoisi: c })}
+                  className={`px-4 py-2 rounded-md text-sm font-mono-num border transition-colors ${
+                    state.regulateurParams.calibreChoisi === c ? 'bg-forest-900 text-white border-forest-900' : 'border-forest-200 hover:border-forest-500'
+                  }`}
+                >
+                  {c} A
+                </button>
+              ))}
+            </div>
+          </Field>
+        </>
+      ) : (
+        <div className="space-y-2 mt-2">
+          {state.regulateurChoisi && (
+            <p className="rounded-md border border-forest-200 bg-forest-50 px-3 py-2 text-xs font-medium text-forest-950">
+              Modèle sélectionné : {state.regulateurChoisi.manufacturer} {state.regulateurChoisi.model} ({state.regulateurChoisi.maxChargeCurrentA} A)
+            </p>
+          )}
+          <p className="text-xs text-ink/60">
+            <button type="button" onClick={() => setMode('expert')} className="text-forest-800 underline hover:text-forest-950">
+              Mode Expert : modifier la marge, choisir dans le catalogue ou forcer le calibre
             </button>
-          ))}
+          </p>
         </div>
-      </Field>
+      )}
 
       {type === 'MPPT' && (
         <p className="text-xs text-ink/55 mt-4 max-w-lg leading-relaxed">

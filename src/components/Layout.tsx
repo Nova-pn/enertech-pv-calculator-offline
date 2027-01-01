@@ -2,6 +2,7 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import LogoMark from './LogoMark';
 import { languages, useI18n } from '../i18n';
 import { useProject } from '../context/ProjectContext';
+import { useUiMode } from '../context/UiModeContext';
 import { useEffect, useRef, useState } from 'react';
 import PwaStatus from './PwaStatus';
 
@@ -9,8 +10,8 @@ export default function Layout() {
   const location = useLocation();
   const { language, setLanguage, t } = useI18n();
   const { state, autosaveNotice, dismissAutosaveNotice } = useProject();
+  const { isExpert, toggleMode } = useUiMode();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [expertMode, setExpertMode] = useState(() => localStorage.getItem('enertech-ui-mode') === 'expert');
   const [desktopVersion, setDesktopVersion] = useState<string | null>(null);
   const [desktopUpdateStatus, setDesktopUpdateStatus] = useState<DesktopUpdateStatus | null>(null);
   const menuRef = useRef<HTMLDetailsElement>(null);
@@ -78,8 +79,18 @@ export default function Layout() {
                 {languages.map((item) => <option key={item.value} value={item.value}>{item.flag} {item.label}</option>)}
               </select>
             </label>
-            <button type="button" onClick={() => { const next = !expertMode; setExpertMode(next); localStorage.setItem('enertech-ui-mode', next ? 'expert' : 'beginner'); }} className="rounded border border-forest-700 px-2 py-1 text-xs text-forest-100 hover:bg-forest-800" title="Afficher ou masquer les réglages avancés">
-              {expertMode ? 'Expert' : 'Débutant'}
+            <button
+              type="button"
+              onClick={toggleMode}
+              aria-pressed={isExpert}
+              className={`rounded border px-2.5 py-1 text-xs font-medium transition-colors ${
+                isExpert
+                  ? 'border-sun bg-sun text-forest-950 hover:bg-sun-dark'
+                  : 'border-forest-600 bg-forest-900 text-forest-100 hover:bg-forest-800'
+              }`}
+              title={isExpert ? 'Passer en mode Débutant (interface guidée)' : 'Passer en mode Expert (réglages avancés et analyses)'}
+            >
+              {isExpert ? 'Expert' : 'Débutant'}
             </button>
           </nav>
         </div>

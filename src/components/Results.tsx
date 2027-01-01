@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
+import { useUiMode } from '../context/UiModeContext';
 import { useResults } from '../engine/useResults';
 import { generateReport } from '../pdf/generateReport';
 import { useI18n } from '../i18n';
@@ -14,6 +15,7 @@ import AdvancedAnalysis from './AdvancedAnalysis';
 
 export default function Results() {
   const { state, reset, markSaved, activeProjectId } = useProject();
+  const { isExpert, setMode } = useUiMode();
   const { language, t } = useI18n();
   const results = useResults(state);
   const navigate = useNavigate();
@@ -182,7 +184,20 @@ export default function Results() {
         </div>
       </section>
 
-      <AdvancedAnalysis />
+      {isExpert ? (
+        <AdvancedAnalysis />
+      ) : (
+        <div className="mb-8 rounded-lg border border-forest-200 bg-forest-50/70 px-4 py-3 text-sm text-ink/75 flex flex-wrap items-center justify-between gap-2">
+          <span>La simulation mensuelle, l’analyse économique (LCOE, TRI, retour) et le bilan CO₂ sont disponibles en mode Expert.</span>
+          <button
+            type="button"
+            onClick={() => setMode('expert')}
+            className="text-sm font-medium text-forest-900 underline hover:text-forest-950"
+          >
+            Activer le mode Expert
+          </button>
+        </div>
+      )}
 
       <section className="mb-8 rounded-lg border border-sun-dark/40 bg-sun/10 p-5">
         <p className="font-mono-num text-xs tracking-widest text-forest-700 mb-1">SÉLECTION AUTOMATIQUE</p>

@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
+import { useUiMode } from '../context/UiModeContext';
 import { Field, TextInput, SelectInput, NumberInput, ErrorText } from './Fields';
 import StepHeader from './StepHeader';
 import { useI18n } from '../i18n';
@@ -10,6 +11,7 @@ const tensions = [12, 24, 48] as const;
 
 export default function StepProject() {
   const { state, updateInfo } = useProject();
+  const { isExpert } = useUiMode();
   const { t } = useI18n();
   const navigate = useNavigate();
   const { info } = state;
@@ -79,20 +81,27 @@ export default function StepProject() {
                 {t} V
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => updateInfo({ tensionSysteme: tensionPersonnalisee ? info.tensionSysteme : 0 })}
-              className={`px-4 py-2 rounded-md text-sm border transition-colors ${
-                tensionPersonnalisee ? 'bg-forest-900 text-white border-forest-900' : 'border-forest-200 hover:border-forest-500'
-              }`}
-            >
-              {t('custom')}
-            </button>
+            {(isExpert || tensionPersonnalisee) && (
+              <button
+                type="button"
+                onClick={() => updateInfo({ tensionSysteme: tensionPersonnalisee ? info.tensionSysteme : 0 })}
+                className={`px-4 py-2 rounded-md text-sm border transition-colors ${
+                  tensionPersonnalisee ? 'bg-forest-900 text-white border-forest-900' : 'border-forest-200 hover:border-forest-500'
+                }`}
+              >
+                {t('custom')}
+              </button>
+            )}
           </div>
           {tensionPersonnalisee && (
             <div className="mt-2 max-w-[160px]">
               <NumberInput value={Number(info.tensionSysteme)} min={1} onChange={(v) => updateInfo({ tensionSysteme: v })} />
             </div>
+          )}
+          {!isExpert && (
+            <p className="mt-2 text-xs text-ink/60">
+              Repère rapide : 12 V (petite installation), 24 V (usage moyen), 48 V (grande installation).
+            </p>
           )}
           {!(Number(info.tensionSysteme) > 0) && <ErrorText>La tension du système doit être supérieure à 0.</ErrorText>}
         </Field>

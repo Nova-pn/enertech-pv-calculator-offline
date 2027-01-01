@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
+import { useUiMode } from '../context/UiModeContext';
 import { Field, NumberInput, Spec } from './Fields';
 import StepHeader from './StepHeader';
 import EquipmentPicker from './EquipmentPicker';
@@ -13,6 +14,7 @@ import AutomaticRecommendation, { RecommendationOptions } from './AutomaticRecom
 
 export default function StepInverter() {
   const { state, updateOnduleurParams, setOnduleurChoisi } = useProject();
+  const { isExpert, setMode } = useUiMode();
   const navigate = useNavigate();
   const { t } = useI18n();
   const res = calculerOnduleur(state.appareils, state.onduleurParams.margePourcent);
@@ -56,11 +58,17 @@ export default function StepInverter() {
         </div>
       )}
 
-      <Field label={t('sizingMargin')}>
-        <div className="max-w-[160px]">
-          <NumberInput value={state.onduleurParams.margePourcent} min={0} max={200} onChange={(v) => updateOnduleurParams({ margePourcent: v })} />
-        </div>
-      </Field>
+      {isExpert ? (
+        <Field label={t('sizingMargin')}>
+          <div className="max-w-[160px]">
+            <NumberInput value={state.onduleurParams.margePourcent} min={0} max={200} onChange={(v) => updateOnduleurParams({ margePourcent: v })} />
+          </div>
+        </Field>
+      ) : (
+        <p className="text-xs text-ink/60">
+          Marge de sécurité appliquée : <span className="font-mono-num font-medium">{state.onduleurParams.margePourcent} %</span>.
+        </p>
+      )}
 
       <div className="grid grid-cols-2 gap-4 my-8">
         <Stat label={t('totalNominalPower')} value={`${(res.puissanceContinueW / 1000).toFixed(2)} kW`} />
@@ -92,50 +100,67 @@ export default function StepInverter() {
         {recommandation.equipement ? <><p><strong>{recommandation.candidats.find((item) => item.id === candidateId)?.manufacturer} {recommandation.candidats.find((item) => item.id === candidateId)?.model}</strong> — {((recommandation.candidats.find((item) => item.id === candidateId)?.nominalPowerW ?? 0) / 1000).toFixed(2)} kW nominal, {((recommandation.candidats.find((item) => item.id === candidateId)?.maxPvPowerW ?? 0) / 1000).toFixed(2)} kWc PV maximum.</p><RecommendationOptions options={recommandation.candidats.map((item) => ({ id: item.id, label: `${item.manufacturer} ${item.model} — ${(item.nominalPowerW / 1000).toFixed(2)} kW` }))} value={candidateId} onChange={setCandidateId} /></> : <p>Aucun modèle compatible avec la puissance AC et le champ PV actuels.</p>}
       </AutomaticRecommendation>
 
-      {hybride && (
-        <div className="mb-6 rounded-md border border-forest-200 bg-white px-4 py-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-sm font-medium text-forest-950">Convertisseur non présent dans le catalogue ?</p>
-            <button type="button" onClick={saisieManuelle ? () => setOnduleurChoisi(null) : activerSaisieManuelle} className="text-sm text-forest-800 hover:underline">
-              {saisieManuelle ? 'Utiliser le catalogue' : 'Renseigner manuellement'}
-            </button>
-          </div>
-          {saisieManuelle && choisi && (
-            <div className="grid sm:grid-cols-2 gap-4 mt-4">
-              <Field label="Puissance nominale (kW)">
-                <NumberInput value={choisi.nominalPowerW / 1000} min={0} step={0.01} onChange={(v) => setOnduleurChoisi({ ...choisi, nominalPowerW: Number.isFinite(v) ? v * 1000 : 0 })} />
-              </Field>
-              <Field label="Plage de tension MPPT">
-                <input value={choisi.mpptVoltageRange || ''} onChange={(e) => setOnduleurChoisi({ ...choisi, mpptVoltageRange: e.target.value })} placeholder="Ex. 120–450 V" className="w-full rounded-md border border-forest-200 bg-white px-3 py-2 text-sm focus:border-forest-500" />
-              </Field>
+      {isExpert ? (
+        <>
+          {hybride && (
+            <div className="mb-6 rounded-md border border-forest-200 bg-white px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm font-medium text-forest-950">Convertisseur non présent dans le catalogue ?</p>
+                <button type="button" onClick={saisieManuelle ? () => setOnduleurChoisi(null) : activerSaisieManuelle} className="text-sm text-forest-800 hover:underline">
+                  {saisieManuelle ? 'Utiliser le catalogue' : 'Renseigner manuellement'}
+                </button>
+              </div>
+              {saisieManuelle && choisi && (
+                <div className="grid sm:grid-cols-2 gap-4 mt-4">
+                  <Field label="Puissance nominale (kW)">
+                    <NumberInput value={choisi.nominalPowerW / 1000} min={0} step={0.01} onChange={(v) => setOnduleurChoisi({ ...choisi, nominalPowerW: Number.isFinite(v) ? v * 1000 : 0 })} />
+                  </Field>
+                  <Field label="Plage de tension MPPT">
+                    <input value={choisi.mpptVoltageRange || ''} onChange={(e) => setOnduleurChoisi({ ...choisi, mpptVoltageRange: e.target.value })} placeholder="Ex. 120–450 V" className="w-full rounded-md border border-forest-200 bg-white px-3 py-2 text-sm focus:border-forest-500" />
+                  </Field>
+                </div>
+              )}
             </div>
           )}
-        </div>
-      )}
 
-      {!saisieManuelle && <h3 className="font-display font-medium text-forest-950 mb-3">{t('chooseInverter', { equipment: titreEquipement })}</h3>}
-      {!saisieManuelle && <EquipmentPicker
-        items={catalogueFiltre}
-        getId={(o) => o.id}
-        getLabel={(o) => `${o.manufacturer} ${o.model} — ${(o.nominalPowerW / 1000).toFixed(1)} kW`}
-        getSearchText={(o) => `${o.manufacturer} ${o.model} ${o.type}`}
-        onSelect={choisirOnduleur}
-        onClear={() => setOnduleurChoisi(null)}
-        placeholder={`${t('search')} ${titreEquipement}…`}
-        renderDetails={(o) => (
-          <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5 text-xs font-mono-num">
-            <Spec label="Type" value={o.type} mono={false} />
-            <Spec label={t('nominalPowerShort')} value={`${(o.nominalPowerW / 1000).toFixed(2)} kW`} />
-            <Spec label={t('maxAcPower')} value={o.maxAcPowerW ? `${(o.maxAcPowerW / 1000).toFixed(2)} kW` : '—'} />
-            <Spec label={t('maxPvPower')} value={o.maxPvPowerW ? `${(o.maxPvPowerW / 1000).toFixed(2)} kWc` : '—'} />
-            <Spec label={t('mpptInputs')} value={o.mpptCount ? `${o.mpptCount}` : '—'} />
-            <Spec label={t('maxDcVoltage')} value={o.maxDcVoltage ? `${o.maxDcVoltage} V` : '—'} />
-            {hybride && <Spec label={t('batteryVoltageRange')} value={o.batteryVoltageRange || '—'} mono={false} />}
-          </dl>
-        )}
-      />}
-      {hybride && catalogueFiltre.length === 0 && (
-        <p className="text-xs text-ink/50 mt-2">{t('noHybrid')}</p>
+          {!saisieManuelle && <h3 className="font-display font-medium text-forest-950 mb-3">{t('chooseInverter', { equipment: titreEquipement })}</h3>}
+          {!saisieManuelle && <EquipmentPicker
+            items={catalogueFiltre}
+            getId={(o) => o.id}
+            getLabel={(o) => `${o.manufacturer} ${o.model} — ${(o.nominalPowerW / 1000).toFixed(1)} kW`}
+            getSearchText={(o) => `${o.manufacturer} ${o.model} ${o.type}`}
+            onSelect={choisirOnduleur}
+            onClear={() => setOnduleurChoisi(null)}
+            placeholder={`${t('search')} ${titreEquipement}…`}
+            renderDetails={(o) => (
+              <dl className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5 text-xs font-mono-num">
+                <Spec label="Type" value={o.type} mono={false} />
+                <Spec label={t('nominalPowerShort')} value={`${(o.nominalPowerW / 1000).toFixed(2)} kW`} />
+                <Spec label={t('maxAcPower')} value={o.maxAcPowerW ? `${(o.maxAcPowerW / 1000).toFixed(2)} kW` : '—'} />
+                <Spec label={t('maxPvPower')} value={o.maxPvPowerW ? `${(o.maxPvPowerW / 1000).toFixed(2)} kWc` : '—'} />
+                <Spec label={t('mpptInputs')} value={o.mpptCount ? `${o.mpptCount}` : '—'} />
+                <Spec label={t('maxDcVoltage')} value={o.maxDcVoltage ? `${o.maxDcVoltage} V` : '—'} />
+                {hybride && <Spec label={t('batteryVoltageRange')} value={o.batteryVoltageRange || '—'} mono={false} />}
+              </dl>
+            )}
+          />}
+          {hybride && catalogueFiltre.length === 0 && (
+            <p className="text-xs text-ink/50 mt-2">{t('noHybrid')}</p>
+          )}
+        </>
+      ) : (
+        <div className="space-y-2">
+          {choisi && (
+            <p className="rounded-md border border-forest-200 bg-forest-50 px-3 py-2 text-xs font-medium text-forest-950">
+              Modèle sélectionné : {choisi.manufacturer} {choisi.model} ({(choisi.nominalPowerW / 1000).toFixed(2)} kW)
+            </p>
+          )}
+          <p className="text-xs text-ink/60">
+            <button type="button" onClick={() => setMode('expert')} className="text-forest-800 underline hover:text-forest-950">
+              Mode Expert : modifier la marge, choisir manuellement dans le catalogue ou saisir un modèle personnalisé
+            </button>
+          </p>
+        </div>
       )}
 
       {hybride && choisi && (
