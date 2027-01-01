@@ -104,6 +104,7 @@ interface ProjectContextValue {
   setCableChoisi: (v: ProjectState['cableChoisi']) => void;
   setProtectionChoisie: (v: ProjectState['protectionChoisie']) => void;
   addAppareil: () => void;
+  addPresetAppareil: (preset: Omit<Appareil, 'id' | 'coefficient'> & { coefficient?: number }) => void;
   updateAppareil: (id: string, patch: Partial<Appareil>) => void;
   removeAppareil: (id: string) => void;
   reset: () => void;
@@ -255,6 +256,24 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
       ],
     }));
 
+  const addPresetAppareil: ProjectContextValue['addPresetAppareil'] = (preset) =>
+    setState((s) => ({
+      ...s,
+      appareils: [
+        ...s.appareils,
+        {
+          id: crypto.randomUUID(),
+          nom: preset.nom,
+          puissanceW: preset.puissanceW,
+          quantite: preset.quantite,
+          heuresParJour: preset.heuresParJour,
+          coefficient: preset.coefficient ?? 1,
+          demarrageImportant: preset.demarrageImportant,
+          puissanceDemarrageW: preset.puissanceDemarrageW ?? null,
+        },
+      ],
+    }));
+
   const updateAppareil = (id: string, patch: Partial<Appareil>) =>
     setState((s) => ({ ...s, appareils: s.appareils.map((a) => (a.id === id ? { ...a, ...patch } : a)) }));
 
@@ -298,6 +317,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
         setCableChoisi,
         setProtectionChoisie,
         addAppareil,
+        addPresetAppareil,
         updateAppareil,
         removeAppareil,
         reset,

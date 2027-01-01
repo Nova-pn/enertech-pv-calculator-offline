@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
 import { useUiMode } from '../context/UiModeContext';
 import { Field, NumberInput, Spec } from './Fields';
 import StepHeader from './StepHeader';
+import StepNav from './StepNav';
 import EquipmentPicker from './EquipmentPicker';
 import { useI18n } from '../i18n';
 import { regulatorCatalog, type RegulatorCatalogItem } from '../data/catalog';
@@ -161,11 +162,11 @@ export default function StepRegulator() {
         </p>
       )}
 
-      <div className="mt-8 flex justify-end">
-        <Link to="/dimensionnement/cablage" className="bg-forest-900 hover:bg-forest-700 hover:shadow-md text-white font-medium px-5 py-2.5 rounded-md transition-all">
-          {t('continueCabling')}
-        </Link>
-      </div>
+      <StepNav
+        prevTo="/dimensionnement/onduleur"
+        nextTo="/dimensionnement/cablage"
+        nextLabel={t('continueCabling')}
+      />
     </div>
   );
 }

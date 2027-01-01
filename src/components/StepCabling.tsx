@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
 import { useUiMode } from '../context/UiModeContext';
 import { Field, NumberInput, Spec } from './Fields';
 import StepHeader from './StepHeader';
+import StepNav from './StepNav';
 import EquipmentPicker from './EquipmentPicker';
 import {
   cableCatalog,
@@ -211,11 +211,11 @@ export default function StepCabling() {
       )}
 
 
-      <div className="mt-8 flex justify-end">
-        <Link to="/resultats" className="bg-forest-900 hover:bg-forest-700 hover:shadow-md text-white font-medium px-5 py-2.5 rounded-md transition-all">
-          {t('seeResults')}
-        </Link>
-      </div>
+      <StepNav
+        prevTo={state.info.architectureSysteme === 'Hybride' ? '/dimensionnement/onduleur' : '/dimensionnement/regulateur'}
+        nextTo="/resultats"
+        nextLabel={t('seeResults')}
+      />
     </div>
   );
 }

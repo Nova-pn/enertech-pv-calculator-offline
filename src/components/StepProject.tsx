@@ -1,8 +1,8 @@
-import { useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
 import { useUiMode } from '../context/UiModeContext';
 import { Field, TextInput, SelectInput, NumberInput, ErrorText } from './Fields';
 import StepHeader from './StepHeader';
+import StepNav from './StepNav';
 import { useI18n } from '../i18n';
 
 const typesInstallation = ['Résidentielle', 'Commerciale', 'Site isolé', 'Système hybride', 'Autre'] as const;
@@ -13,7 +13,6 @@ export default function StepProject() {
   const { state, updateInfo } = useProject();
   const { isExpert } = useUiMode();
   const { t } = useI18n();
-  const navigate = useNavigate();
   const { info } = state;
 
   const tensionPersonnalisee = !tensions.includes(info.tensionSysteme as 12 | 24 | 48);
@@ -111,15 +110,11 @@ export default function StepProject() {
         </Field>
       </div>
 
-      <div className="mt-8 flex justify-end">
-        <button
-          disabled={!valide}
-          onClick={() => navigate('/dimensionnement/consommation')}
-          className="bg-forest-900 disabled:bg-forest-200 disabled:text-ink/40 hover:bg-forest-700 hover:shadow-md text-white font-medium px-5 py-2.5 rounded-md transition-all"
-        >
-          {t('continueConsumption')}
-        </button>
-      </div>
+      <StepNav
+        nextTo="/dimensionnement/consommation"
+        nextLabel={t('continueConsumption')}
+        nextDisabled={!valide}
+      />
     </div>
   );
 }

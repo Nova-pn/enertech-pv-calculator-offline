@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
 import { useUiMode } from '../context/UiModeContext';
 import { Field, NumberInput, SelectInput, Spec } from './Fields';
 import StepHeader from './StepHeader';
+import StepNav from './StepNav';
 import EquipmentPicker from './EquipmentPicker';
 import { useI18n } from '../i18n';
 import { batteryCatalog, mapBatteryTechnology, type BatteryCatalogItem } from '../data/catalog';
@@ -16,7 +16,6 @@ const technologies = ['Lithium', 'AGM', 'GEL', 'Plomb', 'Autre'] as const;
 export default function StepBattery() {
   const { state, updateBatterieParams, updateBatterie, setBatterieChoisie, updateOptimisationBatterie } = useProject();
   const { isExpert, setMode } = useUiMode();
-  const navigate = useNavigate();
   const { t } = useI18n();
 
   const results = useResults(state);
@@ -239,15 +238,12 @@ export default function StepBattery() {
         }}
       />
 
-      <div className="mt-8 flex justify-end">
-        <button
-          disabled={!valide}
-          onClick={() => navigate('/dimensionnement/onduleur')}
-          className="bg-forest-900 disabled:bg-forest-200 disabled:text-ink/40 hover:bg-forest-700 hover:shadow-md text-white font-medium px-5 py-2.5 rounded-md transition-all"
-        >
-          {t('continueInverter')}
-        </button>
-      </div>
+      <StepNav
+        prevTo="/dimensionnement/solaire"
+        nextTo="/dimensionnement/onduleur"
+        nextLabel={t('continueInverter')}
+        nextDisabled={!valide}
+      />
     </div>
   );
 }

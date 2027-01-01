@@ -1,15 +1,15 @@
-import { useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
 import { useUiMode } from '../context/UiModeContext';
 import { calculerBilan, energieQuotidienneAppareil, puissanceDemarrageAppareil } from '../engine/calculations';
+import { APPLIANCE_PRESETS } from '../data/presets';
 import StepHeader from './StepHeader';
+import StepNav from './StepNav';
 import { useI18n } from '../i18n';
 
 export default function StepConsumption() {
-  const { state, addAppareil, updateAppareil, removeAppareil } = useProject();
+  const { state, addAppareil, addPresetAppareil, updateAppareil, removeAppareil } = useProject();
   const { isExpert, setMode } = useUiMode();
   const { t } = useI18n();
-  const navigate = useNavigate();
   const bilan = calculerBilan(state.appareils);
   const auMoinsUnAppareilValide = state.appareils.some((a) => a.puissanceW > 0 && a.quantite >= 1);
 
@@ -28,7 +28,117 @@ export default function StepConsumption() {
         description="Ajoutez chaque appareil du site. L'énergie quotidienne est recalculée en direct : Puissance × Quantité × Heures × Coefficient."
       />
 
-      <div className="overflow-x-auto -mx-4 sm:mx-0 rounded-lg border border-forest-200 bg-white">
+      <div className="mb-5">
+        <p className="text-xs font-medium text-forest-800 mb-2">Ajout rapide d’appareils courants</p>
+        <div className="flex flex-wrap gap-2">
+          {APPLIANCE_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              onClick={() => addPresetAppareil(preset)}
+              className="rounded-md border border-forest-200 bg-white px-2.5 py-1.5 text-xs font-medium text-forest-900 hover:border-forest-500 hover:bg-forest-50 transition-colors"
+            >
+              + {preset.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Vue compacte en cartes sur téléphone */}
+      <div className="space-y-3 md:hidden">
+        {state.appareils.map((a) => (
+          <div key={a.id} className="rounded-lg border border-forest-200 bg-white p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <input
+                aria-label={t('device')}
+                className="flex-1 min-w-0 rounded border border-forest-200 px-2.5 py-1.5 text-sm font-medium focus:border-forest-500"
+                value={a.nom}
+                onChange={(e) => updateAppareil(a.id, { nom: e.target.value })}
+              />
+              <button type="button" onClick={() => removeAppareil(a.id)} className="text-alert text-xs font-medium shrink-0 hover:underline">
+                {t('remove')}
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-3 text-xs">
+              <label className="space-y-1">
+                <span className="text-ink/60">{t('nominalPower')}</span>
+                <input
+                  type="number"
+                  className="w-full rounded border border-forest-200 px-2.5 py-1.5 font-mono-num text-sm focus:border-forest-500"
+                  value={a.puissanceW}
+                  min={0}
+                  onChange={(e) => updateAppareil(a.id, { puissanceW: parseFloat(e.target.value) || 0 })}
+                />
+              </label>
+              <label className="space-y-1">
+                <span className="text-ink/60">P. démarrage (W)</span>
+                <input
+                  type="number"
+                  className="w-full rounded border border-forest-200 px-2.5 py-1.5 font-mono-num text-sm focus:border-forest-500"
+                  placeholder="—"
+                  value={puissanceDemarrageAppareil(a) ?? ''}
+                  min={0}
+                  step={1}
+                  onChange={(e) => updateAppareil(a.id, { puissanceDemarrageW: e.target.value === '' ? null : parseFloat(e.target.value), coefficientDemarrage: null })}
+                />
+              </label>
+              <label className="space-y-1">
+                <span className="text-ink/60">{t('quantity')}</span>
+                <input
+                  type="number"
+                  className="w-full rounded border border-forest-200 px-2.5 py-1.5 font-mono-num text-sm focus:border-forest-500"
+                  value={Number.isFinite(a.quantite) ? a.quantite : ''}
+                  min={0}
+                  onChange={(e) => {
+                    const raw = e.target.value;
+                    updateAppareil(a.id, { quantite: raw === '' ? (NaN as number) : parseInt(raw, 10) });
+                  }}
+                />
+              </label>
+              <label className="space-y-1">
+                <span className="text-ink/60">{t('hoursDay')}</span>
+                <input
+                  type="number"
+                  className="w-full rounded border border-forest-200 px-2.5 py-1.5 font-mono-num text-sm focus:border-forest-500"
+                  value={a.heuresParJour}
+                  min={0}
+                  max={24}
+                  onChange={(e) => updateAppareil(a.id, { heuresParJour: parseFloat(e.target.value) || 0 })}
+                />
+              </label>
+              {isExpert && (
+                <label className="space-y-1">
+                  <span className="text-ink/60">Coefficient</span>
+                  <input
+                    type="number"
+                    className="w-full rounded border border-forest-200 px-2.5 py-1.5 font-mono-num text-sm focus:border-forest-500"
+                    value={a.coefficient}
+                    min={0}
+                    max={1}
+                    step={0.1}
+                    onChange={(e) => updateAppareil(a.id, { coefficient: parseFloat(e.target.value) || 0 })}
+                  />
+                </label>
+              )}
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-forest-100 text-xs">
+              <label className="inline-flex items-center gap-2 text-ink/75">
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 accent-forest-700"
+                  checked={a.demarrageImportant}
+                  onChange={(e) => updateAppareil(a.id, { demarrageImportant: e.target.checked })}
+                />
+                {t('importantStartup')}
+              </label>
+              <span className="font-mono-num font-semibold text-forest-950">{energieQuotidienneAppareil(a).toFixed(0)} Wh/j</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Tableau complet sur écran moyen/large */}
+      <div className="hidden md:block overflow-x-auto rounded-lg border border-forest-200 bg-white">
         <table className={`w-full text-sm ${isExpert ? 'min-w-[820px]' : 'min-w-[680px]'}`}>
           <thead>
             <tr className="text-left text-xs uppercase tracking-wide text-forest-700 bg-forest-100/70 border-b border-forest-200">
@@ -118,7 +228,7 @@ export default function StepConsumption() {
                 </td>
                 <td className="py-2 px-2 text-right font-mono-num">{energieQuotidienneAppareil(a).toFixed(0)} Wh</td>
                 <td className="py-2 pr-4 pl-2">
-                  <button onClick={() => removeAppareil(a.id)} className="text-alert text-xs hover:underline">
+                  <button type="button" onClick={() => removeAppareil(a.id)} className="text-alert text-xs hover:underline">
                     {t('remove')}
                   </button>
                 </td>
@@ -129,6 +239,7 @@ export default function StepConsumption() {
       </div>
 
       <button
+        type="button"
         onClick={addAppareil}
         className="mt-4 text-sm font-medium text-forest-700 hover:text-forest-900 border border-forest-200 hover:border-forest-500 rounded-md px-4 py-2 transition-colors"
       >
@@ -162,15 +273,12 @@ export default function StepConsumption() {
         <p className="text-xs text-alert mt-4">Ajoutez au moins un appareil avec une puissance et une quantité valides.</p>
       )}
 
-      <div className="mt-8 flex justify-end">
-        <button
-          disabled={!auMoinsUnAppareilValide}
-          onClick={() => navigate('/dimensionnement/solaire')}
-          className="bg-forest-900 disabled:bg-forest-200 disabled:text-ink/40 hover:bg-forest-700 hover:shadow-md text-white font-medium px-5 py-2.5 rounded-md transition-all"
-        >
-          {t('continueSolar')}
-        </button>
-      </div>
+      <StepNav
+        prevTo="/dimensionnement/projet"
+        nextTo="/dimensionnement/solaire"
+        nextLabel={t('continueSolar')}
+        nextDisabled={!auMoinsUnAppareilValide}
+      />
     </div>
   );
 }

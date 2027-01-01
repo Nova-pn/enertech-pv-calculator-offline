@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useProject } from '../context/ProjectContext';
 import { useUiMode } from '../context/UiModeContext';
 import { Field, NumberInput, Spec } from './Fields';
 import StepHeader from './StepHeader';
+import StepNav from './StepNav';
 import EquipmentPicker from './EquipmentPicker';
 import { useI18n } from '../i18n';
 import { inverterCatalog, type InverterCatalogItem } from '../data/catalog';
@@ -15,7 +15,6 @@ import AutomaticRecommendation, { RecommendationOptions } from './AutomaticRecom
 export default function StepInverter() {
   const { state, updateOnduleurParams, setOnduleurChoisi } = useProject();
   const { isExpert, setMode } = useUiMode();
-  const navigate = useNavigate();
   const { t } = useI18n();
   const res = calculerOnduleur(state.appareils, state.onduleurParams.margePourcent);
 
@@ -169,14 +168,11 @@ export default function StepInverter() {
         </div>
       )}
 
-      <div className="mt-8 flex justify-end">
-        <button
-          onClick={() => navigate(hybride ? '/dimensionnement/cablage' : '/dimensionnement/regulateur')}
-          className="bg-forest-900 hover:bg-forest-700 hover:shadow-md text-white font-medium px-5 py-2.5 rounded-md transition-all"
-        >
-          {hybride ? t('continueCabling') : t('continueController')}
-        </button>
-      </div>
+      <StepNav
+        prevTo="/dimensionnement/batterie"
+        nextTo={hybride ? '/dimensionnement/cablage' : '/dimensionnement/regulateur'}
+        nextLabel={hybride ? t('continueCabling') : t('continueController')}
+      />
     </div>
   );
 }

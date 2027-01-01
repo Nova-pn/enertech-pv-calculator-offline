@@ -36,14 +36,14 @@ export default function Layout() {
   }, [menuOpen]);
 
   const translatedSteps = [
-    { to: '/dimensionnement/projet', label: t('project') },
-    { to: '/dimensionnement/consommation', label: t('consumption') },
-    { to: '/dimensionnement/solaire', label: t('solar') },
-    { to: '/dimensionnement/batterie', label: t('battery') },
-    { to: '/dimensionnement/onduleur', label: state.info.architectureSysteme === 'Hybride' ? t('hybridSizing') : t('inverter') },
-    ...(state.info.architectureSysteme === 'Simple' ? [{ to: '/dimensionnement/regulateur', label: t('controller') }] : []),
-    { to: '/dimensionnement/cablage', label: t('cabling') },
-    { to: '/resultats', label: t('results') },
+    { to: '/dimensionnement/projet', label: t('project'), done: state.info.nomProjet.trim() !== '' && Number(state.info.tensionSysteme) > 0 },
+    { to: '/dimensionnement/consommation', label: t('consumption'), done: state.appareils.some((a) => a.puissanceW > 0 && a.quantite >= 1) },
+    { to: '/dimensionnement/solaire', label: t('solar'), done: state.solaire.hsp > 0 && state.panneau.puissanceW > 0 },
+    { to: '/dimensionnement/batterie', label: t('battery'), done: state.batterie.capaciteAh > 0 && state.batterie.tensionNominale > 0 },
+    { to: '/dimensionnement/onduleur', label: state.info.architectureSysteme === 'Hybride' ? t('hybridSizing') : t('inverter'), done: Boolean(state.onduleurChoisi) },
+    ...(state.info.architectureSysteme === 'Simple' ? [{ to: '/dimensionnement/regulateur', label: t('controller'), done: Boolean(state.regulateurChoisi) || state.regulateurParams.calibreChoisi > 0 }] : []),
+    { to: '/dimensionnement/cablage', label: t('cabling'), done: Boolean(state.cableChoisi) || state.cablage.longueurAllerM > 0 },
+    { to: '/resultats', label: t('results'), done: false },
   ].map((step, index) => ({ ...step, num: String(index + 1) }));
 
   return (
@@ -135,7 +135,14 @@ export default function Layout() {
                       }
                     >
                       <span className="font-mono-num text-xs text-forest-700">{s.num}</span>
-                      <span className="min-w-0">{s.label}</span>
+                      <span className="min-w-0 flex-1">{s.label}</span>
+                      {s.done && (
+                        <span
+                          className="mt-1.5 inline-block h-2 w-2 shrink-0 rounded-full bg-forest-600"
+                          title="Étape renseignée"
+                          aria-label="renseignée"
+                        />
+                      )}
                     </NavLink>
                   </li>
                 ))}

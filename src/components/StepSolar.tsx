@@ -1,13 +1,14 @@
-import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useProject } from '../context/ProjectContext';
 import { useUiMode } from '../context/UiModeContext';
 import { Field, NumberInput } from './Fields';
 import { Spec } from './Fields';
 import StepHeader from './StepHeader';
+import StepNav from './StepNav';
 import EquipmentPicker from './EquipmentPicker';
 import { useI18n } from '../i18n';
 import { panelCatalog, type PanelCatalogItem } from '../data/catalog';
+import { SOLAR_CITY_PRESETS } from '../data/presets';
 import AutomaticRecommendation, { RecommendationOptions } from './AutomaticRecommendation';
 import { selectionnerPanneauAutomatique } from '../engine/automaticSizing';
 import {
@@ -19,10 +20,10 @@ import {
 } from '../engine/calculations';
 
 export default function StepSolar() {
-  const { state, updateSolaire, updatePanneau, updateLimites, updateConfigurationPVManuelle, setPanneauChoisi } = useProject();
+  const { state, updateSolaire, updateInfo, updatePanneau, updateLimites, updateConfigurationPVManuelle, setPanneauChoisi } = useProject();
   const { isExpert, setMode } = useUiMode();
-  const navigate = useNavigate();
   const { t } = useI18n();
+  const [selectedCityId, setSelectedCityId] = useState('');
 
   const bilan = calculerBilan(state.appareils);
   const puissancePvW = calculerPuissancePV(bilan.energieJourWh, state.solaire.hsp, state.solaire.rendementGlobal);
@@ -45,9 +46,38 @@ export default function StepSolar() {
     <div className="max-w-3xl">
       <StepHeader num="3" titre={t('solarParams')} description={t('solarDescription')} />
 
+      <div className="mb-6 rounded-lg border border-forest-200 bg-forest-50/50 p-4">
+        <label className="block text-xs font-medium text-forest-900 mb-1.5" htmlFor="solar-city-preset">
+          Zone / ville de référence (pré-remplit le HSP moyen)
+        </label>
+        <select
+          id="solar-city-preset"
+          value={selectedCityId}
+          onChange={(e) => {
+            const id = e.target.value;
+            setSelectedCityId(id);
+            const preset = SOLAR_CITY_PRESETS.find((c) => c.id === id);
+            if (preset) {
+              updateSolaire({ hsp: preset.hsp });
+              if (!state.info.localisation.trim()) {
+                updateInfo({ localisation: `${preset.city}, ${preset.country}` });
+              }
+            }
+          }}
+          className="w-full sm:max-w-sm rounded-md border border-forest-200 bg-white px-3 py-2 text-sm focus:border-forest-500"
+        >
+          <option value="">Choisir une ville (optionnel)…</option>
+          {SOLAR_CITY_PRESETS.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.city} ({c.country}) — {c.hsp.toFixed(1).replace('.', ',')} kWh/m²/j
+            </option>
+          ))}
+        </select>
+      </div>
+
       <div className="grid sm:grid-cols-2 gap-6 mb-8">
         <Field label={t('solarPeakHours')} hint={t('peakSunHint')}>
-          <NumberInput value={state.solaire.hsp} min={0.1} onChange={(v) => updateSolaire({ hsp: v })} />
+          <NumberInput value={state.solaire.hsp} min={0.1} onChange={(v) => { setSelectedCityId(''); updateSolaire({ hsp: v }); }} />
         </Field>
         <Field label={t('globalEfficiency')} hint={t('efficiencyHint')}>
           <NumberInput value={state.solaire.rendementGlobal} min={0.01} max={1} step={0.01} onChange={(v) => updateSolaire({ rendementGlobal: v })} />
@@ -192,15 +222,12 @@ export default function StepSolar() {
         )}
       </div>
 
-      <div className="mt-8 flex justify-end">
-        <button
-          disabled={!valide}
-          onClick={() => navigate('/dimensionnement/batterie')}
-          className="bg-forest-900 disabled:bg-forest-200 disabled:text-ink/40 hover:bg-forest-700 hover:shadow-md text-white font-medium px-5 py-2.5 rounded-md transition-all"
-        >
-          {t('continueBattery')}
-        </button>
-      </div>
+      <StepNav
+        prevTo="/dimensionnement/consommation"
+        nextTo="/dimensionnement/batterie"
+        nextLabel={t('continueBattery')}
+        nextDisabled={!valide}
+      />
     </div>
   );
 }

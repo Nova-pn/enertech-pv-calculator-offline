@@ -1,14 +1,15 @@
 {
-  "version": "1.0.5",
-  "build": 5,
+  "version": "1.0.6",
+  "build": 6,
   "releaseDate": "2027-01-01T00:00:00Z",
   "releaseNotes": [
-    "Mise à jour automatique Windows fiabilisée (vérification GitHub + Vercel, barre de progression et bouton Vérifier les mises à jour).",
-    "Correction de la puissance de démarrage de l'onduleur (puissance unitaire × quantité) et audit des formules (MPPT, Isc, Voc, DoD, LCOE).",
-    "Devis commercial synchronisé automatiquement avec Désignation / Référence séparées et PDF professionnel sans débordement."
+    "Mode Débutant / Expert connecté en direct à toute l'application (avec puissance de démarrage toujours accessible).",
+    "Ajout rapide d'appareils courants, vue mobile en cartes et sélection rapide des villes (HSP).",
+    "Navigation Précédent / Continuer, barre de progression par étape et indicateurs d'étapes complètes.",
+    "Page Résultats organisée en 3 onglets (Synthèse, Rapport PDF, Devis) et duplication/exemples de projets."
   ],
   "windows": {
-    "url": "https://github.com/Nova-pn/enertech-pv-calculator-offline/releases/download/v1.0.5/EnerTech.PV.calculator.version.1.0.5.exe",
+    "url": "https://github.com/Nova-pn/enertech-pv-calculator-offline/releases/download/v1.0.6/EnerTech.PV.calculator.version.1.0.6.exe",
     "sha256": "",
     "size": 0
   }
