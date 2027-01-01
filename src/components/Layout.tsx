@@ -11,9 +11,18 @@ export default function Layout() {
   const { state, autosaveNotice, dismissAutosaveNotice } = useProject();
   const [menuOpen, setMenuOpen] = useState(false);
   const [expertMode, setExpertMode] = useState(() => localStorage.getItem('enertech-ui-mode') === 'expert');
+  const [desktopVersion, setDesktopVersion] = useState<string | null>(null);
+  const [desktopUpdateStatus, setDesktopUpdateStatus] = useState<DesktopUpdateStatus | null>(null);
   const menuRef = useRef<HTMLDetailsElement>(null);
   const dansSessionPompe = location.pathname.startsWith('/dimensionnement/pompes');
   const dansLeWizard = location.pathname.startsWith('/dimensionnement') || location.pathname === '/resultats';
+
+  useEffect(() => {
+    const bridge = window.enertechDesktop;
+    if (!bridge?.isDesktop) return;
+    void bridge.getVersion().then((version) => setDesktopVersion(version));
+    return bridge.onUpdateStatus((status) => setDesktopUpdateStatus(status));
+  }, []);
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -141,8 +150,27 @@ export default function Layout() {
         </main>
       )}
 
-      <footer className="border-t border-forest-200 py-6 text-center text-xs text-ink/50 font-body">
-        {t('footer')}
+      <footer className="border-t border-forest-200 py-6 text-center text-xs text-ink/50 font-body space-y-2">
+        <p>{t('footer')}</p>
+        {window.enertechDesktop?.isDesktop && (
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-forest-800">
+            {desktopVersion && <span className="font-mono-num">Version {desktopVersion}</span>}
+            <button
+              type="button"
+              onClick={() => void window.enertechDesktop?.checkForUpdate()}
+              disabled={desktopUpdateStatus?.state === 'checking' || desktopUpdateStatus?.state === 'downloading'}
+              className="rounded border border-forest-300 bg-white px-2.5 py-1 font-medium text-forest-900 hover:bg-forest-100 disabled:opacity-60"
+            >
+              {desktopUpdateStatus?.state === 'checking'
+                ? 'Vérification…'
+                : desktopUpdateStatus?.state === 'downloading'
+                  ? `Téléchargement… ${desktopUpdateStatus.percent ?? 0} %`
+                  : desktopUpdateStatus?.state === 'launching'
+                    ? 'Lancement de l’installateur…'
+                    : 'Vérifier les mises à jour'}
+            </button>
+          </div>
+        )}
       </footer>
       {autosaveNotice && (
         <div role="status" aria-live="polite" className="fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-lg border border-forest-300 bg-forest-950 px-4 py-3 text-sm text-white shadow-lg">
